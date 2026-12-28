@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="GeoQuest 04: Earth's Sculptors. Investigate weathering, erosion, transportation and deposition in Te Awa Kōhatu."
+    >
+
+    <title>Earth's Sculptors | GeoQuest</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="earth-sculptors.css"
+    >
+</head>
+
+<body data-level="none">
+    <a
+        class="skip-link"
+        href="#mainContent"
+    >
+        Skip to the quest
+    </a>
+
+    <header class="site-header">
+        <a
+            class="brand"
+            href="../index.html"
+            aria-label="Return to the GeoQuest homepage"
+        >
+            <span
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                GQ
+            </span>
+
+            <span class="brand-word">
+                GEO<span>QUEST</span>
+            </span>
+        </a>
+
+        <div class="header-quest">
+            <span>Quest 04</span>
+            <strong>Earth's Sculptors</strong>
+        </div>
+
+        <button
+            class="restart-button"
+            id="restartQuestButton"
+            type="button"
+        >
+            Restart investigation
+        </button>
+    </header>
+
+    <nav
+        class="mission-nav"
+        aria-label="Investigation stages"
+    >
+        <a
+            class="mission-nav-link is-active"
+            href="#briefing"
+            data-stage-link="briefing"
+        >
+            <span>01</span>
+            Briefing
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#weathering"
+            data-stage-link="weathering"
+        >
+            <span>02</span>
+            Lab
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#sediment"
+            data-stage-link="sediment"
+        >
+            <span>03</span>
+            Sediment
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#evidence"
+            data-stage-link="evidence"
+        >
+            <span>04</span>
+            Evidence
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#sculptors"
+            data-stage-link="sculptors"
+        >
+            <span>05</span>
+            Sculptors
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#field-station"
+            data-stage-link="field-station"
+        >
+            <span>06</span>
+            Decision
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#journal"
+            data-stage-link="journal"
+        >
+            <span>07</span>
+            Journal
+        </a>
+    </nav>
+
+    <main id="mainContent">
+        <section
+            class="hero"
+            id="briefing"
+            data-stage="briefing"
+        >
+            <div
+                class="hero-shade"
+                aria-hidden="true"
+            ></div>
+
+            <div class="hero-grid content-width">
+                <div class="hero-copy">
+                    <div class="case-tag">
+                        Landscape case opened
+                    </div>
+
+                    <p class="eyebrow">
+                        GeoQuest 04 · Changing landscapes
+                    </p>
+
+                    <h1>
+                        EARTH'S<br>
+                        <span>SCULPTORS</span>
+                    </h1>
+
+                    <p class="hero-intro">
+                        Te Awa Kōhatu is changing. Rock is breaking,
+                        a river is cutting into its banks, ice is
+                        reshaping the mountains and sediment is
+                        building new land near the coast. Investigate
+                        the evidence and choose a safe place for a
+                        new field station.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a
+                            class="button button-orange"
+                            href="#pathways"
+                        >
+                            Open the case
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <span class="lesson-time">
+                            50 to 60 minute investigation
+                        </span>
+                    </div>
+                </div>
+
+                <aside
+                    class="case-dashboard"
+                    aria-label="Landscape investigation summary"
+                >
+                    <div class="dashboard-heading">
+                        <div>
+                            <span>Case file</span>
+                            <strong>Te Awa Kōhatu</strong>
+                        </div>
+
+                        <span class="status-light">
+                            Active
+                        </span>
+                    </div>
+
+                    <div class="dashboard-map">
+                        <span
+                            class="scan-line"
+                            aria-hidden="true"
+                        ></span>
+
+                        <div class="map-point point-ice">
+                            <i></i>
+                            <span>Ice</span>
+                        </div>
+
+                        <div class="map-point point-river">
+                            <i></i>
+                            <span>River</span>
+                        </div>
+
+                        <div class="map-point point-coast">
+                            <i></i>
+                            <span>Coast</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-data">
+                        <div>
+                            <span>Evidence sites</span>
+                            <strong>05</strong>
+                        </div>
+
+                        <div>
+                            <span>Natural forces</span>
+                            <strong>04</strong>
+                        </div>
+
+                        <div>
+                            <span>Final decision</span>
+                            <strong>01</strong>
+                        </div>
+                    </div>
+
+                    <p>
+                        <strong>Mission:</strong>
+                        explain how the landscape changes,
+                        then protect people and place.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <section
+            class="section pathway-section"
+            id="pathways"
+            data-stage="briefing"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Choose your investigation
+                        </p>
+
+                        <h2>Select a pathway</h2>
+                    </div>
+
+                    <p>
+                        Each pathway explores the same landscape.
+                        The support, evidence and writing challenge
+                        change.
+                    </p>
+                </div>
+
+                <div class="pathway-grid">
+                    <article
+                        class="pathway-card pathway-guided"
+                        data-level-card="guided"
+                    >
+                        <div class="pathway-topline">
+                            <span>Trail 01</span>
+                            <span>Extra support</span>
+                        </div>
+
+                        <h3>Landscape Scout</h3>
+
+                        <strong class="year-band">
+                            Working around Years 4 to 5
+                        </strong>
+
+                        <p>
+                            Short instructions, picture clues,
+                            fewer choices and help after each answer.
+                        </p>
+
+                        <ul>
+                            <li>Three weathering tests</li>
+                            <li>Three numbered evidence sites</li>
+                            <li>Three field-station choices</li>
+                            <li>Word bank and sentence starters</li>
+                            <li>Two-question final check</li>
+                        </ul>
+
+                        <button
+                            class="pathway-button"
+                            type="button"
+                            data-level-choice="guided"
+                        >
+                            Choose guided
+                        </button>
+                    </article>
+
+                    <article
+                        class="pathway-card pathway-standard"
+                        data-level-card="standard"
+                    >
+                        <div class="recommended-tag">
+                            Recommended
+                        </div>
+
+                        <div class="pathway-topline">
+                            <span>Trail 02</span>
+                            <span>Standard challenge</span>
+                        </div>
+
+                        <h3>Landform Investigator</h3>
+
+                        <strong class="year-band">
+                            Working around Years 6 to 7
+                        </strong>
+
+                        <p>
+                            Complete the full case using geographical
+                            vocabulary, evidence and short explanations.
+                        </p>
+
+                        <ul>
+                            <li>Four weathering tests</li>
+                            <li>Five numbered evidence sites</li>
+                            <li>All field-station choices</li>
+                            <li>Two pieces of evidence required</li>
+                            <li>Three-question final check</li>
+                        </ul>
+
+                        <button
+                            class="pathway-button"
+                            type="button"
+                            data-level-choice="standard"
+                        >
+                            Choose standard
+                        </button>
+                    </article>
+
+                    <article
+                        class="pathway-card pathway-advanced"
+                        data-level-card="advanced"
+                    >
+                        <div class="pathway-topline">
+                            <span>Trail 03</span>
+                            <span>Advanced challenge</span>
+                        </div>
+
+                        <h3>Master Geomorphologist</h3>
+
+                        <strong class="year-band">
+                            Working around Years 8 to 9
+                        </strong>
+
+                        <p>
+                            Analyse every clue, use technical
+                            vocabulary and justify an independent
+                            management decision.
+                        </p>
+
+                        <ul>
+                            <li>Four tests with limited hints</li>
+                            <li>Five sites and extra decoys</li>
+                            <li>Risk-score calculation</li>
+                            <li>Developed geographical justification</li>
+                            <li>Four-question final assessment</li>
+                        </ul>
+
+                        <button
+                            class="pathway-button"
+                            type="button"
+                            data-level-choice="advanced"
+                        >
+                            Choose advanced
+                        </button>
+                    </article>
+                </div>
+
+                <div
+                    class="pathway-confirmation hidden"
+                    id="pathwayConfirmation"
+                    aria-live="polite"
+                >
+                    <div>
+                        <span>Pathway selected</span>
+
+                        <strong id="pathwayConfirmationTitle">
+                            Landform Investigator
+                        </strong>
+                    </div>
+
+                    <p id="pathwayConfirmationCopy">
+                        Your investigation has been prepared.
+                    </p>
+
+                    <a
+                        class="button button-small button-teal"
+                        href="#weathering"
+                    >
+                        Enter the lab
+                    </a>
+                </div>
+
+                <section
+                    class="learning-mission hidden"
+                    id="learningMission"
+                    aria-labelledby="learningMissionTitle"
+                >
+                    <div class="learning-mission-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Curriculum connection
+                            </p>
+
+                            <h3 id="learningMissionTitle">
+                                Learning mission
+                            </h3>
+                        </div>
+
+                        <span id="learningYearBand">
+                            Choose a pathway
+                        </span>
+                    </div>
+
+                    <div class="learning-mission-grid">
+                        <article>
+                            <strong>Learning objective</strong>
+                            <p id="learningObjective"></p>
+                        </article>
+
+                        <article>
+                            <strong>Success criteria</strong>
+                            <ul id="successCriteria"></ul>
+                        </article>
+
+                        <article>
+                            <strong>Key words</strong>
+
+                            <div
+                                class="learning-keywords"
+                                id="learningKeywords"
+                            ></div>
+                        </article>
+
+                        <article>
+                            <strong>Evidence of learning</strong>
+                            <p id="learningEvidence"></p>
+                        </article>
+                    </div>
+
+                    <details class="teacher-curriculum">
+                        <summary>
+                            Teacher curriculum notes
+                        </summary>
+
+                        <p id="teacherCurriculumNotes"></p>
+                    </details>
+                </section>
+            </div>
+        </section>
+
+        <div
+            class="quest-content locked"
+            id="questContent"
+            aria-live="polite"
+        >
+            <div
+                class="locked-overlay"
+                id="lockedOverlay"
+            >
+                <div>
+                    <span aria-hidden="true">◇</span>
+
+                    <strong>
+                        Select a pathway to unlock
+                        the investigation
+                    </strong>
+                </div>
+            </div>
+
+            <section
+                class="section lab-section"
+                id="weathering"
+                data-stage="weathering"
+            >
+                <div class="content-width">
+                    <div class="section-heading split-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Stage 01 · Weathering laboratory
+                            </p>
+
+                            <h2>What broke the rock?</h2>
+                        </div>
+
+                        <p>
+                            Weathering breaks rock into smaller
+                            pieces without carrying it away.
+                            Examine each test image and identify
+                            the cause.
+                        </p>
+                    </div>
+
+                    <div class="activity-toolbar">
+                        <div>
+                            <span>Lab progress</span>
+
+                            <strong id="weatheringProgress">
+                                0 of 4 solved
+                            </strong>
+                        </div>
+
+                        <button
+                            class="hint-button"
+                            id="weatheringHintButton"
+                            type="button"
+                        >
+                            Show a hint
+                        </button>
+                    </div>
+
+                    <div
+                        class="weathering-grid"
+                        id="weatheringGrid"
+                    >
+                        <article
+                            class="weathering-card"
+                            data-weathering-card="freeze"
+                        >
+                            <img
+                                src="../images/earth-sculptors-assets/weathering-freeze-thaw.png"
+                                alt="Water and ice widening a crack in rock"
+                            >
+
+                            <div class="weathering-card-body">
+                                <span>Test sample 01</span>
+                                <h3>Cracked mountain rock</h3>
+
+                                <p class="picture-clue">
+                                    Picture clue: water enters a
+                                    crack, freezes and expands.
+                                </p>
+
+                                <label>
+                                    What caused the rock to break?
+
+                                    <select data-weathering-answer="freeze">
+                                        <option value="">
+                                            Choose an answer
+                                        </option>
+                                    </select>
+                                </label>
+
+                                <p
+                                    class="card-feedback"
+                                    data-feedback-for="freeze"
+                                    aria-live="polite"
+                                ></p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="weathering-card"
+                            data-weathering-card="roots"
+                        >
+                            <img
+                                src="../images/earth-sculptors-assets/weathering-tree-roots.png"
+                                alt="Tree roots growing into cracks in rock"
+                            >
+
+                            <div class="weathering-card-body">
+                                <span>Test sample 02</span>
+                                <h3>Forest rock face</h3>
+
+                                <p class="picture-clue">
+                                    Picture clue: a root grows
+                                    wider inside a crack.
+                                </p>
+
+                                <label>
+                                    What caused the rock to break?
+
+                                    <select data-weathering-answer="roots">
+                                        <option value="">
+                                            Choose an answer
+                                        </option>
+                                    </select>
+                                </label>
+
+                                <p
+                                    class="card-feedback"
+                                    data-feedback-for="roots"
+                                    aria-live="polite"
+                                ></p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="weathering-card"
+                            data-weathering-card="chemical"
+                        >
+                            <img
+                                src="../images/earth-sculptors-assets/weathering-chemical.png"
+                                alt="Rock surface altered by water and weak acids"
+                            >
+
+                            <div class="weathering-card-body">
+                                <span>Test sample 03</span>
+                                <h3>Changed rock surface</h3>
+
+                                <p class="picture-clue">
+                                    Picture clue: rainwater slowly
+                                    changes minerals in the rock.
+                                </p>
+
+                                <label>
+                                    What caused the rock to change?
+
+                                    <select data-weathering-answer="chemical">
+                                        <option value="">
+                                            Choose an answer
+                                        </option>
+                                    </select>
+                                </label>
+
+                                <p
+                                    class="card-feedback"
+                                    data-feedback-for="chemical"
+                                    aria-live="polite"
+                                ></p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="weathering-card"
+                            data-weathering-card="heat"
+                        >
+                            <img
+                                src="../images/earth-sculptors-assets/weathering-heat.png"
+                                alt="Rock surface flaking after repeated heating and cooling"
+                            >
+
+                            <div class="weathering-card-body">
+                                <span>Test sample 04</span>
+                                <h3>Flaking desert rock</h3>
+
+                                <p class="picture-clue">
+                                    Picture clue: the rock heats
+                                    during the day and cools at night.
+                                </p>
+
+                                <label>
+                                    What caused the rock to break?
+
+                                    <select data-weathering-answer="heat">
+                                        <option value="">
+                                            Choose an answer
+                                        </option>
+                                    </select>
+                                </label>
+
+                                <p
+                                    class="card-feedback"
+                                    data-feedback-for="heat"
+                                    aria-live="polite"
+                                ></p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div
+                        class="section-feedback"
+                        id="weatheringSectionFeedback"
+                        aria-live="polite"
+                    ></div>
+                </div>
+            </section>
+
+            <section
+                class="section sediment-section"
+                id="sediment"
+                data-stage="sediment"
+            >
+                <div class="content-width">
+                    <div class="section-heading split-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Stage 02 · Sediment Run
+                            </p>
+
+                            <h2>Follow one piece of rock</h2>
+                        </div>
+
+                        <p>
+                            A broken piece of rock begins on a
+                            mountainside and ends beside the sea.
+                            Put its journey in order.
+                        </p>
+                    </div>
+
+                    <div class="sediment-console">
+                        <div class="sediment-story">
+                            <span class="story-number">
+                                CASE OBJECT 17
+                            </span>
+
+                            <div
+                                class="rock-sample"
+                                aria-hidden="true"
+                            >
+                                <i></i>
+                            </div>
+
+                            <h3>A fragment of greywacke</h3>
+
+                            <p>
+                                Click the process cards in the order
+                                the fragment experiences them. Click
+                                a chosen card again to remove it.
+                            </p>
+
+                            <button
+                                class="button button-outline button-small"
+                                id="resetSequenceButton"
+                                type="button"
+                            >
+                                Reset sequence
+                            </button>
+                        </div>
+
+                        <div class="sequence-workspace">
+                            <div
+                                class="sequence-slots"
+                                id="sequenceSlots"
+                                aria-label="Your selected sequence"
+                            >
+                                <div>
+                                    <span>1</span>
+                                    <strong>First</strong>
+
+                                    <em data-sequence-slot="0">
+                                        Empty
+                                    </em>
+                                </div>
+
+                                <div>
+                                    <span>2</span>
+                                    <strong>Next</strong>
+
+                                    <em data-sequence-slot="1">
+                                        Empty
+                                    </em>
+                                </div>
+
+                                <div>
+                                    <span>3</span>
+                                    <strong>Then</strong>
+
+                                    <em data-sequence-slot="2">
+                                        Empty
+                                    </em>
+                                </div>
+
+                                <div>
+                                    <span>4</span>
+                                    <strong>Finally</strong>
+
+                                    <em data-sequence-slot="3">
+                                        Empty
+                                    </em>
+                                </div>
+                            </div>
+
+                            <div
+                                class="process-bank"
+                                id="processBank"
+                            ></div>
+
+                            <button
+                                class="button button-orange"
+                                id="checkSequenceButton"
+                                type="button"
+                            >
+                                Check the journey
+                            </button>
+
+                            <p
+                                class="activity-feedback"
+                                id="sequenceFeedback"
+                                aria-live="polite"
+                            ></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+                        <section
+                class="section evidence-section"
+                id="evidence"
+                data-stage="evidence"
+            >
+                <div class="content-width">
+                    <div class="section-heading split-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Stage 03 · Landscape evidence hunt
+                            </p>
+
+                            <h2>Scan Te Awa Kōhatu</h2>
+                        </div>
+
+                        <p>
+                            Select the numbered evidence points.
+                            Decide what is happening and collect the
+                            clue for your final decision.
+                        </p>
+                    </div>
+
+                    <div class="evidence-progress">
+                        <span>Evidence collected</span>
+
+                        <strong id="evidenceProgress">
+                            0 of 5
+                        </strong>
+
+                        <div>
+                            <i id="evidenceProgressBar"></i>
+                        </div>
+                    </div>
+
+                    <div class="evidence-layout">
+                        <div class="landscape-frame">
+                            <img
+                                src="../images/earth-sculptors-assets/te-awa-kohatu-valley.png"
+                                alt="Te Awa Kōhatu valley showing mountains, glacier, waterfall, river, landslide and coast"
+                            >
+
+                            <button
+                                class="hotspot hotspot-1"
+                                type="button"
+                                data-hotspot="glacier"
+                                aria-label="Open evidence point 1"
+                            >
+                                <span>1</span>
+                            </button>
+
+                            <button
+                                class="hotspot hotspot-2"
+                                type="button"
+                                data-hotspot="waterfall"
+                                aria-label="Open evidence point 2"
+                            >
+                                <span>2</span>
+                            </button>
+
+                            <button
+                                class="hotspot hotspot-3"
+                                type="button"
+                                data-hotspot="river"
+                                aria-label="Open evidence point 3"
+                            >
+                                <span>3</span>
+                            </button>
+
+                            <button
+                                class="hotspot hotspot-4"
+                                type="button"
+                                data-hotspot="landslide"
+                                aria-label="Open evidence point 4"
+                            >
+                                <span>4</span>
+                            </button>
+
+                            <button
+                                class="hotspot hotspot-5"
+                                type="button"
+                                data-hotspot="deposition"
+                                aria-label="Open evidence point 5"
+                            >
+                                <span>5</span>
+                            </button>
+
+                            <div class="image-key">
+                                <span>
+                                    <i class="key-open"></i>
+                                    Unsolved
+                                </span>
+
+                                <span>
+                                    <i class="key-done"></i>
+                                    Collected
+                                </span>
+                            </div>
+                        </div>
+
+                        <aside
+                            class="evidence-terminal"
+                            id="evidenceTerminal"
+                        >
+                            <div class="terminal-header">
+                                <span>Evidence terminal</span>
+
+                                <strong id="terminalCode">
+                                    Select a number
+                                </strong>
+                            </div>
+
+                            <div
+                                class="terminal-empty"
+                                id="terminalEmpty"
+                            >
+                                <span aria-hidden="true">◎</span>
+
+                                <p>
+                                    Choose a numbered point on the
+                                    landscape to begin your analysis.
+                                </p>
+                            </div>
+
+                            <div
+                                class="terminal-analysis hidden"
+                                id="terminalAnalysis"
+                            >
+                                <span
+                                    class="terminal-label"
+                                    id="terminalLabel"
+                                ></span>
+
+                                <h3 id="terminalTitle"></h3>
+
+                                <p id="terminalObservation"></p>
+
+                                <div class="evidence-question">
+    <label for="evidenceAnswer">
+        Which process or force best
+        explains this evidence?
+    </label>
+
+    <select id="evidenceAnswer"></select>
+
+    <button
+        class="button button-teal button-small"
+        id="checkEvidenceButton"
+        type="button"
+    >
+        Collect evidence
+    </button>
+
+    <p
+        class="activity-feedback evidence-feedback"
+        id="evidenceFeedback"
+        aria-live="polite"
+    ></p>
+</div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="section sculptor-section"
+                id="sculptors"
+                data-stage="sculptors"
+            >
+                <div class="content-width">
+                    <div class="section-heading split-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Stage 04 · Sculptor files
+                            </p>
+
+                            <h2>Identify the natural force</h2>
+                        </div>
+
+                        <p>
+                            Different forces leave different shapes
+                            behind. Match each landscape record to
+                            its main sculptor.
+                        </p>
+                    </div>
+
+                    <div class="sculptor-board">
+                        <div
+                            class="force-bank"
+                            id="forceBank"
+                            aria-label="Natural force choices"
+                        ></div>
+
+                        <div
+                            class="landform-files"
+                            id="landformFiles"
+                        ></div>
+                    </div>
+
+                    <button
+                        class="button button-orange"
+                        id="checkSculptorsButton"
+                        type="button"
+                    >
+                        Check all matches
+                    </button>
+
+                    <p
+                        class="activity-feedback"
+                        id="sculptorFeedback"
+                        aria-live="polite"
+                    ></p>
+                </div>
+            </section>
+
+            <section
+                class="section decision-section"
+                id="field-station"
+                data-stage="field-station"
+            >
+                <div class="content-width">
+                    <div class="section-heading split-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Stage 05 · Community decision
+                            </p>
+
+                            <h2>
+                                Where should the field station go?
+                            </h2>
+                        </div>
+
+                        <p>
+                            Choose a safe site that protects
+                            researchers, avoids active hazards and
+                            respects the landscape.
+                        </p>
+                    </div>
+
+                    <div class="decision-layout">
+                        <div>
+                            <div class="station-map">
+                                <img
+                                    src="../images/earth-sculptors-assets/field-station-sites.png"
+                                    alt="Five possible field-station locations in a mountain valley and coastal landscape"
+                                >
+
+                                <button
+                                    class="site-marker site-a"
+                                    type="button"
+                                    data-site="A"
+                                    aria-label="Investigate site A"
+                                >
+                                    A
+                                </button>
+
+                                <button
+                                    class="site-marker site-b"
+                                    type="button"
+                                    data-site="B"
+                                    aria-label="Investigate site B"
+                                >
+                                    B
+                                </button>
+
+                                <button
+                                    class="site-marker site-c"
+                                    type="button"
+                                    data-site="C"
+                                    aria-label="Investigate site C"
+                                >
+                                    C
+                                </button>
+
+                                <button
+                                    class="site-marker site-d"
+                                    type="button"
+                                    data-site="D"
+                                    aria-label="Investigate site D"
+                                >
+                                    D
+                                </button>
+
+                                <button
+                                    class="site-marker site-e"
+                                    type="button"
+                                    data-site="E"
+                                    aria-label="Investigate site E"
+                                >
+                                    E
+                                </button>
+                            </div>
+
+                            <div
+                                class="site-information"
+                                id="siteInformation"
+                                aria-live="polite"
+                            >
+                                <span>Select a site</span>
+
+                                <h3>
+                                    Investigation data will appear here
+                                </h3>
+
+                                <p>
+                                    Use the lettered markers to inspect
+                                    each possible location.
+                                </p>
+                            </div>
+                        </div>
+
+                        <aside class="decision-panel">
+                            <div class="decision-panel-heading">
+                                <span>Field-station proposal</span>
+
+                                <strong id="siteCountLabel">
+                                    Choose from five sites
+                                </strong>
+                            </div>
+
+                            <div
+                                class="advanced-risk-table hidden"
+                                id="advancedRiskTable"
+                            >
+                                <h3>Risk score calculation</h3>
+
+                                <p>
+                                    Add flood risk + slope risk +
+                                    access difficulty. Lower is safer.
+                                </p>
+
+                                <div
+                                    class="risk-calculation"
+                                    id="riskCalculation"
+                                >
+                                    Select a site to view its values.
+                                </div>
+                            </div>
+
+                            <label for="stationChoice">
+                                My recommended site
+                            </label>
+
+                            <select id="stationChoice">
+                                <option value="">
+                                    Choose a site
+                                </option>
+                            </select>
+
+                            <fieldset class="evidence-checkboxes">
+                                <legend>
+                                    Evidence supporting my decision
+                                </legend>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="elevated"
+                                    >
+                                    The site is raised above likely
+                                    flood water.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="stable"
+                                    >
+                                    The ground appears stable and
+                                    gently sloping.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="access"
+                                    >
+                                    Researchers can reach it without
+                                    crossing an active hazard.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="distance"
+                                    >
+                                    It is separated from unstable
+                                    cliffs and moving ice.
+                                </label>
+
+                                <label class="advanced-only">
+                                    <input
+                                        type="checkbox"
+                                        value="kaitiakitanga"
+                                    >
+                                    It limits damage to waterways
+                                    and habitats.
+                                </label>
+
+                                <label class="decoy-evidence">
+                                    <input
+                                        type="checkbox"
+                                        value="view"
+                                    >
+                                    It has the most dramatic view.
+                                </label>
+                            </fieldset>
+
+                            <label for="decisionExplanation">
+                                Explain your choice
+                            </label>
+
+                            <textarea
+                                id="decisionExplanation"
+                                rows="5"
+                                placeholder="This site is safer because..."
+                            ></textarea>
+
+                            <div
+                                class="writing-support"
+                                id="decisionWritingSupport"
+                            ></div>
+
+                            <button
+                                class="button button-orange"
+                                id="submitDecisionButton"
+                                type="button"
+                            >
+                                Submit field-station proposal
+                            </button>
+
+                            <p
+                                class="activity-feedback"
+                                id="decisionFeedback"
+                                aria-live="polite"
+                            ></p>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="section journal-section"
+                id="journal"
+                data-stage="journal"
+            >
+                <div class="content-width">
+                    <div class="section-heading split-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Stage 06 · Field journal
+                            </p>
+
+                            <h2>
+                                Record the case in your book
+                            </h2>
+                        </div>
+
+                        <p>
+                            This is the main written record of your
+                            investigation. Your teacher may ask you
+                            to complete it in your geography book.
+                        </p>
+                    </div>
+
+                    <div class="journal-layout">
+                        <article class="bookwork-card">
+                            <div class="bookwork-heading">
+                                <span>Bookwork task</span>
+
+                                <strong id="journalLevelLabel">
+                                    Pathway not selected
+                                </strong>
+                            </div>
+
+                            <h3 id="journalTitle">
+                                Te Awa Kōhatu field report
+                            </h3>
+
+                            <ol id="journalPrompts"></ol>
+
+                            <div
+                                class="word-bank hidden"
+                                id="journalWordBank"
+                            >
+                                <strong>Word bank</strong>
+                                <div></div>
+                            </div>
+
+                            <button
+                                class="example-button"
+                                id="openExampleButton"
+                                type="button"
+                            >
+                                Show an unrelated practice example
+                            </button>
+
+                            <label class="journal-check">
+                                <input
+                                    type="checkbox"
+                                    id="journalCompleteCheckbox"
+                                >
+                                I have completed the field report
+                                in my book.
+                            </label>
+                        </article>
+
+                        <aside class="field-notes">
+                            <span>Investigator notes</span>
+
+                            <h3>Your collected evidence</h3>
+
+                            <div id="collectedEvidenceSummary"></div>
+                        </aside>
+                    </div>
+
+                    <div class="final-check">
+                        <div class="final-check-heading">
+                            <div>
+                                <span>Final assessment</span>
+                                <h3>Close the landscape case</h3>
+                            </div>
+
+                            <strong id="quizQuestionCount">
+                                Answer all questions
+                            </strong>
+                        </div>
+
+                        <form id="finalQuiz">
+                            <fieldset data-quiz-question="1">
+                                <legend>
+                                    1. Which statement correctly
+                                    describes weathering?
+                                </legend>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz1"
+                                        value="breaks"
+                                    >
+                                    It breaks rock down in the same
+                                    place.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz1"
+                                        value="moves"
+                                    >
+                                    It carries sediment to a new place.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz1"
+                                        value="drops"
+                                    >
+                                    It drops sediment when energy
+                                    decreases.
+                                </label>
+                            </fieldset>
+
+                            <fieldset data-quiz-question="2">
+                                <legend>
+                                    2. Why is loose sediment often
+                                    deposited near a river mouth?
+                                </legend>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz2"
+                                        value="slows"
+                                    >
+                                    The river slows and loses energy.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz2"
+                                        value="freezes"
+                                    >
+                                    The whole river freezes.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz2"
+                                        value="steepens"
+                                    >
+                                    The slope suddenly becomes steeper.
+                                </label>
+                            </fieldset>
+
+                            <fieldset data-quiz-question="3">
+                                <legend>
+                                    3. Which evidence most strongly
+                                    suggests an unsafe building site?
+                                </legend>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz3"
+                                        value="hazard"
+                                    >
+                                    Fresh debris below a steep
+                                    unstable slope.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz3"
+                                        value="grass"
+                                    >
+                                    Short grass on gently sloping ground.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz3"
+                                        value="view"
+                                    >
+                                    A clear view of the mountains.
+                                </label>
+                            </fieldset>
+
+                            <fieldset data-quiz-question="4">
+                                <legend>
+                                    4. A river becomes slower after
+                                    entering flatter land. What is the
+                                    most likely result?
+                                </legend>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz4"
+                                        value="deposit"
+                                    >
+                                    More of its sediment is deposited.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz4"
+                                        value="carry"
+                                    >
+                                    It can carry much larger rocks.
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="quiz4"
+                                        value="weather"
+                                    >
+                                    Weathering stops across the
+                                    catchment.
+                                </label>
+                            </fieldset>
+
+                            <button
+                                class="button button-orange"
+                                id="completeQuestButton"
+                                type="submit"
+                            >
+                                Complete Quest 04
+                            </button>
+
+                            <p
+                                class="activity-feedback"
+                                id="quizFeedback"
+                                aria-live="polite"
+                            ></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog
+        class="practice-dialog"
+        id="practiceDialog"
+        aria-labelledby="practiceTitle"
+    >
+        <button
+            class="dialog-close"
+            id="closePracticeButton"
+            type="button"
+            aria-label="Close practice example"
+        >
+            ×
+        </button>
+
+        <div class="practice-grid">
+            <img
+                src="../images/earth-sculptors-assets/stone-bay-practice.png"
+                alt="Imaginary Stone Bay with cliffs, a stream, beach, dunes and a sea arch"
+            >
+
+            <div>
+                <p class="eyebrow">
+                    Unrelated practice location
+                </p>
+
+                <h2 id="practiceTitle">
+                    Stone Bay example
+                </h2>
+
+                <p>
+                    This imaginary coastline is not part of
+                    Te Awa Kōhatu. Use it to practise the
+                    structure of a geographical explanation.
+                </p>
+
+                <div class="example-response">
+                    <strong>Example structure</strong>
+
+                    <p>
+                        <b>Observation:</b>
+                        The stream carries small pieces of
+                        sediment towards the bay.
+                    </p>
+
+                    <p>
+                        <b>Process:</b>
+                        When the water reaches flatter land,
+                        it becomes slower.
+                    </p>
+
+                    <p>
+                        <b>Result:</b>
+                        Some sediment is deposited and gradually
+                        builds part of the beach.
+                    </p>
+
+                    <p>
+                        <b>Decision:</b>
+                        A field shelter should remain away from
+                        the stream mouth because the channel and
+                        deposited material may change.
+                    </p>
+                </div>
+
+                <p class="practice-warning">
+                    Do not copy this response. It demonstrates
+                    a writing structure, not the answer to your
+                    real investigation.
+                </p>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog
+        class="results-dialog"
+        id="resultsDialog"
+        aria-labelledby="resultsTitle"
+    >
+        <button
+            class="dialog-close"
+            id="closeResultsButton"
+            type="button"
+            aria-label="Close results"
+        >
+            ×
+        </button>
+
+        <div class="results-summary">
+            <p class="eyebrow">Case complete</p>
+
+            <h2 id="resultsTitle">
+                Te Awa Kōhatu protected
+            </h2>
+
+            <p>
+                You followed the evidence, explained how natural
+                forces shape the land and made a responsible
+                field-station decision.
+            </p>
+
+            <div class="result-stats">
+                <div>
+                    <span>Pathway</span>
+
+                    <strong id="resultPathway">
+                        Investigator
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Evidence</span>
+
+                    <strong id="resultEvidence">
+                        5 collected
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Case status</span>
+                    <strong>Closed</strong>
+                </div>
+            </div>
+        </div>
+
+        <section
+            class="geogogo-reward"
+            id="geogogoReward"
+            aria-labelledby="geogogoRewardTitle"
+        >
+            <div class="reward-heading">
+                <div>
+                    <span>
+                        Landscape reward detected
+                    </span>
+
+                    <h3 id="geogogoRewardTitle">
+                        One GeoGogo recovered
+                    </h3>
+                </div>
+
+                <div class="reward-code">
+                    ES04
+                </div>
+            </div>
+
+            <div
+                class="reward-pack"
+                id="rewardPack"
+            >
+                <div
+                    class="reward-energy"
+                    aria-hidden="true"
+                ></div>
+
+                <button
+                    class="reward-crate"
+                    id="rewardCrateButton"
+                    type="button"
+                    aria-label="Open the GeoGogo expedition chest"
+                >
+                    <img
+                        class="reward-crate-image"
+                        src="../images/rewards/reward-expedition-chest.png"
+                        alt=""
+                        draggable="false"
+                    >
+
+                    <span class="reward-crate-instruction">
+                        Click to open
+                    </span>
+                </button>
+            </div>
+
+            <div
+                class="reward-reveal hidden"
+                id="rewardReveal"
+            >
+                <div
+                    class="reward-burst"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="reward-character-stage">
+                    <div
+                        class="reward-character-glow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <img
+                        class="reward-character"
+                        src="../images/rewards/reward-landform-guardian.png"
+                        alt="Landform Guardian GeoGogo, a powerful guardian made from sandstone, roots, river stones and plants"
+                        draggable="false"
+                    >
+                </div>
+
+                <div class="reward-information">
+                    <span>GeoGogo unlocked</span>
+
+                    <h3>Landform Guardian</h3>
+
+                    <p>
+                        This ancient guardian carries stone,
+                        roots, sediment and flowing water. It
+                        protects landscapes by understanding
+                        how they change.
+                    </p>
+
+                    <div class="reward-traits">
+                        <span>Weathering</span>
+                        <span>Erosion</span>
+                        <span>Kaitiakitanga</span>
+                    </div>
+                </div>
+
+                <button
+                    class="button button-orange"
+                    id="claimGeoGogoButton"
+                    type="button"
+                >
+                    Add to my collection
+                </button>
+            </div>
+
+            <div
+                class="reward-owned-message hidden"
+                id="rewardOwnedMessage"
+                aria-live="polite"
+            >
+                <span aria-hidden="true">✓</span>
+
+                <div>
+                    <strong>
+                        Landform Guardian collected
+                    </strong>
+
+                    <p>
+                        Your GeoGogo has been added to the
+                        collection cabinet on the GeoQuest
+                        homepage.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="dialog-actions">
+            <button
+                class="button button-outline"
+                id="reviewQuestButton"
+                type="button"
+            >
+                Review investigation
+            </button>
+
+            <a
+                class="button button-teal hidden"
+                id="viewCollectionButton"
+                href="../index.html#geogogo-collection"
+            >
+                View my collection
+            </a>
+
+            <a
+                class="button button-orange"
+                href="../index.html"
+            >
+                Return to GeoQuest
+            </a>
+        </div>
+    </dialog>
+
+    <script src="earth-sculptors.js"></script>
+</body>
+</html>

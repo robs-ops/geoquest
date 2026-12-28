@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en-NZ">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="description"
+        content="Explore three fictional journeys through the belongings people carry. GeoQuest Quest 10."
+    >
+
+    <title>
+        People on the Move | GeoQuest 10
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="people-on-the-move.css"
+    >
+
+    <script
+        defer
+        src="people-on-the-move.js"
+    ></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to activity
+    </a>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <a class="logo" href="../index.html">
+            GEOQUEST
+        </a>
+
+        <span class="quest-label">
+            QUEST 10
+        </span>
+
+        <span class="series">
+            PEOPLE ON THE MOVE
+        </span>
+
+        <nav aria-label="Journey stages">
+
+            <button
+                data-page="departures"
+                aria-current="page"
+            >
+                Departures
+            </button>
+
+            <button data-page="unpack">
+                Unpack a story
+            </button>
+
+            <button data-page="reasons">
+                Make connections
+            </button>
+
+            <button data-page="journal">
+                Your journal
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main id="main" tabindex="-1">
+
+        <!-- DEPARTURE LOUNGE -->
+
+        <section
+            id="departures"
+            class="page departures"
+        >
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    THE FINAL QUEST / THREE FICTIONAL JOURNEYS
+                </p>
+
+                <h1>
+                    ONE SUITCASE.<br>
+                    <em>
+                        A NEW<br>
+                        BEGINNING.
+                    </em>
+                </h1>
+
+                <p class="hero-intro">
+                    Discover why people move—and what
+                    they carry with them.
+                </p>
+
+                <p class="tape">
+                    Every journey has more than one reason.
+                </p>
+
+                <button
+                    class="sun"
+                    id="startButton"
+                >
+                    Open a suitcase
+                </button>
+
+            </div>
+
+            <div
+                class="luggage-choices"
+                aria-label="Choose a fictional journey"
+            >
+
+                <button
+                    class="luggage-tag coral-tag"
+                    data-story="mele"
+                >
+
+                    <img
+                        src="../images/people-on-the-move/mele.png"
+                        alt=""
+                    >
+
+                    <b>Mele</b>
+
+                    <span>
+                        Apia to Auckland
+                    </span>
+
+                    <small>
+                        Family, work &amp; a new school
+                    </small>
+
+                </button>
+
+                <button
+                    class="luggage-tag sage-tag"
+                    data-story="ari"
+                >
+
+                    <img
+                        src="../images/people-on-the-move/ari.png"
+                        alt=""
+                    >
+
+                    <b>Ari</b>
+
+                    <span>
+                        Whangārei to Hamilton
+                    </span>
+
+                    <small>
+                        A move within Aotearoa
+                    </small>
+
+                </button>
+
+                <button
+                    class="luggage-tag blue-tag"
+                    data-story="noor"
+                >
+
+                    <img
+                        src="../images/people-on-the-move/noor.png"
+                        alt=""
+                    >
+
+                    <b>Noor</b>
+
+                    <span>
+                        A journey to safety
+                    </span>
+
+                    <small>
+                        Leaving conflict; keeping connections
+                    </small>
+
+                </button>
+
+            </div>
+
+            <p class="hero-caption">
+                Fictional people and AI-generated illustrations.
+                Not every journey involves an airport.
+            </p>
+
+        </section>
+
+        <!-- UNPACK A STORY -->
+
+        <section
+            id="unpack"
+            class="page paper"
+            hidden
+        >
+
+            <div class="story-toolbar">
+
+                <div
+                    id="storySwitch"
+                    class="story-switch"
+                    role="group"
+                    aria-label="Switch journey"
+                ></div>
+
+                <button
+                    class="quiet"
+                    id="guideButton"
+                >
+                    How this works
+                </button>
+
+            </div>
+
+            <header class="story-heading">
+
+                <img
+                    id="storyPortrait"
+                    src="../images/people-on-the-move/mele.png"
+                    alt=""
+                >
+
+                <div>
+
+                    <p class="eyebrow">
+                        OPEN THE OBJECTS. FIND THE PERSON.
+                    </p>
+
+                    <h1 id="storyTitle">
+                        MELE’S STORY
+                    </h1>
+
+                    <p id="storyRoute"></p>
+
+                </div>
+
+                <button
+                    class="tag-action"
+                    id="useStory"
+                >
+                    Use this journey for my book
+                </button>
+
+            </header>
+
+            <p
+                id="storyContext"
+                class="context"
+            ></p>
+
+            <div class="unpack-layout">
+
+                <div>
+
+                    <div class="suitcase-stage">
+
+                        <img
+                            id="suitcaseImage"
+                            src="../images/people-on-the-move/mele-suitcase.png"
+                            alt="Open suitcase with four personal belongings"
+                        >
+
+                        <div id="hotspots"></div>
+
+                    </div>
+
+                    <p
+                        id="objectProgress"
+                        class="object-progress"
+                        role="status"
+                    ></p>
+
+                </div>
+
+                <aside class="story-side">
+
+                    <article class="speech-bubble">
+
+                        <p
+                            class="eyebrow"
+                            id="objectType"
+                        >
+                            A VOICE BEHIND THE LUGGAGE
+                        </p>
+
+                        <h2 id="objectTitle">
+                            Start with a belonging
+                        </h2>
+
+                        <blockquote
+                            id="storyText"
+                        ></blockquote>
+
+                        <div class="speech-controls">
+
+                            <button
+                                class="coral"
+                                id="playStory"
+                            >
+                                Play story
+                            </button>
+
+                            <button id="readFull">
+                                Read full text
+                            </button>
+
+                            <button
+                                id="stopStory"
+                                class="quiet"
+                            >
+                                Stop audio
+                            </button>
+
+                            <label>
+
+                                <input
+                                    id="readAloud"
+                                    type="checkbox"
+                                >
+
+                                Read aloud
+
+                            </label>
+
+                        </div>
+
+                        <p
+                            id="speechStatus"
+                            class="small"
+                            role="status"
+                        ></p>
+
+                    </article>
+
+                    <div class="sticky-note">
+
+                        <b>
+                            Think like a geographer
+                        </b>
+
+                        <p id="objectPrompt"></p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <div class="journey-trail">
+
+                <span>
+                    Explore the objects
+                </span>
+
+                <span>
+                    Explain the reasons
+                </span>
+
+                <span>
+                    Make your journal
+                </span>
+
+                <button
+                    class="ink-button"
+                    data-page="reasons"
+                >
+                    Make connections
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PUSH, PULL AND COMMUNITY CHANGE -->
+
+        <section
+            id="reasons"
+            class="page paper"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <p class="eyebrow">
+                    THE CLUES BECOME A STORY
+                </p>
+
+                <h1>
+                    WHY MOVE?<br>
+                    <em>WHAT CHANGES?</em>
+                </h1>
+
+                <p id="reasonIntro"></p>
+
+            </div>
+
+            <div class="definition-ribbon">
+
+                <p>
+                    <b>Push</b>
+                    A pressure encouraging someone to leave.
+                </p>
+
+                <p>
+                    <b>Pull</b>
+                    Something attracting someone to a destination.
+                </p>
+
+                <p>
+                    <b>Challenge</b>
+                    A difficulty during or after moving.
+                </p>
+
+            </div>
+
+            <p class="care-note">
+                These categories help us think—not judge.
+                A person can have several reasons, and not
+                everyone has the same freedom to choose.
+            </p>
+
+            <div
+                id="reasonQuestions"
+                class="reason-questions"
+            ></div>
+
+            <article class="comparison">
+
+                <h2>
+                    One journey is not everyone’s journey.
+                </h2>
+
+                <p id="comparisonStatus"></p>
+
+                <div id="compareNotes"></div>
+
+                <button
+                    class="quiet"
+                    id="compareButton"
+                >
+                    Explore another person
+                </button>
+
+            </article>
+
+            <article class="place-change">
+
+                <p class="eyebrow">
+                    PEOPLE CHANGE PLACES, TOO
+                </p>
+
+                <h2>
+                    A new community, shaped together
+                </h2>
+
+                <p id="placeScenario"></p>
+
+                <fieldset id="placeOptions">
+
+                    <legend>
+                        Which explanation uses the
+                        scenario evidence?
+                    </legend>
+
+                </fieldset>
+
+                <button
+                    class="ink-button"
+                    id="checkPlace"
+                >
+                    Check my explanation
+                </button>
+
+                <p
+                    id="placeFeedback"
+                    role="status"
+                ></p>
+
+            </article>
+
+            <div class="bottom-action">
+
+                <p
+                    id="connectionStatus"
+                    role="status"
+                ></p>
+
+                <button
+                    class="coral"
+                    data-page="journal"
+                >
+                    Make my journey spread
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKWORK -->
+
+        <section
+            id="journal"
+            class="page paper"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <p class="eyebrow">
+                    YOUR FIELD JOURNAL / ABOUT 15–20 MINUTES
+                </p>
+
+                <h1>
+                    A JOURNEY.<br>
+                    <em>NOT JUST A DESTINATION.</em>
+                </h1>
+
+                <p id="journalChoice"></p>
+
+            </div>
+
+            <div class="example-banner">
+
+                <div>
+
+                    <b>
+                        SEE WHAT YOUR BOOKWORK COULD LOOK LIKE
+                    </b>
+
+                    <p>
+                        A different person. A different journey.
+                        Borrow the layout, not the answers.
+                    </p>
+
+                </div>
+
+                <button
+                    class="sun"
+                    id="exampleButton"
+                >
+                    Open the finished example
+                </button>
+
+                <button
+                    class="quiet"
+                    id="printButton"
+                >
+                    Print a blank guide
+                </button>
+
+            </div>
+
+            <div class="journal-layout">
+
+                <article class="journal-brief">
+
+                    <h2>
+                        Make one double-page spread
+                    </h2>
+
+                    <p class="small">
+                        A single page is fine if space or time
+                        is limited. Simple shapes are enough.
+                    </p>
+
+                    <ol>
+
+                        <li>
+
+                            <b>Trace the journey.</b>
+
+                            Add a title and a simple route diagram
+                            with labelled places, a direction of
+                            travel and a key. It can be
+                            schematic—not to scale. Use the
+                            route guide below.
+
+                        </li>
+
+                        <li>
+
+                            <b>Choose three belongings.</b>
+
+                            Draw small, simple versions.
+                            Under each, explain what it tells
+                            you about the person. Use the
+                            actual clues, not guesses.
+
+                        </li>
+
+                        <li>
+
+                            <b>Write an arrival postcard.</b>
+
+                            About five sentences: a pressure to
+                            leave, an attraction at the destination,
+                            something missed, something carried
+                            forward, and a hope or challenge.
+
+                        </li>
+
+                        <li>
+
+                            <b>Look beyond one person.</b>
+
+                            Add a comparison sentence about another
+                            journey. Then explain one change in
+                            the destination community using
+                            the activity evidence.
+
+                        </li>
+
+                    </ol>
+
+                    <button
+                        class="quiet"
+                        id="routeButton"
+                    >
+                        Show my route guide
+                    </button>
+
+                    <details>
+
+                        <summary>
+                            Sentence starters &amp; drawing help
+                        </summary>
+
+                        <p>
+                            “One reason … left was … .
+                            The … clue tells me this.”
+                        </p>
+
+                        <p>
+                            “… attracted them because … .
+                            They still feel connected to … .”
+                        </p>
+
+                        <p>
+                            “Unlike …, … . Both … .”
+                        </p>
+
+                        <p>
+                            “The community changed when …,
+                            which meant … .”
+                        </p>
+
+                        <p>
+                            Draw a photo as a rectangle,
+                            a notebook as two rectangles and
+                            a bracelet as a loop. Labels matter
+                            more than drawing skill.
+                        </p>
+
+                    </details>
+
+                    <details>
+
+                        <summary>
+                            Finished early? Extend your journey
+                        </summary>
+
+                        <p>
+                            Compare a third person. Explain why
+                            a push factor and a pull factor can
+                            operate together. Add a follow-up
+                            postcard six months later, clearly
+                            labelled as your imagined continuation.
+                            Suggest how a school can welcome a
+                            newcomer without expecting them to
+                            abandon existing connections.
+                        </p>
+
+                    </details>
+
+                </article>
+
+                <aside class="passport-check">
+
+                    <p class="eyebrow">
+                        YOUR JOURNEY STAMP
+                    </p>
+
+                    <h2>
+                        Ready to share?
+                    </h2>
+
+                    <div id="journalChecks"></div>
+
+                    <p
+                        id="finishStatus"
+                        role="status"
+                    ></p>
+
+                    <button
+                        class="ink-button"
+                        id="finishButton"
+                    >
+                        Complete my journey
+                    </button>
+
+                    <p class="small">
+                        These ticks are your self-check,
+                        not automated marking. Your writing
+                        stays in your book.
+                    </p>
+
+                </aside>
+
+            </div>
+
+            <!-- VISUAL LAYOUT GUIDE -->
+
+            <div class="journal-preview">
+
+                <div class="journal-page">
+
+                    <span class="handwritten">
+                        What I left behind…
+                    </span>
+
+                    <h2>
+                        Your person’s journey
+                    </h2>
+
+                    <div class="draw-space">
+
+                        A simple route diagram<br>
+
+                        <small>
+                            Places · direction · key ·
+                            “not to scale”
+                        </small>
+
+                    </div>
+
+                    <p>
+                        Belonging + evidence + what it means
+                    </p>
+
+                    <div class="object-doodles">
+
+                        <span>Photo</span>
+                        <span>Notebook</span>
+                        <span>Bracelet</span>
+
+                    </div>
+
+                </div>
+
+                <div class="journal-page">
+
+                    <span class="handwritten">
+                        What lies ahead…
+                    </span>
+
+                    <h2>
+                        A postcard from arrival
+                    </h2>
+
+                    <p>
+                        Dear …,
+                    </p>
+
+                    <div class="writing-lines"></div>
+
+                    <p>
+                        One comparison. One community change.
+                    </p>
+
+                    <p class="stamp">
+                        KEEP THE CONNECTIONS
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Every story here is fictional.
+            No one has to share personal or family migration
+            experiences. Choose a different journey at any time.
+        </p>
+
+        <div>
+
+            <button id="teacherButton">
+                Teacher guide
+            </button>
+
+            <button id="resetButton">
+                Reset this quest
+            </button>
+
+            <a href="../index.html">
+                GeoQuest home
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- SHARED INFORMATION DIALOG -->
+
+    <dialog
+        id="infoDialog"
+        aria-labelledby="dialogTitle"
+    >
+
+        <div class="dialog-top">
+
+            <h2 id="dialogTitle"></h2>
+
+            <button
+                id="closeDialog"
+                aria-label="Close dialog"
+            >
+                Close
+            </button>
+
+        </div>
+
+        <div id="dialogBody"></div>
+
+    </dialog>
+
+    <!-- STATUS MESSAGE -->
+
+    <p
+        id="toast"
+        class="toast"
+        role="status"
+        hidden
+    ></p>
+
+</body>
+</html>

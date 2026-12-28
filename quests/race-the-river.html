@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="GeoQuest 05: Race the River"
+    >
+
+    <title>
+        GeoQuest 05 | Race the River
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="race-the-river.css"
+    >
+</head>
+
+<body>
+
+    <a
+        class="skip-link"
+        href="#mainContent"
+    >
+        Skip to the quest
+    </a>
+
+    <!-- =================================================
+         TOP NAVIGATION
+         ================================================= -->
+
+    <header class="quest-header">
+
+        <div class="quest-header__brand">
+
+            <a
+                class="quest-logo"
+                href="../index.html"
+                aria-label="Return to the GeoQuest homepage"
+            >
+                <span class="quest-logo__mark">
+                    GQ
+                </span>
+
+                <span class="quest-logo__text">
+                    <strong>GeoQuest</strong>
+                    <small>River Mission</small>
+                </span>
+            </a>
+
+            <div class="quest-header__title">
+
+                <span>
+                    Quest 05
+                </span>
+
+                <strong>
+                    Race the River
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="quest-header__actions">
+
+            <button
+                class="header-button"
+                id="openInstructionsButton"
+                type="button"
+            >
+                How to play
+            </button>
+
+            <button
+                class="header-button header-button--danger"
+                id="restartQuestButton"
+                type="button"
+            >
+                Restart quest
+            </button>
+
+            <a
+                class="header-button"
+                href="../index.html#quests"
+            >
+                Exit quest
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- =================================================
+         STAGE NAVIGATION
+         ================================================= -->
+
+    <nav
+        class="stage-navigation"
+        id="stageNavigation"
+        aria-label="Quest progress"
+    >
+
+        <button
+            class="stage-tab is-active"
+            type="button"
+            data-stage-link="briefing"
+        >
+            <span>00</span>
+            Briefing
+        </button>
+
+        <button
+            class="stage-tab is-locked"
+            type="button"
+            data-stage-link="river-parts"
+            disabled
+        >
+            <span>01</span>
+            River Map
+        </button>
+
+        <button
+            class="stage-tab is-locked"
+            type="button"
+            data-stage-link="river-run"
+            disabled
+        >
+            <span>02</span>
+            River Run
+        </button>
+
+        <button
+            class="stage-tab is-locked"
+            type="button"
+            data-stage-link="evidence"
+            disabled
+        >
+            <span>03</span>
+            Evidence
+        </button>
+
+        <button
+            class="stage-tab is-locked"
+            type="button"
+            data-stage-link="bookwork"
+            disabled
+        >
+            <span>04</span>
+            Field Log
+        </button>
+
+        <button
+            class="stage-tab is-locked"
+            type="button"
+            data-stage-link="decision"
+            disabled
+        >
+            <span>05</span>
+            Decision
+        </button>
+
+        <button
+            class="stage-tab is-locked"
+            type="button"
+            data-stage-link="journal"
+            disabled
+        >
+            <span>06</span>
+            Journal
+        </button>
+
+    </nav>
+
+    <main id="mainContent">
+
+        <!-- =============================================
+             HERO
+             ============================================= -->
+
+        <section class="quest-hero">
+
+            <div class="quest-hero__overlay"></div>
+
+            <div class="quest-hero__content">
+
+                <p class="eyebrow">
+                    Quest 05 · River Systems
+                </p>
+
+                <h1>
+                    Race the
+                    <span>River</span>
+                </h1>
+
+                <p class="quest-hero__summary">
+                    Guide an expedition raft from a mountain
+                    source to the ocean. Investigate how the
+                    river changes, collect evidence and avoid
+                    the dangers hidden downstream.
+                </p>
+
+                <div class="quest-hero__tags">
+
+                    <span>Source</span>
+                    <span>Processes</span>
+                    <span>Landforms</span>
+                    <span>Flood Risk</span>
+
+                </div>
+
+                <a
+                    class="primary-button"
+                    href="#pathwaySelection"
+                >
+                    Begin river mission
+                    <span aria-hidden="true">↓</span>
+                </a>
+
+            </div>
+
+            <aside class="mission-status-card">
+
+                <p class="eyebrow">
+                    Live river report
+                </p>
+
+                <h2>
+                    Te Awa Kōrari
+                </h2>
+
+                <dl>
+
+                    <div>
+                        <dt>Weather</dt>
+                        <dd>Heavy rain approaching</dd>
+                    </div>
+
+                    <div>
+                        <dt>River level</dt>
+                        <dd>Rising</dd>
+                    </div>
+
+                    <div>
+                        <dt>Mission</dt>
+                        <dd>Reach the coast safely</dd>
+                    </div>
+
+                </dl>
+
+            </aside>
+
+        </section>
+
+        <!-- =============================================
+             PATHWAY SELECTION
+             ============================================= -->
+
+        <section
+            class="pathway-section"
+            id="pathwaySelection"
+        >
+
+            <header class="section-heading">
+
+                <p class="eyebrow">
+                    Choose your expedition route
+                </p>
+
+                <h2>
+                    Select your challenge level
+                </h2>
+
+                <p>
+                    You must choose a pathway before the river
+                    mission will open. You cannot change pathways
+                    after beginning unless you restart the quest.
+                </p>
+
+            </header>
+
+            <div
+                class="pathway-grid"
+                id="pathwayGrid"
+            >
+
+                <!-- GUIDED -->
+
+                <article
+                    class="pathway-card pathway-card--guided"
+                    data-pathway-card="guided"
+                >
+
+                    <div class="pathway-number">
+                        01
+                    </div>
+
+                    <p class="pathway-type">
+                        Extra support
+                    </p>
+
+                    <h3>
+                        Guided River Scout
+                    </h3>
+
+                    <p class="pathway-description">
+                        Short instructions, picture clues,
+                        a slower raft and helpful hints.
+                    </p>
+
+                    <div class="pathway-year">
+                        Working around Years 4–5
+                    </div>
+
+                    <ul>
+                        <li>Simple geographical words</li>
+                        <li>Picture-supported questions</li>
+                        <li>Slower river speed</li>
+                        <li>Four raft health points</li>
+                        <li>Immediate hints</li>
+                        <li>Short bookwork task</li>
+                    </ul>
+
+                    <button
+                        class="pathway-button"
+                        type="button"
+                        data-select-pathway="guided"
+                    >
+                        Choose Guided River Scout
+                    </button>
+
+                </article>
+
+                <!-- STANDARD -->
+
+                <article
+                    class="pathway-card pathway-card--standard"
+                    data-pathway-card="standard"
+                >
+
+                    <div class="recommended-ribbon">
+                        Recommended
+                    </div>
+
+                    <div class="pathway-number">
+                        02
+                    </div>
+
+                    <p class="pathway-type">
+                        Standard challenge
+                    </p>
+
+                    <h3>
+                        River Investigator
+                    </h3>
+
+                    <p class="pathway-description">
+                        Complete the full mission using river
+                        evidence, geographical vocabulary and
+                        short explanations.
+                    </p>
+
+                    <div class="pathway-year">
+                        Working around Years 6–7
+                    </div>
+
+                    <ul>
+                        <li>Full river activities</li>
+                        <li>Standard river speed</li>
+                        <li>Three raft health points</li>
+                        <li>Mixed question types</li>
+                        <li>Some clues available</li>
+                        <li>Annotated field log</li>
+                    </ul>
+
+                    <button
+                        class="pathway-button"
+                        type="button"
+                        data-select-pathway="standard"
+                    >
+                        Choose River Investigator
+                    </button>
+
+                </article>
+
+                <!-- EXPERT -->
+
+                <article
+                    class="pathway-card pathway-card--expert"
+                    data-pathway-card="expert"
+                >
+
+                    <div class="pathway-number">
+                        03
+                    </div>
+
+                    <p class="pathway-type">
+                        Advanced challenge
+                    </p>
+
+                    <h3>
+                        River Systems Expert
+                    </h3>
+
+                    <p class="pathway-description">
+                        Analyse river processes, connect evidence
+                        and justify decisions with limited support.
+                    </p>
+
+                    <div class="pathway-year">
+                        Working around Years 8–9
+                    </div>
+
+                    <ul>
+                        <li>Technical vocabulary</li>
+                        <li>Faster river speed</li>
+                        <li>Three raft health points</li>
+                        <li>Limited hints</li>
+                        <li>Detailed evidence analysis</li>
+                        <li>Written justification</li>
+                    </ul>
+
+                    <button
+                        class="pathway-button"
+                        type="button"
+                        data-select-pathway="expert"
+                    >
+                        Choose River Systems Expert
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p
+                class="pathway-message"
+                id="pathwayMessage"
+                role="status"
+                aria-live="polite"
+            >
+                Select one pathway to unlock the expedition.
+            </p>
+
+        </section>
+
+        <!-- =============================================
+             SELECTED PATHWAY AND CURRICULUM
+             Hidden until a pathway is selected
+             ============================================= -->
+
+        <section
+            class="curriculum-section hidden"
+            id="curriculumSection"
+            aria-labelledby="curriculumTitle"
+        >
+
+            <div class="selected-pathway-banner">
+
+                <div>
+                    <span>Your selected pathway</span>
+
+                    <strong id="selectedPathwayName">
+                        River Investigator
+                    </strong>
+                </div>
+
+                <button
+                    id="changePathwayButton"
+                    type="button"
+                >
+                    Change pathway
+                </button>
+
+            </div>
+
+            <header class="section-heading">
+
+                <p class="eyebrow">
+                    Mission learning
+                </p>
+
+                <h2 id="curriculumTitle">
+                    What you will learn
+                </h2>
+
+            </header>
+
+            <div class="curriculum-grid">
+
+                <article class="curriculum-panel">
+
+                    <h3>
+                        Learning objective
+                    </h3>
+
+                    <p id="learningObjective">
+                        Understand how a river changes from its
+                        source to its mouth.
+                    </p>
+
+                </article>
+
+                <article class="curriculum-panel">
+
+                    <h3>
+                        Success criteria
+                    </h3>
+
+                    <ul id="successCriteria"></ul>
+
+                </article>
+
+                <article class="curriculum-panel">
+
+                    <h3>
+                        Key words
+                    </h3>
+
+                    <div
+                        class="keyword-list"
+                        id="keywordList"
+                    ></div>
+
+                </article>
+
+                <article class="curriculum-panel">
+
+                    <h3>
+                        Evidence of learning
+                    </h3>
+
+                    <p id="evidenceOfLearning"></p>
+
+                </article>
+
+            </div>
+
+            <details class="teacher-notes">
+
+                <summary>
+                    Teacher curriculum notes
+                </summary>
+
+                <div class="teacher-notes__content">
+
+                    <p>
+                        This quest develops understanding of river
+                        systems, interactions between natural
+                        processes and environments, and the ways
+                        people respond to geographical risk.
+                    </p>
+
+                    <p>
+                        The website provides digital evidence through
+                        the river map, game results and final decision.
+                        The River Expedition Log provides a book-based
+                        learning record.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <button
+                class="primary-button"
+                id="enterMissionButton"
+                type="button"
+            >
+                Enter the river mission
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </section>
+
+        <!-- =============================================
+             LOCKED MESSAGE
+             ============================================= -->
+
+        <section
+            class="mission-locked-panel"
+            id="missionLockedPanel"
+        >
+
+            <div class="lock-symbol" aria-hidden="true">
+                ◇
+            </div>
+
+            <h2>
+                River mission locked
+            </h2>
+
+            <p>
+                Select a challenge pathway above to begin.
+            </p>
+
+        </section>
+
+        <!-- =============================================
+             QUEST CONTENT
+             Only displayed after pathway selection
+             ============================================= -->
+
+        <div
+            class="quest-content hidden"
+            id="questContent"
+        >
+
+            <!-- =========================================
+                 STAGE 00: BRIEFING
+                 ========================================= -->
+
+            <section
+                class="quest-stage"
+                id="briefing"
+                data-stage="briefing"
+            >
+
+                <header class="stage-heading">
+
+                    <div class="stage-number">
+                        00
+                    </div>
+
+                    <div>
+                        <p class="eyebrow">
+                            Expedition briefing
+                        </p>
+
+                        <h2>
+                            Follow the river to the sea
+                        </h2>
+                    </div>
+
+                </header>
+
+                <div class="briefing-layout">
+
+                    <article class="briefing-story">
+
+                        <p class="signal-label">
+                            Incoming transmission
+                        </p>
+
+                        <blockquote>
+                            “River levels are rising throughout
+                            Te Awa Kōrari. Your expedition team
+                            must travel downstream, collect field
+                            evidence and reach the coastal station
+                            before the storm arrives.”
+                        </blockquote>
+
+                        <p id="briefingSupportText">
+                            Rivers change as they travel downhill.
+                            Look carefully at the land, water and
+                            obstacles during your journey.
+                        </p>
+
+                    </article>
+
+                    <aside class="mission-objectives">
+
+                        <h3>
+                            Your mission
+                        </h3>
+
+                        <ol>
+                            <li>Identify the main parts of a river.</li>
+                            <li>Guide the raft safely downstream.</li>
+                            <li>Collect geographical evidence.</li>
+                            <li>Complete your River Expedition Log.</li>
+                            <li>Choose a safe flood response.</li>
+                        </ol>
+
+                    </aside>
+
+                </div>
+
+                <div class="stage-action-row">
+
+                    <button
+                        class="primary-button"
+                        id="completeBriefingButton"
+                        type="button"
+                    >
+                        Mission understood
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p
+                        class="stage-feedback"
+                        id="briefingFeedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 STAGE 01: RIVER PARTS
+                 ========================================= -->
+
+            <section
+                class="quest-stage hidden"
+                id="river-parts"
+                data-stage="river-parts"
+            >
+
+                <header class="stage-heading">
+
+                    <div class="stage-number">
+                        01
+                    </div>
+
+                    <div>
+                        <p class="eyebrow">
+                            River mapping station
+                        </p>
+
+                        <h2>
+                            Map the river journey
+                        </h2>
+
+                        <p>
+                            Study the illustrated river and identify
+                            each feature. The answer choices are
+                            shuffled every time the quest begins.
+                        </p>
+                    </div>
+
+                </header>
+
+                <div class="support-box">
+
+                    <h3>
+                        Helpful clue
+                    </h3>
+
+                    <p id="riverPartsHint">
+                        A river begins at its source and flows
+                        downhill towards its mouth.
+                    </p>
+
+                </div>
+
+                <div class="river-map-activity">
+
+                    <div class="river-diagram river-diagram--image">
+
+    <img
+        src="../images/river-parts-activity-map.png"
+        alt="River flowing from the mountains to the ocean, with locations A, B, C and D"
+        draggable="false"
+    >
+
+</div>
+
+                    <div class="river-question-list">
+
+                        <label class="river-question">
+                            <span>
+                                A · Where the river begins
+                            </span>
+
+                            <select
+                                data-river-answer="source"
+                                aria-label="Select the feature shown at marker A"
+                            >
+                                <option value="">
+                                    Choose a river feature
+                                </option>
+                            </select>
+                        </label>
+
+                        <label class="river-question">
+                            <span>
+                                B · A smaller river joining another
+                            </span>
+
+                            <select
+                                data-river-answer="tributary"
+                                aria-label="Select the feature shown at marker B"
+                            >
+                                <option value="">
+                                    Choose a river feature
+                                </option>
+                            </select>
+                        </label>
+
+                        <label class="river-question">
+                            <span>
+                                C · A large bend in the river
+                            </span>
+
+                            <select
+                                data-river-answer="meander"
+                                aria-label="Select the feature shown at marker C"
+                            >
+                                <option value="">
+                                    Choose a river feature
+                                </option>
+                            </select>
+                        </label>
+
+                        <label class="river-question">
+                            <span>
+                                D · Where the river enters the sea
+                            </span>
+
+                            <select
+                                data-river-answer="mouth"
+                                aria-label="Select the feature shown at marker D"
+                            >
+                                <option value="">
+                                    Choose a river feature
+                                </option>
+                            </select>
+                        </label>
+
+                        <button
+                            class="primary-button"
+                            id="checkRiverPartsButton"
+                            type="button"
+                        >
+                            Check river map
+                        </button>
+
+                        <p
+                            class="stage-feedback"
+                            id="riverPartsFeedback"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================================
+     STAGE 02 — RIVER RUN
+     ===================================================== -->
+
+<section
+    class="quest-stage locked"
+    id="riverRunStage"
+    data-stage="river-run"
+    aria-labelledby="riverRunTitle"
+>
+
+    <header class="stage-header">
+
+        <div class="stage-heading">
+
+            <span class="stage-number">
+                02
+            </span>
+
+            <div>
+
+                <p class="stage-eyebrow">
+                    River expedition
+                </p>
+
+                <h2 id="riverRunTitle">
+                    River Run
+                </h2>
+
+                <p>
+                    Guide the raft through five increasingly
+                    difficult river levels. Collect field
+                    evidence, answer geography questions and
+                    survive the flood surge.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="stage-lock-message">
+
+            <span aria-hidden="true">
+                ◇
+            </span>
+
+            Complete the River Map to unlock River Run.
+
+        </div>
+
+    </header>
+
+    <div class="river-run-layout">
+
+        <!-- =============================================
+             GAME INFORMATION
+             ============================================= -->
+
+        <aside class="river-run-information">
+
+            <p class="panel-eyebrow">
+                Expedition briefing
+            </p>
+
+            <h3>
+                Reach the river mouth
+            </h3>
+
+            <p>
+                Steer the raft, avoid hazards and collect
+                useful field items before the five-minute
+                expedition ends.
+            </p>
+
+            <div class="river-run-rules">
+
+                <div class="river-rule">
+
+                    <span aria-hidden="true">
+                        01
+                    </span>
+
+                    <p>
+                        Use the arrow keys, WASD or the
+                        on-screen controls to steer.
+                    </p>
+
+                </div>
+
+                <div class="river-rule">
+
+                    <span aria-hidden="true">
+                        02
+                    </span>
+
+                    <p>
+                        Collect water samples, evidence
+                        tokens, maps and supply crates.
+                    </p>
+
+                </div>
+
+                <div class="river-rule">
+
+                    <span aria-hidden="true">
+                        03
+                    </span>
+
+                    <p>
+                        Questions appear as you collect
+                        evidence and enter new levels.
+                    </p>
+
+                </div>
+
+                <div class="river-rule">
+
+                    <span aria-hidden="true">
+                        04
+                    </span>
+
+                    <p>
+                        Three collisions end the expedition.
+                        Shield power-ups block one collision.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="river-run-item-key">
+
+                <h4>
+                    Items
+                </h4>
+
+                <div class="item-key-grid">
+
+                    <div class="item-key">
+
+                        <span
+                            class="item-key-icon water"
+                            aria-hidden="true"
+                        >
+                            💧
+                        </span>
+
+                        <div>
+                            <strong>
+                                Water sample
+                            </strong>
+
+                            <small>
+                                25 points
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="item-key">
+
+                        <span
+                            class="item-key-icon evidence"
+                            aria-hidden="true"
+                        >
+                            ◆
+                        </span>
+
+                        <div>
+                            <strong>
+                                Evidence token
+                            </strong>
+
+                            <small>
+                                50 points
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="item-key">
+
+                        <span
+                            class="item-key-icon map"
+                            aria-hidden="true"
+                        >
+                            🗺
+                        </span>
+
+                        <div>
+                            <strong>
+                                River map
+                            </strong>
+
+                            <small>
+                                Question progress
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="item-key">
+
+                        <span
+                            class="item-key-icon crate"
+                            aria-hidden="true"
+                        >
+                            ▣
+                        </span>
+
+                        <div>
+                            <strong>
+                                Supply crate
+                            </strong>
+
+                            <small>
+                                100 points
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="item-key">
+
+                        <span
+                            class="item-key-icon shield"
+                            aria-hidden="true"
+                        >
+                            ◉
+                        </span>
+
+                        <div>
+                            <strong>
+                                River shield
+                            </strong>
+
+                            <small>
+                                Blocks one collision
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="item-key">
+
+                        <span
+                            class="item-key-icon boost"
+                            aria-hidden="true"
+                        >
+                            ×2
+                        </span>
+
+                        <div>
+                            <strong>
+                                Score boost
+                            </strong>
+
+                            <small>
+                                Double points
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- =============================================
+             GAME CONSOLE
+             ============================================= -->
+
+        <div class="river-game-console">
+
+            <!-- HUD -->
+
+            <div
+                class="river-game-hud"
+                aria-label="River Run game information"
+            >
+
+                <div class="hud-stat">
+
+                    <span>
+                        Level
+                    </span>
+
+                    <strong id="gameLevel">
+                        1
+                    </strong>
+
+                </div>
+
+                <div class="hud-stat">
+
+                    <span>
+                        Time
+                    </span>
+
+                    <strong id="gameTimer">
+                        05:00
+                    </strong>
+
+                </div>
+
+                <div class="hud-stat">
+
+                    <span>
+                        Raft
+                    </span>
+
+                    <strong id="gameHealth">
+                        ♥ ♥ ♥
+                    </strong>
+
+                </div>
+
+                <div class="hud-stat">
+
+                    <span>
+                        Score
+                    </span>
+
+                    <strong id="gameScore">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="hud-stat">
+
+                    <span>
+                        Combo
+                    </span>
+
+                    <strong id="gameCombo">
+                        ×1
+                    </strong>
+
+                </div>
+
+                <div class="hud-stat">
+
+                    <span>
+                        Items
+                    </span>
+
+                    <strong id="gameItems">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="hud-stat">
+
+                    <span>
+                        Shield
+                    </span>
+
+                    <strong id="gameShield">
+                        Off
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- LEVEL PROGRESS -->
+
+            <div class="river-progress-panel">
+
+                <div class="river-progress-heading">
+
+                    <span id="gameSection">
+                        Mountain Stream
+                    </span>
+
+                    <strong id="gameSpeedLabel">
+                        Calm
+                    </strong>
+
+                </div>
+
+                <div
+                    class="river-progress-track"
+                    aria-label="Current level progress"
+                >
+
+                    <div
+                        class="river-progress-fill"
+                        id="gameProgressBar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <!-- CANVAS WRAPPER -->
+
+            <div
+                class="river-canvas-wrapper"
+                id="riverCanvasWrapper"
+            >
+
+                <canvas
+                    id="riverGameCanvas"
+                    width="960"
+                    height="600"
+                    aria-label="River Run raft game"
+                >
+                    Your browser does not support the
+                    River Run game.
+                </canvas>
+
+                <!-- START SCREEN -->
+
+                <div
+                    class="river-game-overlay start-overlay"
+                    id="gameStartOverlay"
+                >
+
+                    <div class="overlay-panel">
+
+                        <p class="panel-eyebrow">
+                            Expedition ready
+                        </p>
+
+                        <h3>
+                            Survive the five-minute River Run
+                        </h3>
+
+                        <p>
+                            The current becomes faster every
+                            minute. Collect evidence, answer
+                            questions and protect the raft.
+                        </p>
+
+                        <button
+                            class="primary-button"
+                            id="startPracticeButton"
+                            type="button"
+                        >
+                            Launch River Run
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- LEVEL-UP SCREEN -->
+
+                <div
+                    class="river-game-overlay level-overlay hidden"
+                    id="levelUpOverlay"
+                    aria-live="polite"
+                >
+
+                    <div class="level-up-panel">
+
+                        <span id="levelUpNumber">
+                            Level 2
+                        </span>
+
+                        <h3 id="levelUpTitle">
+                            Upper Course
+                        </h3>
+
+                        <p id="levelUpMessage">
+                            Current speed increased
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- QUESTION SCREEN -->
+
+                <div
+                    class="river-game-overlay question-overlay hidden"
+                    id="riverQuestionOverlay"
+                >
+
+                    <div class="question-panel">
+
+                        <div class="question-heading">
+
+                            <div>
+
+                                <p class="panel-eyebrow">
+                                    Geography checkpoint
+                                </p>
+
+                                <h3 id="riverQuestionTitle">
+                                    River question
+                                </h3>
+
+                            </div>
+
+                            <span id="riverQuestionReward">
+                                +250
+                            </span>
+
+                        </div>
+
+                        <p
+                            class="river-question-text"
+                            id="riverQuestionText"
+                        >
+                            Question text
+                        </p>
+
+                        <div
+                            class="river-question-options"
+                            id="riverQuestionOptions"
+                        ></div>
+
+                        <p
+                            class="game-feedback"
+                            id="riverQuestionFeedback"
+                            aria-live="polite"
+                        ></p>
+
+                        <button
+                            class="primary-button hidden"
+                            id="continueRiverButton"
+                            type="button"
+                        >
+                            Continue River Run
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- GAME OVER SCREEN -->
+
+                <div
+                    class="river-game-overlay game-over-overlay hidden"
+                    id="gameOverOverlay"
+                >
+
+                    <div class="overlay-panel">
+
+                        <p class="panel-eyebrow">
+                            Raft recovery
+                        </p>
+
+                        <h3>
+                            Expedition ended
+                        </h3>
+
+                        <p>
+                            The raft was damaged three times.
+                            Your collected score has been
+                            recorded, but you must complete
+                            all five levels to continue.
+                        </p>
+
+                        <div class="overlay-score">
+
+                            <span>
+                                Score
+                            </span>
+
+                            <strong id="gameOverScore">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="retryRiverRunButton"
+                            type="button"
+                        >
+                            Try River Run Again
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- COMPLETION SCREEN -->
+
+                <div
+                    class="river-game-overlay complete-overlay hidden"
+                    id="riverCompleteOverlay"
+                >
+
+                    <div class="overlay-panel">
+
+                        <p class="panel-eyebrow">
+                            River mouth reached
+                        </p>
+
+                        <h3>
+                            Expedition complete
+                        </h3>
+
+                        <p>
+                            You survived every river level.
+                            Review your results and continue
+                            to the Evidence stage.
+                        </p>
+
+                        <button
+                            class="primary-button"
+                            id="finishRiverRunButton"
+                            type="button"
+                        >
+                            View Expedition Results
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- COLLISION FLASH -->
+
+                <div
+                    class="collision-flash"
+                    id="collisionFlash"
+                    aria-hidden="true"
+                ></div>
+
+            </div>
+
+            <!-- GAME STATUS -->
+
+            <div class="river-game-status-row">
+
+                <p
+                    id="gameStatus"
+                    aria-live="polite"
+                >
+                    Select a pathway and complete the River
+                    Map to begin.
+                </p>
+
+                <p>
+                    Questions answered:
+                    <strong id="gameQuestionsCorrect">
+                        0
+                    </strong>
+                </p>
+
+            </div>
+
+            <!-- CONTROLS -->
+
+            <div class="river-controls">
+
+                <div
+                    class="direction-controls"
+                    aria-label="Raft direction controls"
+                >
+
+                    <button
+                        class="direction-button direction-up"
+                        data-game-control="up"
+                        type="button"
+                        aria-label="Move raft up"
+                    >
+                        ↑
+                    </button>
+
+                    <button
+                        class="direction-button direction-left"
+                        data-game-control="left"
+                        type="button"
+                        aria-label="Move raft left"
+                    >
+                        ←
+                    </button>
+
+                    <button
+                        class="direction-button direction-down"
+                        data-game-control="down"
+                        type="button"
+                        aria-label="Move raft down"
+                    >
+                        ↓
+                    </button>
+
+                    <button
+                        class="direction-button direction-right"
+                        data-game-control="right"
+                        type="button"
+                        aria-label="Move raft right"
+                    >
+                        →
+                    </button>
+
+                </div>
+
+                <div class="river-control-actions">
+
+                    <button
+                        class="secondary-button"
+                        id="pauseGameButton"
+                        type="button"
+                        disabled
+                    >
+                        Pause
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="restartGameButton"
+                        type="button"
+                    >
+                        Restart Run
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- EXPEDITION RESULTS -->
+
+            <div
+                class="river-run-results hidden"
+                id="riverRunResults"
+            >
+
+                <div class="results-heading">
+
+                    <div>
+
+                        <p class="panel-eyebrow">
+                            Expedition results
+                        </p>
+
+                        <h3>
+                            River Run completed
+                        </h3>
+
+                    </div>
+
+                    <div class="river-rank">
+
+                        <span>
+                            Rank
+                        </span>
+
+                        <strong id="gameFinalRank">
+                            River Rookie
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="results-stat-grid">
+
+                    <div>
+                        <span>
+                            Final score
+                        </span>
+
+                        <strong id="resultGameScore">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Water samples
+                        </span>
+
+                        <strong id="resultWaterSamples">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Evidence tokens
+                        </span>
+
+                        <strong id="resultEvidenceTokens">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Hazards avoided
+                        </span>
+
+                        <strong id="resultHazardsAvoided">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Questions correct
+                        </span>
+
+                        <strong id="resultQuestionsCorrect">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Highest combo
+                        </span>
+
+                        <strong id="resultHighestCombo">
+                            ×1
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Collisions
+                        </span>
+
+                        <strong id="resultCollisions">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            Level reached
+                        </span>
+
+                        <strong id="resultLevelReached">
+                            1
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- =========================================
+                 STAGE 03: EVIDENCE REVIEW
+                 ========================================= -->
+
+            <section
+                class="quest-stage hidden"
+                id="evidence"
+                data-stage="evidence"
+            >
+
+                <header class="stage-heading">
+
+                    <div class="stage-number">
+                        03
+                    </div>
+
+                    <div>
+                        <p class="eyebrow">
+                            Evidence station
+                        </p>
+
+                        <h2>
+                            Analyse your river evidence
+                        </h2>
+
+                        <p>
+                            Use what you observed during River Run
+                            to explain how the river changed.
+                        </p>
+                    </div>
+
+                </header>
+
+                <div
+                    class="evidence-summary"
+                    id="evidenceSummary"
+                >
+
+                    <article>
+                        <span>Water samples</span>
+                        <strong id="resultWaterSamples">
+                            0
+                        </strong>
+                    </article>
+
+                    <article>
+                        <span>Evidence tokens</span>
+                        <strong id="resultEvidenceTokens">
+                            0
+                        </strong>
+                    </article>
+
+                    <article>
+                        <span>Hazards avoided</span>
+                        <strong id="resultHazardsAvoided">
+                            0
+                        </strong>
+                    </article>
+
+                    <article>
+                        <span>Final game score</span>
+                        <strong id="resultGameScore">
+                            0
+                        </strong>
+                    </article>
+
+                </div>
+
+                <div
+                    class="evidence-card-grid"
+                    id="evidenceCardGrid"
+                ></div>
+
+                <div class="evidence-analysis-panel">
+
+                    <h3>
+                        Complete the river report
+                    </h3>
+
+                    <div
+                        class="evidence-question-list"
+                        id="evidenceQuestionList"
+                    ></div>
+
+                    <button
+                        class="primary-button"
+                        id="checkEvidenceButton"
+                        type="button"
+                    >
+                        Check evidence report
+                    </button>
+
+                    <p
+                        class="stage-feedback"
+                        id="evidenceFeedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 STAGE 04: BOOKWORK
+                 ========================================= -->
+
+            <section
+                class="quest-stage hidden"
+                id="bookwork"
+                data-stage="bookwork"
+            >
+
+                <header class="stage-heading">
+
+                    <div class="stage-number">
+                        04
+                    </div>
+
+                    <div>
+                        <p class="eyebrow">
+                            River Expedition Log
+                        </p>
+
+                        <h2>
+                            Complete your fieldwork in your book
+                        </h2>
+
+                        <p>
+                            This is a bookwork mission. Read your
+                            pathway instructions carefully before
+                            beginning.
+                        </p>
+                    </div>
+
+                </header>
+
+                <div class="bookwork-layout">
+
+                    <article class="bookwork-task">
+
+                        <div class="bookwork-task__heading">
+
+                            <div>
+                                <p class="eyebrow">
+                                    Your assignment
+                                </p>
+
+                                <h3 id="bookworkTitle">
+                                    Create a River Expedition Log
+                                </h3>
+                            </div>
+
+                            <button
+                                class="secondary-button"
+                                id="openBookworkExampleButton"
+                                type="button"
+                            >
+                                View completed example
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="bookwork-instructions"
+                            id="bookworkInstructions"
+                        ></div>
+
+                        <div class="bookwork-reminder">
+
+                            <strong>
+                                Remember:
+                            </strong>
+
+                            <span id="bookworkReminder">
+                                Use arrows to show the direction
+                                in which the water flows.
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <aside class="bookwork-checklist">
+
+                        <h3>
+                            Completion checklist
+                        </h3>
+
+                        <div id="bookworkChecklist"></div>
+
+                        <label class="honesty-check">
+
+                            <input
+                                id="bookworkConfirmation"
+                                type="checkbox"
+                            >
+
+                            <span>
+                                I have completed this task in my
+                                book and checked it against the
+                                instructions.
+                            </span>
+
+                        </label>
+
+                        <button
+                            class="primary-button"
+                            id="completeBookworkButton"
+                            type="button"
+                            disabled
+                        >
+                            Submit field log
+                        </button>
+
+                        <p
+                            class="stage-feedback"
+                            id="bookworkFeedback"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 STAGE 05: FLOOD DECISION
+                 ========================================= -->
+
+            <section
+                class="quest-stage hidden"
+                id="decision"
+                data-stage="decision"
+            >
+
+                <header class="stage-heading">
+
+                    <div class="stage-number">
+                        05
+                    </div>
+
+                    <div>
+                        <p class="eyebrow">
+                            Emergency management station
+                        </p>
+
+                        <h2>
+                            Protect the riverside community
+                        </h2>
+
+                        <p>
+                            Heavy rain is entering the catchment.
+                            Investigate each location and choose
+                            the safest response.
+                        </p>
+                    </div>
+
+                </header>
+
+                <div class="decision-layout">
+
+                    <div
+                        class="location-grid"
+                        id="locationGrid"
+                    >
+
+                        <button
+                            class="location-card"
+                            type="button"
+                            data-location="a"
+                        >
+                            <span class="location-card__code">
+                                Site A
+                            </span>
+
+                            <strong>
+                                Low floodplain homes
+                            </strong>
+
+                            <span>
+                                Open land beside the widest part
+                                of the river.
+                            </span>
+
+                            <small>
+                                Investigate site
+                            </small>
+                        </button>
+
+                        <button
+                            class="location-card"
+                            type="button"
+                            data-location="b"
+                        >
+                            <span class="location-card__code">
+                                Site B
+                            </span>
+
+                            <strong>
+                                Raised community centre
+                            </strong>
+
+                            <span>
+                                A reinforced building on higher
+                                ground away from the channel.
+                            </span>
+
+                            <small>
+                                Investigate site
+                            </small>
+                        </button>
+
+                        <button
+                            class="location-card"
+                            type="button"
+                            data-location="c"
+                        >
+                            <span class="location-card__code">
+                                Site C
+                            </span>
+
+                            <strong>
+                                Narrow valley road
+                            </strong>
+
+                            <span>
+                                A road below steep slopes beside
+                                a fast, confined river.
+                            </span>
+
+                            <small>
+                                Investigate site
+                            </small>
+                        </button>
+
+                        <button
+                            class="location-card"
+                            type="button"
+                            data-location="d"
+                        >
+                            <span class="location-card__code">
+                                Site D
+                            </span>
+
+                            <strong>
+                                Coastal river mouth
+                            </strong>
+
+                            <span>
+                                A low-lying area where river water
+                                meets the incoming tide.
+                            </span>
+
+                            <small>
+                                Investigate site
+                            </small>
+                        </button>
+
+                    </div>
+
+                    <aside
+                        class="location-terminal"
+                        id="locationTerminal"
+                    >
+
+                        <p class="eyebrow">
+                            Location scanner
+                        </p>
+
+                        <h3 id="locationTerminalTitle">
+                            Select a site
+                        </h3>
+
+                        <p id="locationTerminalText">
+                            Click each location to reveal its
+                            elevation, river conditions and
+                            possible hazards.
+                        </p>
+
+                        <dl
+                            class="location-data hidden"
+                            id="locationData"
+                        >
+
+                            <div>
+                                <dt>Elevation</dt>
+                                <dd id="locationElevation"></dd>
+                            </div>
+
+                            <div>
+                                <dt>River condition</dt>
+                                <dd id="locationRiverCondition"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Main risk</dt>
+                                <dd id="locationRisk"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Safety clue</dt>
+                                <dd id="locationClue"></dd>
+                            </div>
+
+                        </dl>
+
+                    </aside>
+
+                </div>
+
+                <div class="final-decision-panel">
+
+                    <h3>
+                        Submit your flood response
+                    </h3>
+
+                    <p id="decisionPrompt">
+                        Which location should be used as the
+                        emergency shelter?
+                    </p>
+
+                    <div
+                        class="decision-options"
+                        id="decisionOptions"
+                    ></div>
+
+                    <label
+                        class="decision-reason hidden"
+                        id="decisionReasonLabel"
+                    >
+                        <span>
+                            Explain why this is the safest choice.
+                        </span>
+
+                        <textarea
+                            id="decisionReason"
+                            rows="5"
+                            maxlength="500"
+                            placeholder="Use evidence from the location reports..."
+                        ></textarea>
+
+                        <small>
+                            <span id="decisionCharacterCount">0</span>
+                            / 500 characters
+                        </small>
+                    </label>
+
+                    <button
+                        class="primary-button"
+                        id="submitDecisionButton"
+                        type="button"
+                    >
+                        Submit flood response
+                    </button>
+
+                    <p
+                        class="stage-feedback"
+                        id="decisionFeedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 STAGE 06: FIELD JOURNAL
+                 ========================================= -->
+
+            <section
+                class="quest-stage hidden"
+                id="journal"
+                data-stage="journal"
+            >
+
+                <header class="stage-heading">
+
+                    <div class="stage-number">
+                        06
+                    </div>
+
+                    <div>
+                        <p class="eyebrow">
+                            Final expedition record
+                        </p>
+
+                        <h2>
+                            Complete your field journal
+                        </h2>
+
+                        <p>
+                            Review the expedition and record what
+                            the river taught you.
+                        </p>
+                    </div>
+
+                </header>
+
+                <div class="journal-layout">
+
+                    <article class="journal-summary">
+
+                        <p class="eyebrow">
+                            Mission results
+                        </p>
+
+                        <h3>
+                            Te Awa Kōrari expedition
+                        </h3>
+
+                        <dl>
+
+                            <div>
+                                <dt>Pathway</dt>
+                                <dd id="journalPathway">—</dd>
+                            </div>
+
+                            <div>
+                                <dt>Game score</dt>
+                                <dd id="journalScore">0</dd>
+                            </div>
+
+                            <div>
+                                <dt>Evidence collected</dt>
+                                <dd id="journalEvidence">0</dd>
+                            </div>
+
+                            <div>
+                                <dt>Flood response</dt>
+                                <dd id="journalDecision">—</dd>
+                            </div>
+
+                        </dl>
+
+                    </article>
+
+                    <article class="journal-questions">
+
+                        <div id="journalQuestionContainer"></div>
+
+                        <button
+                            class="primary-button"
+                            id="completeQuestButton"
+                            type="button"
+                        >
+                            Complete Quest 05
+                        </button>
+
+                        <p
+                            class="stage-feedback"
+                            id="journalFeedback"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- =================================================
+         INSTRUCTIONS DIALOG
+         ================================================= -->
+
+    <dialog
+        class="quest-dialog"
+        id="instructionsDialog"
+    >
+
+        <div class="dialog-heading">
+
+            <div>
+                <p class="eyebrow">
+                    Quest instructions
+                </p>
+
+                <h2>
+                    How Race the River works
+                </h2>
+            </div>
+
+            <button
+                class="dialog-close"
+                type="button"
+                data-close-dialog="instructionsDialog"
+                aria-label="Close instructions"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="dialog-content">
+
+            <ol class="dialog-instruction-list">
+                <li>Select the pathway suited to you.</li>
+                <li>Complete each stage in order.</li>
+                <li>Use the keyboard or buttons to steer the raft.</li>
+                <li>Collect evidence and avoid river hazards.</li>
+                <li>Complete the field-log activity in your book.</li>
+                <li>Use geographical evidence in your final decision.</li>
+                <li>Finish the journal to unlock your GeoGogo.</li>
+            </ol>
+
+            <p>
+                Your progress is saved in this browser. Restarting
+                the quest will erase the saved progress for Quest 5.
+            </p>
+
+        </div>
+
+    </dialog>
+
+    <!-- =================================================
+         BOOKWORK EXAMPLE DIALOG
+         ================================================= -->
+
+    <dialog
+        class="quest-dialog quest-dialog--wide"
+        id="bookworkExampleDialog"
+    >
+
+        <div class="dialog-heading">
+
+            <div>
+                <p class="eyebrow">
+                    Completed example
+                </p>
+
+                <h2>
+                    Example River Expedition Log
+                </h2>
+            </div>
+
+            <button
+                class="dialog-close"
+                type="button"
+                data-close-dialog="bookworkExampleDialog"
+                aria-label="Close bookwork example"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="example-book-page">
+
+            <header>
+                <span>Name: Aroha</span>
+                <span>River Expedition Log</span>
+            </header>
+
+            <div class="example-river-drawing example-river-drawing--image">
+
+    <img
+        src="../images/river-expedition-log-example.png"
+        alt="River Expedition Log drawing with eight locations to label"
+        draggable="false"
+    >
+
+</div>
+
+            <p class="example-caption">
+                The river becomes wider as it moves downstream.
+                In the upper course, the steep slope makes the
+                water move quickly and erode the land. Near the
+                mouth, the land is flatter and more material is
+                deposited.
+            </p>
+
+        </div>
+
+    </dialog>
+
+    <!-- =================================================
+         RESULTS AND REWARD DIALOG
+         ================================================= -->
+
+    <dialog
+        class="results-dialog"
+        id="resultsDialog"
+    >
+
+        <div class="results-dialog__header">
+
+            <p class="eyebrow">
+                Expedition complete
+            </p>
+
+            <h2>
+                You reached the coast
+            </h2>
+
+            <p>
+                Your evidence helped protect the community and
+                complete the Te Awa Kōrari river survey.
+            </p>
+
+        </div>
+
+        <div class="result-stat-grid">
+
+            <article>
+                <span>Pathway</span>
+                <strong id="resultPathway">
+                    —
+                </strong>
+            </article>
+
+            <article>
+                <span>River Run score</span>
+                <strong id="resultFinalScore">
+                    0
+                </strong>
+            </article>
+
+            <article>
+                <span>Evidence</span>
+                <strong id="resultFinalEvidence">
+                    0 collected
+                </strong>
+            </article>
+
+        </div>
+
+        <div
+            class="reward-pack"
+            id="rewardPack"
+        >
+
+            <div class="reward-crate" aria-hidden="true">
+
+                <span class="reward-crate__top"></span>
+                <span class="reward-crate__body"></span>
+                <span class="reward-crate__symbol">
+                    GQ
+                </span>
+
+            </div>
+
+            <button
+                class="primary-button"
+                id="rewardCrateButton"
+                type="button"
+            >
+                Open expedition reward
+            </button>
+
+        </div>
+
+        <div
+            class="reward-reveal hidden"
+            id="rewardReveal"
+        >
+
+            <img
+                class="reward-character"
+                src="../images/rewards/reward-river-ranger.png"
+                alt="River Ranger GeoGogo"
+                draggable="false"
+            >
+
+            <p class="eyebrow">
+                GeoGogo unlocked
+            </p>
+
+            <h3>
+                River Ranger
+            </h3>
+
+            <p>
+                This fearless river explorer understands currents,
+                landforms and the power of moving water.
+            </p>
+
+            <div class="reward-tags">
+                <span>Rivers</span>
+                <span>Evidence</span>
+                <span>Safety</span>
+            </div>
+
+            <button
+                class="primary-button"
+                id="claimGeoGogoButton"
+                type="button"
+            >
+                Add to my collection
+            </button>
+
+            <p
+                class="reward-owned-message hidden"
+                id="rewardOwnedMessage"
+            >
+                River Ranger is already in your collection.
+            </p>
+
+            <a
+                class="secondary-button hidden"
+                id="viewCollectionButton"
+                href="../index.html#geogogo-collection"
+            >
+                View my collection
+            </a>
+
+        </div>
+
+        <div class="results-dialog__footer">
+
+            <a
+                class="secondary-button"
+                href="../index.html#quests"
+            >
+                Return to all quests
+            </a>
+
+            <button
+                class="secondary-button"
+                id="replayQuestButton"
+                type="button"
+            >
+                Replay Quest 05
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- =================================================
+         FOOTER
+         ================================================= -->
+
+    <footer class="quest-footer">
+
+        <div>
+            <strong>
+                GeoQuest 05 · Race the River
+            </strong>
+
+            <span>
+                River systems and geographical processes
+            </span>
+        </div>
+
+        <a href="../index.html#quests">
+            Return to all quests
+        </a>
+
+    </footer>
+
+    <script src="race-the-river.js"></script>
+
+<script>
+    (() => {
+        function openRiverMission() {
+            document
+                .querySelectorAll(
+                    "#missionLockedPanel, .mission-locked-panel"
+                )
+                .forEach((panel) => {
+                    panel.classList.add("hidden");
+
+                    panel.style.setProperty(
+                        "display",
+                        "none",
+                        "important"
+                    );
+
+                    panel.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+                });
+
+            const questContent =
+                document.querySelector(
+                    "#questContent"
+                );
+
+            questContent?.classList.remove(
+                "hidden",
+                "locked",
+                "is-locked"
+            );
+
+            const curriculum =
+                document.querySelector(
+                    "#curriculumSection"
+                );
+
+            curriculum?.classList.remove(
+                "hidden"
+            );
+        }
+
+        document.addEventListener(
+            "click",
+            (event) => {
+                const pathwayButton =
+                    event.target.closest(
+                        "[data-select-pathway]"
+                    );
+
+                if (!pathwayButton) {
+                    return;
+                }
+
+                openRiverMission();
+
+                window.setTimeout(
+                    openRiverMission,
+                    150
+                );
+            },
+            true
+        );
+    })();
+</script>
+
+</body>
+</html>

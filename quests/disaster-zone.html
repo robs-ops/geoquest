@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>GQ News | Disaster Zone — Quest 09</title>
+
+    <link
+        rel="stylesheet"
+        href="disaster-zone.css"
+    >
+
+    <script
+        defer
+        src="disaster-zone.js"
+    ></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to newsroom
+    </a>
+
+    <!-- NEWSROOM HEADER -->
+
+    <header class="masthead">
+
+        <a
+            class="brand"
+            href="../index.html"
+            aria-label="GeoQuest homepage"
+        >
+            GQ <b>NEWS</b>
+        </a>
+
+        <span class="edition">
+            QUEST 09
+            <span>THE NEWSROOM</span>
+        </span>
+
+        <nav aria-label="Newsroom sections">
+
+            <button
+                data-tab="desk"
+                aria-current="page"
+            >
+                Live desk
+            </button>
+
+            <button data-tab="witnesses">
+                Eyewitnesses
+            </button>
+
+            <button data-tab="facts">
+                Check the facts
+            </button>
+
+            <button data-tab="paper">
+                Your newspaper
+            </button>
+
+        </nav>
+
+    </header>
+
+    <div class="breaking">
+
+        <strong>
+            BREAKING NEWS //
+        </strong>
+
+        <span>
+            FICTIONAL TRAINING SCENARIO · NOT A LIVE EMERGENCY
+        </span>
+
+    </div>
+
+    <main id="main" tabindex="-1">
+
+        <!-- LIVE NEWS DESK -->
+
+        <section id="desk" class="page">
+
+            <div class="hero-grid">
+
+                <article class="lead-story">
+
+                    <p class="eyebrow">
+                        DISASTER ZONE / KŌWHAI BAY / TRAINING DAY
+                    </p>
+
+                    <h1>
+                        ASH OVER<br>
+                        KŌWHAI BAY
+                    </h1>
+
+                    <figure class="hero-photo">
+
+                        <img
+                            src="../images/disaster-zone/bay.png"
+                            alt="Illustration of a fictional coastal town below a distant volcanic ash plume"
+                        >
+
+                        <figcaption>
+                            Illustrative AI-generated scene,
+                            not evidence of a real event.
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="photo-strap">
+                        What happened? Your reporting starts here.
+                    </div>
+
+                    <div class="evidence-links">
+
+                        <button data-tab="witnesses">
+
+                            <img
+                                src="../images/disaster-zone/ana.png"
+                                alt=""
+                            >
+
+                            <span>
+                                WITNESS<br>
+                                ACCOUNTS
+
+                                <small>
+                                    People at the scene
+                                </small>
+                            </span>
+
+                        </button>
+
+                        <button id="openPhoto">
+
+                            <img
+                                src="../images/disaster-zone/bay.png"
+                                alt=""
+                            >
+
+                            <span>
+                                PHOTO<br>
+                                DESK
+
+                                <small>
+                                    Look. Describe. Question.
+                                </small>
+                            </span>
+
+                        </button>
+
+                        <button id="openExpert">
+
+                            <img
+                                src="../images/disaster-zone/ellis.png"
+                                alt=""
+                            >
+
+                            <span>
+                                EXPERT<br>
+                                BRIEFING
+
+                                <small>
+                                    Understand the science
+                                </small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <aside class="assignment">
+
+                    <h2>
+                        YOUR ASSIGNMENT
+                    </h2>
+
+                    <ol>
+
+                        <li>
+
+                            <strong>
+                                GATHER EVIDENCE
+                            </strong>
+
+                            <p>
+                                Read eyewitness accounts, study the
+                                scene and open the expert briefing.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <strong>
+                                CHECK THE FACTS
+                            </strong>
+
+                            <p>
+                                Separate observations, opinions
+                                and unconfirmed claims.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <strong>
+                                WRITE YOUR FRONT PAGE
+                            </strong>
+
+                            <p>
+                                Make a clear, accurate report in
+                                your book. No sensational rumours.
+                            </p>
+
+                        </li>
+
+                    </ol>
+
+                    <button
+                        class="red"
+                        data-tab="witnesses"
+                    >
+                        Enter the newsroom
+                    </button>
+
+                    <p class="small">
+                        Work at your pace. No countdown.
+                        Online investigation: about 10–15 minutes.
+                        Bookwork: about 15–20 minutes.
+                    </p>
+
+                    <div class="progress-box">
+
+                        <b>
+                            YOUR PRESS PASS
+                        </b>
+
+                        <p id="progressText">
+                            Start your investigation.
+                        </p>
+
+                        <progress
+                            id="progress"
+                            max="7"
+                            value="0"
+                        >
+                            0 of 7
+                        </progress>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <div class="ticker">
+
+                <b>
+                    NEWS UPDATE
+                </b>
+
+                <span>
+                    09:15 — ASH REPORTED IN TOWN ·
+                    BUS SERVICES DISRUPTED ·
+                    VERIFY BEFORE YOU PUBLISH
+                </span>
+
+            </div>
+
+            <div class="desk-bottom">
+
+                <article>
+
+                    <p class="eyebrow">
+                        THE FIRST BULLETIN · 09:15
+                    </p>
+
+                    <h2>
+                        A town looking for answers
+                    </h2>
+
+                    <p>
+                        At 09:00 on this fictional training day,
+                        a nearby volcano erupted. By 09:15,
+                        residents in Kōwhai Bay were reporting
+                        ash. Some businesses and transport
+                        services were disrupted.
+                    </p>
+
+                    <p>
+                        Your editor needs a report explaining
+                        the event, its effects and the community
+                        response. Accounts are incomplete.
+                        Do not fill gaps with guesses.
+                    </p>
+
+                </article>
+
+                <article class="editor-note">
+
+                    <h3>
+                        YOUR EDITOR SAYS
+                    </h3>
+
+                    <p>
+                        “A dramatic headline gets attention.
+                        A reliable report earns trust.”
+                    </p>
+
+                    <button
+                        class="outline"
+                        id="teacherButton"
+                    >
+                        Teacher notes &amp; sources
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EYEWITNESS INTERVIEWS -->
+
+        <section
+            id="witnesses"
+            class="page"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        THE PEOPLE BEHIND THE HEADLINES
+                    </p>
+
+                    <h1>
+                        AT THE SCENE
+                    </h1>
+
+                </div>
+
+                <p>
+                    Fictional accounts. Different people
+                    see different parts of an event.
+                </p>
+
+            </div>
+
+            <div
+                id="witnessTabs"
+                class="witness-tabs"
+                role="group"
+                aria-label="Choose an interview"
+            ></div>
+
+            <div class="interview">
+
+                <figure class="portrait">
+
+                    <img
+                        id="witnessPhoto"
+                        src="../images/disaster-zone/ana.png"
+                        alt=""
+                    >
+
+                    <figcaption
+                        id="witnessName"
+                    ></figcaption>
+
+                </figure>
+
+                <article class="speech">
+
+                    <p
+                        class="eyebrow"
+                        id="witnessMeta"
+                    ></p>
+
+                    <blockquote
+                        id="quote"
+                    ></blockquote>
+
+                    <div class="controls">
+
+                        <button
+                            class="red"
+                            id="playAccount"
+                        >
+                            Play account
+                        </button>
+
+                        <button id="pauseAccount">
+                            Pause
+                        </button>
+
+                        <button id="fullText">
+                            Show full text
+                        </button>
+
+                        <label class="audio-toggle">
+
+                            <input
+                                type="checkbox"
+                                id="audioEnabled"
+                            >
+
+                            Read aloud
+
+                        </label>
+
+                    </div>
+
+                    <p
+                        id="playStatus"
+                        class="small"
+                        role="status"
+                    >
+                        Press Play to reveal this account,
+                        or show the full text.
+                    </p>
+
+                    <div class="reporter-question">
+
+                        <b>
+                            REPORTER’S QUESTION
+                        </b>
+
+                        <p id="witnessPrompt"></p>
+
+                    </div>
+
+                    <button
+                        class="outline"
+                        id="saveWitness"
+                    >
+                        Add source to evidence notebook
+                    </button>
+
+                    <p class="small">
+                        Save a source after revealing its full
+                        account. Saving is not the same as
+                        proving every claim.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="next-strip">
+
+                <p>
+                    Hear at least
+                    <strong>two eyewitnesses</strong>
+                    and the <strong>expert</strong>.
+                    Compare their experiences.
+                </p>
+
+                <button
+                    class="red"
+                    data-tab="facts"
+                >
+                    Go to the fact check
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FACT CHECK -->
+
+        <section
+            id="facts"
+            class="page"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        THE EDITOR’S DESK
+                    </p>
+
+                    <h1>
+                        VERIFY. THEN PUBLISH.
+                    </h1>
+
+                </div>
+
+                <p>
+                    A source can be useful without
+                    knowing the whole story.
+                </p>
+
+            </div>
+
+            <div class="fact-layout">
+
+                <div>
+
+                    <article class="bulletin">
+
+                        <p class="eyebrow">
+                            EVIDENCE FILE / OPEN BEFORE SORTING
+                        </p>
+
+                        <h2>
+                            What is on the record?
+                        </h2>
+
+                        <p>
+                            <strong>
+                                09:15 newsroom bulletin:
+                            </strong>
+                            an eruption began at 09:00.
+                            Ash was reported in town.
+                            Bus services were disrupted.
+                        </p>
+
+                        <p>
+                            <strong>
+                                09:20 unverified message:
+                            </strong>
+                            “Someone says the bay bridge has
+                            collapsed.” There is no named
+                            eyewitness or supporting image.
+                        </p>
+
+                        <button
+                            class="red"
+                            id="revealUpdate"
+                        >
+                            Open the 09:40 update
+                        </button>
+
+                        <div id="updateContent" hidden>
+
+                            <h3>
+                                09:40 — CORRECTION DESK
+                            </h3>
+
+                            <p>
+                                The fictional council inspection
+                                team reports:
+                                <strong>
+                                    the bridge is standing,
+                                    but closed for inspection.
+                                </strong>
+                                A closure does not mean a collapse.
+                                The earlier collapse claim has
+                                not been supported.
+                            </p>
+
+                            <p>
+                                In your report, attribute this
+                                information:
+                                “The council inspection team
+                                reported…”
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <div id="factQuestions"></div>
+
+                </div>
+
+                <aside class="notebook">
+
+                    <p class="eyebrow">
+                        YOUR EVIDENCE NOTEBOOK
+                    </p>
+
+                    <h2>
+                        Sources, not guesses.
+                    </h2>
+
+                    <div id="savedSources"></div>
+
+                    <hr>
+
+                    <p>
+                        <strong>Supported:</strong>
+                        backed by an identified source
+                        in this scenario.
+                    </p>
+
+                    <p>
+                        <strong>Opinion:</strong>
+                        what someone thinks or feels.
+                    </p>
+
+                    <p>
+                        <strong>Unconfirmed:</strong>
+                        not enough evidence yet.
+                    </p>
+
+                    <button
+                        class="outline"
+                        id="mapButton"
+                    >
+                        Open location map
+                    </button>
+
+                </aside>
+
+            </div>
+
+            <div class="next-strip">
+
+                <p
+                    id="factSummary"
+                    role="status"
+                >
+                    Check all three statements.
+                    You can retry.
+                </p>
+
+                <button
+                    class="red"
+                    data-tab="paper"
+                >
+                    Plan my newspaper
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- NEWSPAPER BOOKWORK -->
+
+        <section
+            id="paper"
+            class="page"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        FROM REPORTER TO EDITOR
+                    </p>
+
+                    <h1>
+                        MAKE THE FRONT PAGE.
+                    </h1>
+
+                </div>
+
+                <p>
+                    In your book · about 15–20 minutes ·
+                    half a page or a full page
+                </p>
+
+            </div>
+
+            <div class="example-callout">
+
+                <div>
+
+                    <b>
+                        NOT SURE WHAT IT SHOULD LOOK LIKE?
+                    </b>
+
+                    <p>
+                        See a finished example about a different
+                        event. Borrow the structure—not the words.
+                    </p>
+
+                </div>
+
+                <button
+                    class="red"
+                    id="exampleButton"
+                >
+                    See the example
+                </button>
+
+                <button
+                    class="outline"
+                    id="templateButton"
+                >
+                    Print blank layout
+                </button>
+
+            </div>
+
+            <div class="book-grid">
+
+                <article class="book-task">
+
+                    <span class="section-label">
+                        YOUR BRIEF
+                    </span>
+
+                    <h2>
+                        Report on Kōwhai Bay
+                    </h2>
+
+                    <ol>
+
+                        <li>
+                            <b>Make it look like a newspaper.</b>
+                            Add a newspaper name, headline and
+                            reporter’s byline. Keep your
+                            headline accurate.
+                        </li>
+
+                        <li>
+                            <b>Write three short paragraphs.</b>
+                            What happened, where and when?
+                            Why can ash affect places away from
+                            a volcano? How were people affected,
+                            and how did they respond?
+                        </li>
+
+                        <li>
+                            <b>Use your sources.</b>
+                            Include one exact eyewitness
+                            quotation with their name.
+                            Attribute one expert explanation.
+                            Compare two people’s experiences.
+                        </li>
+
+                        <li>
+                            <b>Add one simple visual.</b>
+                            Draw a labelled scene or a small
+                            location map. Include a key if
+                            using symbols. Stick figures and
+                            basic shapes are fine.
+                        </li>
+
+                        <li>
+                            <b>Include a correction box.</b>
+                            Explain what the 09:40 bridge
+                            update changed. Do not print
+                            the collapse claim as fact.
+                        </li>
+
+                    </ol>
+
+                    <details>
+
+                        <summary>
+                            Give me sentence starters
+                        </summary>
+
+                        <p>
+                            At … in …, …
+                        </p>
+
+                        <p>
+                            “…” said …, who …
+                        </p>
+
+                        <p>
+                            Dr Ellis explained that …
+                        </p>
+
+                        <p>
+                            While … experienced …, …
+                        </p>
+
+                        <p>
+                            An early claim suggested … .
+                            However, at 09:40 …
+                        </p>
+
+                    </details>
+
+                    <details>
+
+                        <summary>
+                            Finished early?
+                            Take the editor’s challenge
+                        </summary>
+
+                        <p>
+                            Add a second eyewitness quote.
+                            Explain why the same event affected
+                            two groups differently. Write one
+                            question you still cannot answer
+                            and name the source you would
+                            consult. Or turn your report into
+                            a 45-second paired news bulletin.
+                        </p>
+
+                    </details>
+
+                </article>
+
+                <aside class="checklist">
+
+                    <span class="section-label">
+                        BEFORE YOU FILE
+                    </span>
+
+                    <h2>
+                        Editor’s checklist
+                    </h2>
+
+                    <p>
+                        Tick these after checking your
+                        work—not before.
+                    </p>
+
+                    <div id="bookChecks"></div>
+
+                    <div
+                        id="readyStatus"
+                        role="status"
+                    ></div>
+
+                    <button
+                        id="finishButton"
+                        class="red"
+                    >
+                        File my report
+                    </button>
+
+                    <p class="small">
+                        This is a self-check, not a teacher
+                        mark. Your writing stays in your book.
+                    </p>
+
+                </aside>
+
+            </div>
+
+            <article
+                class="paper-preview"
+                aria-label="Newspaper layout guide"
+            >
+
+                <div class="newspaper-name">
+                    YOUR NEWSPAPER NAME
+                </div>
+
+                <div class="paper-rule">
+                    KŌWHAI BAY · FICTIONAL TRAINING DAY ·
+                    BY YOUR NAME
+                </div>
+
+                <h2>
+                    Your accurate, attention-grabbing headline
+                </h2>
+
+                <div class="paper-columns">
+
+                    <div class="sketch-space">
+
+                        Your labelled sketch<br>
+                        or simple map<br>
+
+                        <small>
+                            Shapes are enough.
+                            Clear labels matter.
+                        </small>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            What happened?
+                        </h3>
+
+                        <p>
+                            Your opening paragraph:
+                            what, where and when.
+                        </p>
+
+                        <h3>
+                            People at the scene
+                        </h3>
+
+                        <p>
+                            One attributed quote
+                            and a comparison.
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            The science &amp; response
+                        </h3>
+
+                        <p>
+                            Your explanation and
+                            community effects.
+                        </p>
+
+                        <h3>
+                            Correction desk
+                        </h3>
+
+                        <p>
+                            What did the new evidence change?
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            GEOQUEST / FICTIONAL NEWSROOM /
+            All people, times and incident details are
+            invented. Images are AI-generated illustrations.
+        </span>
+
+        <div>
+
+            <button id="resetButton">
+                Reset this quest
+            </button>
+
+            <a href="../index.html">
+                GeoQuest home
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- SHARED INFORMATION DIALOG -->
+
+    <dialog
+        id="infoDialog"
+        aria-labelledby="dialogTitle"
+    >
+
+        <div class="dialog-heading">
+
+            <h2 id="dialogTitle"></h2>
+
+            <button
+                id="closeDialog"
+                aria-label="Close dialog"
+            >
+                Close
+            </button>
+
+        </div>
+
+        <div id="dialogBody"></div>
+
+    </dialog>
+
+    <!-- STATUS MESSAGE -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        hidden
+    ></div>
+
+</body>
+</html>

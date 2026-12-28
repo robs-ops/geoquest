@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="description"
+        content="Explore a fictional valley, compare land-use proposals and create an evidence-based plan in your geography book."
+    >
+
+    <title>Whose Whenua? · GeoQuest 08</title>
+
+    <link
+        rel="stylesheet"
+        href="whose-whenua.css"
+    >
+
+    <script
+        src="whose-whenua.js"
+        defer
+    ></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to the activity
+    </a>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <a
+            class="brand"
+            href="../index.html"
+            aria-label="GeoQuest homepage"
+        >
+            <span class="brand-mark" aria-hidden="true">✧</span>
+            GEO<span>QUEST</span>
+        </a>
+
+        <span class="quest-tag">
+            QUEST 08 <span> / </span> WHOSE WHENUA?
+        </span>
+
+        <div class="top-actions">
+
+            <button id="soundButton" class="quiet">
+                Sound check
+            </button>
+
+            <button id="teacherButton" class="quiet">
+                Teacher notes
+            </button>
+
+            <button id="helpButton" class="quiet">
+                How to play
+            </button>
+
+        </div>
+
+    </header>
+
+    <main id="main">
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro">
+
+            <div>
+
+                <p class="eyebrow">
+                    THE VALLEY'S NEXT CHAPTER
+                </p>
+
+                <h1>
+                    One place. <em>Four futures.</em>
+                </h1>
+
+                <p class="subtitle">
+                    Explore the land. Hear the people.
+                    Make your own plan.
+                </p>
+
+            </div>
+
+            <div class="brief-pill">
+
+                <span class="tiny">
+                    YOUR CHALLENGE
+                </span>
+
+                <strong>
+                    Choose at least 2 proposals
+                </strong>
+
+                <span>
+                    Then explain your decisions in your book.
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION NAVIGATION -->
+
+        <nav
+            class="steps"
+            aria-label="Activity sections"
+        >
+
+            <button
+                data-view="explore"
+                aria-current="step"
+            >
+                <span>01</span> Explore
+            </button>
+
+            <button data-view="proposals">
+                <span>02</span> Open the cards
+            </button>
+
+            <button data-view="people">
+                <span>03</span> Hear the people
+            </button>
+
+            <button data-view="book">
+                <span>04</span> Plan in your book
+            </button>
+
+        </nav>
+
+        <!-- EXPLORE THE VALLEY -->
+
+        <section id="explore" class="view">
+
+            <div class="explorer-grid">
+
+                <div class="landscape-panel">
+
+                    <div class="map-toolbar">
+
+                        <span>
+                            <i class="live-dot"></i>
+                            KŌWHAI VALLEY
+                            <small>Fictional place</small>
+                        </span>
+
+                        <button
+                            id="drawToggle"
+                            class="quiet"
+                        >
+                            Simple map to copy
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="landscape"
+                        id="landscape"
+                    >
+
+                        <img
+                            id="terrain"
+                            src="../images/whose-whenua/valley.png"
+                            alt="A fictional valley: native bush on the upper-left hills, plantation on the left, a stream through the middle, rock outcrop to the right, and homes beside a road and bridge below."
+                        >
+
+                        <div id="hotspots"></div>
+
+                        <div
+                            id="simpleOverlay"
+                            hidden
+                        ></div>
+
+                    </div>
+
+                    <div class="map-footer">
+
+                        <span id="exploredCount">
+                            0 of 5 places explored
+                        </span>
+
+                        <span>
+                            Look closely.
+                            Where could change happen?
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- FIELD NOTES -->
+
+                <aside class="field-panel">
+
+                    <p class="eyebrow">
+                        FIELD NOTES
+                    </p>
+
+                    <h2 id="featureTitle">
+                        Every place has a story.
+                    </h2>
+
+                    <p id="featureText">
+                        Select a marker on the landscape to
+                        find useful evidence for your plan.
+                    </p>
+
+                    <div
+                        id="featureDetail"
+                        class="evidence"
+                    >
+
+                        <span class="tiny">
+                            THINK ABOUT
+                        </span>
+
+                        <p>
+                            Who gains jobs?
+                            What happens to wildlife?
+                            How will the land change?
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="featureRead"
+                        class="quiet"
+                    >
+                        Read these notes aloud
+                    </button>
+
+                    <div class="vocab">
+
+                        <span class="tiny">
+                            WORD TOOLKIT
+                        </span>
+
+                        <button data-word="habitat">
+                            Habitat
+                        </button>
+
+                        <button data-word="erosion">
+                            Erosion
+                        </button>
+
+                        <button data-word="runoff">
+                            Runoff
+                        </button>
+
+                        <button data-word="trade-off">
+                            Trade-off
+                        </button>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <div class="section-line">
+
+                <h2>
+                    Which futures will you investigate?
+                </h2>
+
+                <button
+                    class="text-button"
+                    data-go="proposals"
+                >
+                    See every proposal
+                </button>
+
+            </div>
+
+            <div
+                id="proposalStrip"
+                class="proposal-strip"
+            ></div>
+
+        </section>
+
+        <!-- PROPOSAL CARDS -->
+
+        <section
+            id="proposals"
+            class="view"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        THE PROPOSAL DECK
+                    </p>
+
+                    <h2>
+                        Good ideas. Real trade-offs.
+                    </h2>
+
+                    <p>
+                        Open a card. Look at both sides.
+                        Shortlist at least two ideas.
+                    </p>
+
+                </div>
+
+                <button
+                    id="compareButton"
+                    class="gold"
+                >
+                    Compare my choices
+                </button>
+
+            </div>
+
+            <div
+                id="proposalGrid"
+                class="proposal-grid"
+            ></div>
+
+            <div class="optional-home">
+
+                <div>
+
+                    <strong>
+                        Want to include homes?
+                    </strong>
+
+                    <p>
+                        You can investigate housing too.
+                        This time, think about road access,
+                        services and effects on habitats —
+                        not just flooding.
+                    </p>
+
+                </div>
+
+                <button
+                    id="homeCard"
+                    class="quiet"
+                >
+                    Open housing card
+                </button>
+
+            </div>
+
+            <div class="shortlist-bar">
+
+                <strong id="shortlistCount">
+                    0 proposals shortlisted
+                </strong>
+
+                <span>
+                    Two is your starting point, not a limit.
+                </span>
+
+                <button
+                    class="gold"
+                    data-go="people"
+                >
+                    Hear the people
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- COMMUNITY VIEWPOINTS -->
+
+        <section
+            id="people"
+            class="view"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        DIFFERENT PEOPLE. SHARED PLACE.
+                    </p>
+
+                    <h2>
+                        Whose view could change your plan?
+                    </h2>
+
+                    <p>
+                        These are fictional community voices.
+                        People can agree on a goal but disagree
+                        on how to achieve it.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+                id="peopleGrid"
+                class="people-grid"
+            ></div>
+
+            <div class="reflection-prompt">
+
+                <span class="eyebrow">
+                    BEFORE YOU DRAW
+                </span>
+
+                <h3>
+                    Choose one concern you will respond to.
+                </h3>
+
+                <p>
+                    Write the person's role and their concern
+                    beside your map. Show how your plan responds.
+                </p>
+
+                <button
+                    class="gold"
+                    data-go="book"
+                >
+                    Start my book plan
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- BOOK ACTIVITY -->
+
+        <section
+            id="book"
+            class="view"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR GEOGRAPHY BOOK · ABOUT 15–20 MINUTES
+                    </p>
+
+                    <h2>
+                        Make a plan. Make a case.
+                    </h2>
+
+                    <p>
+                        Simple drawing. Strong thinking.
+                        Your decisions matter more than
+                        artistic skill.
+                    </p>
+
+                </div>
+
+                <button
+                    id="printMap"
+                    class="quiet"
+                >
+                    Print blank map
+                </button>
+
+            </div>
+
+            <div class="book-grid">
+
+                <!-- DRAWING REFERENCE -->
+
+                <div class="map-copy-panel">
+
+                    <div class="map-toolbar">
+
+                        <strong>
+                            YOUR DRAWING REFERENCE
+                        </strong>
+
+                        <button
+                            id="gridToggle"
+                            class="quiet"
+                            aria-pressed="true"
+                        >
+                            Hide guide lines
+                        </button>
+
+                    </div>
+
+                    <div class="map-mode-bar">
+
+                        <button
+                            id="illustratedMode"
+                            class="quiet"
+                            aria-pressed="true"
+                        >
+                            Illustrated map
+                        </button>
+
+                        <button
+                            id="outlineMode"
+                            class="quiet"
+                            aria-pressed="false"
+                        >
+                            Simple outline
+                        </button>
+
+                    </div>
+
+                    <div id="bookMap"></div>
+
+                    <p class="map-caption">
+
+                        Use the illustrated map as your reference.
+                        Copy the main shapes — not every tree.
+                        Choose Simple outline if you need a
+                        starting point.
+
+                        <strong>
+                            Same valley, simplified drawing
+                            reference. Not to scale.
+                        </strong>
+
+                    </p>
+
+                    <div class="symbol-key">
+
+                        <span>
+                            <b>□ □</b> Homes
+                        </span>
+
+                        <span>
+                            <b>△ A</b> Adventure park
+                        </span>
+
+                        <span>
+                            <b>▥</b> Forestry
+                        </span>
+
+                        <span>
+                            <b>◇ Q</b> Quarry
+                        </span>
+
+                        <span>
+                            <b>○ N</b> Reserve
+                        </span>
+
+                    </div>
+
+                    <button
+                        id="exampleButton"
+                        class="quiet wide"
+                    >
+                        See an example from a different place
+                    </button>
+
+                </div>
+
+                <!-- BOOK INSTRUCTIONS -->
+
+                <div class="book-instructions">
+
+                    <div id="bookSteps"></div>
+
+                    <div
+                        id="shortlistSummary"
+                        class="chosen-summary"
+                    ></div>
+
+                    <details class="starters">
+
+                        <summary>
+                            Need a sentence starter?
+                        </summary>
+
+                        <p>
+                            I chose ___ because…
+                        </p>
+
+                        <p>
+                            A possible problem is…
+                        </p>
+
+                        <p>
+                            We could reduce this by…
+                        </p>
+
+                        <p>
+                            ___ might disagree because…
+                        </p>
+
+                    </details>
+
+                    <div class="extension">
+
+                        <span class="eyebrow">
+                            FINISHED TWO?
+                        </span>
+
+                        <h3>
+                            Add another future.
+                        </h3>
+
+                        <p>
+                            Choose a third or fourth proposal.
+                            Explain its benefit, problem and
+                            how you would reduce the problem.
+                            Do your choices work together?
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="reviewButton"
+                        class="gold wide"
+                    >
+                        Check my thinking
+                    </button>
+
+                    <p
+                        id="completionStatus"
+                        class="save-note"
+                        role="status"
+                    ></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="bottom-bar">
+
+            <span id="saveStatus">
+                Your shortlist is saved on this browser
+                when storage is available.
+            </span>
+
+            <button
+                id="resetButton"
+                class="text-button"
+            >
+                Reset this activity
+            </button>
+
+        </footer>
+
+    </main>
+
+    <!-- FLIPPING PROPOSAL CARD -->
+
+    <dialog
+        id="cardDialog"
+        aria-labelledby="cardTitle"
+    >
+
+        <div class="dialog-shell">
+
+            <button
+                class="close-button"
+                data-close
+                aria-label="Close proposal card"
+            >
+                ×
+            </button>
+
+            <p class="eyebrow">
+                A FUTURE FOR THE VALLEY
+            </p>
+
+            <h2 id="cardTitle"></h2>
+
+            <p class="card-hint">
+                Explore both sides before you decide.
+            </p>
+
+            <div class="flip-scene">
+
+                <div
+                    class="flip-card"
+                    id="flipCard"
+                >
+
+                    <div
+                        class="card-face card-front"
+                        id="cardFront"
+                    ></div>
+
+                    <div
+                        class="card-face card-back"
+                        id="cardBack"
+                        inert
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <div class="card-actions">
+
+                <button
+                    id="flipButton"
+                    class="quiet"
+                >
+                    Flip to the facts
+                </button>
+
+                <button
+                    id="readCard"
+                    class="quiet"
+                >
+                    Read aloud
+                </button>
+
+                <button
+                    id="chooseCard"
+                    class="gold"
+                >
+                    Add to shortlist
+                </button>
+
+            </div>
+
+            <p class="micro-note">
+                Fictional scenario. Effects depend on
+                location, scale and management.
+            </p>
+
+        </div>
+
+    </dialog>
+
+    <!-- GENERAL INFORMATION DIALOG -->
+
+    <dialog
+        id="infoDialog"
+        aria-labelledby="infoTitle"
+    >
+
+        <div class="dialog-shell info-shell">
+
+            <button
+                class="close-button"
+                data-close
+                aria-label="Close information"
+            >
+                ×
+            </button>
+
+            <p
+                class="eyebrow"
+                id="infoTag"
+            >
+                FIELD GUIDE
+            </p>
+
+            <h2 id="infoTitle"></h2>
+
+            <div id="infoBody"></div>
+
+            <div
+                id="infoActions"
+                class="info-actions"
+            ></div>
+
+        </div>
+
+    </dialog>
+
+    <!-- NOTIFICATIONS -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- READ-ALOUD STATUS -->
+
+    <aside
+        id="speechPanel"
+        class="speech-panel"
+        hidden
+        aria-label="Read-aloud status"
+    >
+
+        <div>
+
+            <strong id="speechTitle">
+                Read aloud
+            </strong>
+
+            <span
+                id="speechStatus"
+                role="status"
+                aria-live="polite"
+            ></span>
+
+        </div>
+
+        <button
+            id="speechStop"
+            class="quiet"
+        >
+            Stop
+        </button>
+
+        <button
+            id="speechDismiss"
+            class="quiet"
+            aria-label="Dismiss read-aloud status"
+        >
+            ×
+        </button>
+
+    </aside>
+
+</body>
+</html>

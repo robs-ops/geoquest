@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#04131b">
+
+    <title>GeoQuest 06 | Biome Battles</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="biome-battles.css">
+    <script src="biome-route-puzzle.js" defer></script>
+<script src="biome-battles.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">
+        Skip to mission
+    </a>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html#quests">
+            <span class="brand-mark">GQ</span>
+            <strong>GEOQUEST</strong>
+        </a>
+
+        <div class="quest-name">
+            <span>Quest 06</span>
+            <strong>Biome Battles</strong>
+        </div>
+
+        <div class="header-controls">
+            <button
+                id="soundButton"
+                type="button"
+                aria-pressed="false"
+            >
+                Sound off
+            </button>
+
+            <label class="volume-control">
+                <span>Volume</span>
+                <input
+                    id="volumeControl"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="35"
+                >
+            </label>
+
+            <button id="replayButton" type="button">
+                Replay briefing
+            </button>
+
+            <button id="restartButton" type="button">
+                Restart quest
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- =========================================
+             BRIEFING
+             ========================================= -->
+
+        <section id="briefingScreen" class="screen">
+
+            <div class="hero">
+                <p class="eyebrow">
+                    Emergency lockdown · Climate and adaptation
+                </p>
+
+                <h1>BIOME <span>BATTLES</span></h1>
+
+                <p class="hero-description">
+                    A storm has damaged a remote research station.
+                    Five systems are offline. Investigate the room,
+                    restore each system and recover the codes that
+                    will activate rescue and release the exit door.
+                </p>
+
+                <div class="mission-tags">
+                    <span>Five station repairs</span>
+                    <span>Three playable biomes</span>
+                    <span>Book required</span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <p class="eyebrow">Choose your pathway</p>
+                <h2>How will you investigate?</h2>
+                <p>
+                    Select a pathway to unlock your learning
+                    information and begin the mission.
+                </p>
+            </div>
+
+            <div class="pathway-grid">
+
+                <article
+                    class="pathway-card"
+                    data-pathway-card="guided"
+                >
+                    <span class="pathway-number">01</span>
+                    <p class="pathway-type">Extra support</p>
+                    <h3>Habitat Helper</h3>
+
+                    <p class="pathway-description">
+                        Picture clues, simple steps and immediate help.
+                    </p>
+
+                    <span class="year-label">
+                        Working around Years 4–5
+                    </span>
+
+                    <ul>
+                        <li>Fewer choices and matching items</li>
+                        <li>Short, clear instructions</li>
+                        <li>Gentler game hazards</li>
+                        <li>Drawing and short labels</li>
+                    </ul>
+
+                    <button
+                        data-pathway="guided"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Choose Habitat Helper
+                    </button>
+                </article>
+
+                <article
+                    class="pathway-card recommended"
+                    data-pathway-card="standard"
+                >
+                    <span class="recommendation">
+                        Recommended
+                    </span>
+
+                    <span class="pathway-number">02</span>
+                    <p class="pathway-type">Standard challenge</p>
+                    <h3>Biome Ranger</h3>
+
+                    <p class="pathway-description">
+                        Explore evidence and explain your decisions.
+                    </p>
+
+                    <span class="year-label">
+                        Working around Years 6–7
+                    </span>
+
+                    <ul>
+                        <li>Full investigation activities</li>
+                        <li>Geographical vocabulary</li>
+                        <li>Balanced game challenge</li>
+                        <li>Short explanations</li>
+                    </ul>
+
+                    <button
+                        data-pathway="standard"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Choose Biome Ranger
+                    </button>
+                </article>
+
+                <article
+                    class="pathway-card"
+                    data-pathway-card="expert"
+                >
+                    <span class="pathway-number">03</span>
+                    <p class="pathway-type">Advanced challenge</p>
+                    <h3>Climate Ecologist</h3>
+
+                    <p class="pathway-description">
+                        Connect evidence and evaluate environmental change.
+                    </p>
+
+                    <span class="year-label">
+                        Working around Years 8–9
+                    </span>
+
+                    <ul>
+                        <li>More complex connections</li>
+                        <li>Technical vocabulary</li>
+                        <li>More demanding game hazards</li>
+                        <li>Evidence-based justification</li>
+                    </ul>
+
+                    <button
+                        data-pathway="expert"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Choose Climate Ecologist
+                    </button>
+                </article>
+
+            </div>
+
+            <p
+                id="pathwayMessage"
+                class="status-banner"
+                role="status"
+                hidden
+            ></p>
+
+            <section
+                id="learningPanel"
+                class="learning-panel"
+                aria-label="Learning information"
+                hidden
+            >
+                <div class="learning-grid">
+                    <article>
+                        <p class="eyebrow">Learning objective</p>
+                        <h2 id="learningObjective"></h2>
+                    </article>
+
+                    <article>
+                        <p class="eyebrow">Success criteria</p>
+                        <ul id="successCriteria"></ul>
+                    </article>
+
+                    <article>
+                        <p class="eyebrow">Key vocabulary</p>
+                        <div
+                            id="keywordList"
+                            class="keyword-list"
+                        ></div>
+                    </article>
+
+                    <article>
+                        <p class="eyebrow">Evidence of learning</p>
+                        <p id="learningEvidence"></p>
+                    </article>
+                </div>
+
+                <details class="teacher-notes">
+                    <summary>Teacher planning notes</summary>
+
+                    <p>
+                        Focus: interpreting climate evidence,
+                        adaptations, feeding relationships,
+                        environmental hazards and habitat connectivity.
+                    </p>
+
+                    <p>
+                        The three year bands indicate task demand
+                        and support, not formal curriculum levels.
+                        Check alignment with your school’s current
+                        curriculum plan.
+                    </p>
+
+                    <p>
+                        The simulator contains three two-minute
+                        rounds. Six minutes is successful playing
+                        time; retries and investigations take longer.
+                    </p>
+
+                    <p>
+                        Students record evidence and code fragments
+                        in their books, then complete an organism
+                        design task.
+                    </p>
+                </details>
+
+                <div class="learning-actions">
+                    <button
+                        id="beginButton"
+                        class="primary-button"
+                        type="button"
+                    >
+                        Begin mission
+                    </button>
+
+                    <p id="resumeMessage"></p>
+                </div>
+            </section>
+
+            <div id="lockedPanel" class="locked-panel">
+                <span aria-hidden="true">◇</span>
+                <h2>Station access locked</h2>
+                <p>Choose a pathway to begin.</p>
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             RESEARCH STATION
+             ========================================= -->
+
+        <section
+            id="stationScreen"
+            class="screen station-screen"
+            aria-labelledby="stationTitle"
+            hidden
+        >
+            <div class="station-toolbar">
+                <div>
+                    <p class="eyebrow">Emergency lockdown</p>
+                    <h2 id="stationTitle">
+                        Restore the research station
+                    </h2>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button
+                        id="showObjectsButton"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Show object clues
+                    </button>
+
+                    <button
+                        id="openEvidenceButton"
+                        type="button"
+                    >
+                        Evidence file
+                    </button>
+
+                    <button
+                        id="openBookButton"
+                        type="button"
+                    >
+                        Book tasks
+                    </button>
+
+                    <button
+                        id="briefingButton"
+                        type="button"
+                    >
+                        Pathway
+                    </button>
+                </div>
+            </div>
+
+            <div class="lockdown-status">
+                <span class="signal-dot" aria-hidden="true"></span>
+
+                <p id="stationStatus" role="status">
+                    Five systems offline.
+                </p>
+
+                <strong>
+                    <span id="systemCount">0</span> / 5 restored
+                </strong>
+            </div>
+
+            <div id="stationScene" class="station-scene">
+
+                <img
+                    id="stationImage"
+                    src="../images/biome-battles-assets/Biome-Research-Station.png"
+                    alt="Rainforest research station containing a climate computer, specimen cabinet, wall simulator, survival locker, notebook, radio and sealed exit"
+                    width="1672"
+                    height="941"
+                    draggable="false"
+                >
+
+                <div class="station-atmosphere" aria-hidden="true"></div>
+
+                <button
+                    class="station-object object-climate"
+                    data-system="climate"
+                    type="button"
+                    aria-label="Investigate climate terminal"
+                >
+                    <span>Climate terminal</span>
+                </button>
+
+                <button
+                    class="station-object object-adaptation"
+                    data-system="adaptation"
+                    type="button"
+                    aria-label="Specimen cabinet — locked"
+                    disabled
+                >
+                    <span>Specimen cabinet</span>
+                </button>
+
+                <button
+                    class="station-object object-simulator"
+                    data-system="simulator"
+                    type="button"
+                    aria-label="Biome simulator — locked"
+                    disabled
+                >
+                    <span>Biome simulator</span>
+                </button>
+
+                <button
+                    class="station-object object-survival"
+                    data-system="survival"
+                    type="button"
+                    aria-label="Survival locker — locked"
+                    disabled
+                >
+                    <span>Survival locker</span>
+                </button>
+
+                <button
+                    class="station-object object-conservation"
+                    data-system="conservation"
+                    type="button"
+                    aria-label="Research notebook — locked"
+                    disabled
+                >
+                    <span>Research notebook</span>
+                </button>
+
+                <button
+                    class="station-object object-radio"
+                    data-extraction
+                    type="button"
+                    aria-label="Rescue radio — locked"
+                    disabled
+                >
+                    <span>Rescue radio</span>
+                </button>
+
+                <button
+                    class="station-object object-exit"
+                    data-extraction
+                    type="button"
+                    aria-label="Evacuation door — locked"
+                    disabled
+                >
+                    <span>Evacuation door</span>
+                </button>
+
+            </div>
+
+            <ol class="system-strip" id="systemStrip">
+                <li data-system-status="climate">
+                    <span>01</span>
+                    Environmental sensors
+                </li>
+
+                <li data-system-status="adaptation">
+                    <span>02</span>
+                    Biological records
+                </li>
+
+                <li data-system-status="simulator">
+                    <span>03</span>
+                    Field simulator
+                </li>
+
+                <li data-system-status="survival">
+                    <span>04</span>
+                    Evacuation equipment
+                </li>
+
+                <li data-system-status="conservation">
+                    <span>05</span>
+                    Extraction route
+                </li>
+            </ol>
+
+            <details class="object-directory">
+                <summary>Accessible station object list</summary>
+
+                <p>
+                    These buttons open the same investigations as
+                    the objects in the picture.
+                </p>
+
+                <div class="object-directory-buttons">
+                    <button data-system="climate" type="button">
+                        Climate terminal
+                    </button>
+
+                    <button
+                        data-system="adaptation"
+                        type="button"
+                        disabled
+                    >
+                        Specimen cabinet
+                    </button>
+
+                    <button
+                        data-system="simulator"
+                        type="button"
+                        disabled
+                    >
+                        Biome simulator
+                    </button>
+
+                    <button
+                        data-system="survival"
+                        type="button"
+                        disabled
+                    >
+                        Survival locker
+                    </button>
+
+                    <button
+                        data-system="conservation"
+                        type="button"
+                        disabled
+                    >
+                        Research notebook
+                    </button>
+
+                    <button
+                        data-extraction
+                        type="button"
+                        disabled
+                    >
+                        Rescue radio
+                    </button>
+                </div>
+            </details>
+
+        </section>
+
+        <!-- =========================================
+             ESCAPED
+             ========================================= -->
+
+        <section
+            id="completeScreen"
+            class="screen complete-screen"
+            aria-labelledby="completeTitle"
+            hidden
+        >
+            <p class="eyebrow">Rescue connection established</p>
+
+            <h1 id="completeTitle">
+                LOCKDOWN <span>RELEASED</span>
+            </h1>
+
+            <p>
+                The five station systems are restored.
+                Your rescue transmission has been confirmed,
+                and the evacuation door is open.
+            </p>
+
+            <div class="completion-card">
+                <span class="completion-symbol" aria-hidden="true">◇</span>
+                <h2>Biome Guardian achievement</h2>
+                <p id="completionStatus">
+                    Your completed mission is saved on this device.
+                </p>
+            </div>
+
+            <div id="finalGameResults" class="final-game-results"></div>
+
+            <aside class="final-book-task">
+                <p class="eyebrow">Final book challenge</p>
+                <h2>Design a biome survivor</h2>
+                <p id="finalBookPrompt"></p>
+            </aside>
+
+            <div class="completion-actions">
+                <button
+                    id="reviewButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Review station
+                </button>
+
+                <a
+                    class="primary-button"
+                    href="../index.html#quests"
+                >
+                    Return to all quests
+                </a>
+            </div>
+        </section>
+
+        <noscript>
+            <p>
+                This quest needs JavaScript enabled to run.
+            </p>
+        </noscript>
+
+    </main>
+
+    <!-- =============================================
+         SOUND CHOICE
+         ============================================= -->
+
+    <dialog
+        id="startDialog"
+        class="mission-dialog compact-dialog"
+        aria-labelledby="startTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">Enter the station</p>
+                <h2 id="startTitle">Choose your mission sound</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p>
+                Enable rainforest atmosphere and equipment effects,
+                or play silently. Sound is optional throughout.
+            </p>
+
+            <div class="button-row">
+                <button
+                    id="soundStartButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    Start with sound
+                </button>
+
+                <button
+                    id="silentStartButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Start silently
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         ANIMATED CINEMATIC
+         ============================================= -->
+
+    <dialog
+        id="introDialog"
+        class="intro-dialog"
+        aria-labelledby="introTitle"
+    >
+        <div id="introBackground" class="intro-background"></div>
+        <div class="intro-rain" aria-hidden="true"></div>
+        <div class="intro-vignette" aria-hidden="true"></div>
+
+        <div class="intro-copy">
+            <p class="eyebrow">Emergency transmission</p>
+            <h2 id="introTitle"></h2>
+            <p id="introText"></p>
+        </div>
+
+        <div
+            id="introProgress"
+            class="intro-progress"
+            role="progressbar"
+            aria-label="Briefing progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+        >
+            <span id="introProgressFill"></span>
+        </div>
+
+        <button
+            id="skipIntroButton"
+            class="secondary-button"
+            type="button"
+        >
+            Skip introduction
+        </button>
+    </dialog>
+
+    <!-- =============================================
+         INVESTIGATION CLOSE-UP
+         ============================================= -->
+
+    <dialog
+        id="investigationDialog"
+        class="mission-dialog investigation-dialog"
+        aria-labelledby="investigationTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p id="investigationLabel" class="eyebrow"></p>
+                <h2 id="investigationTitle"></h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Return to station"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p
+                id="investigationInstructions"
+                class="instruction-banner"
+            ></p>
+
+            <div class="closeup-scene" id="closeupScene">
+                <img
+                    id="closeupImage"
+                    alt=""
+                    width="1672"
+                    height="941"
+                    draggable="false"
+                >
+
+                <div
+                    id="closeupControls"
+                    class="closeup-controls"
+                ></div>
+            </div>
+
+            <div class="investigation-bottom-bar">
+                <p id="recordProgress" role="status"></p>
+
+                <button
+                    id="openTaskButton"
+                    class="primary-button"
+                    type="button"
+                    disabled
+                >
+                    Examine the evidence first
+                </button>
+            </div>
+
+            <div
+                id="recordDirectory"
+                class="record-directory"
+                aria-label="Investigation records"
+            ></div>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         VISUAL EVIDENCE
+         ============================================= -->
+
+    <dialog
+        id="evidenceDialog"
+        class="mission-dialog evidence-dialog"
+        aria-labelledby="evidenceTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p id="evidenceLabel" class="eyebrow"></p>
+                <h2 id="evidenceTitle"></h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Close evidence"
+            >
+                ×
+            </button>
+        </div>
+
+        <div id="evidenceContent" class="dialog-body"></div>
+
+        <div class="dialog-footer">
+            <button
+                id="saveEvidenceButton"
+                class="primary-button"
+                type="button"
+            >
+                Save evidence and continue
+            </button>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         PRACTICAL PUZZLE
+         ============================================= -->
+
+    <dialog
+        id="taskDialog"
+        class="mission-dialog task-dialog"
+        aria-labelledby="taskTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p id="taskLabel" class="eyebrow"></p>
+                <h2 id="taskTitle"></h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Return to investigation"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p id="taskInstructions"></p>
+
+            <p id="placementInstructions" class="interaction-help">
+                Drag an item, or select it and then select its
+                destination. Filled destinations can be cleared.
+            </p>
+
+            <div id="taskContent"></div>
+
+            <div id="taskHint" class="hint-panel" hidden></div>
+
+            <div
+                id="taskFeedback"
+                class="feedback"
+                role="status"
+                aria-live="polite"
+            ></div>
+        </div>
+
+        <div class="dialog-footer">
+            <button id="taskHintButton" type="button">
+                Show clue
+            </button>
+
+            <button id="taskResetButton" type="button">
+                Reset activity
+            </button>
+
+            <button
+                id="taskCheckButton"
+                class="primary-button"
+                type="button"
+            >
+                Verify repair
+            </button>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         BIOME SURVIVAL SIMULATOR
+         ============================================= -->
+
+    <dialog
+        id="gameDialog"
+        class="mission-dialog game-dialog"
+        aria-labelledby="gameTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">Emergency field-training simulator</p>
+                <h2 id="gameTitle">Biome Survival Simulator</h2>
+            </div>
+
+            <div class="game-header-actions">
+                <button id="pauseGameButton" type="button">
+                    Pause
+                </button>
+
+                <button
+                    id="exitGameButton"
+                    class="close-button"
+                    type="button"
+                    aria-label="Pause and leave simulator"
+                >
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <div class="game-body">
+
+            <ol class="biome-rounds" id="biomeRounds">
+                <li data-round="0">01 · Rainforest</li>
+                <li data-round="1">02 · Desert</li>
+                <li data-round="2">03 · Tundra</li>
+            </ol>
+
+            <div class="game-hud">
+                <div>
+                    <span>Time remaining</span>
+                    <strong id="gameTime">2:00</strong>
+                </div>
+
+                <div>
+                    <span>Health</span>
+                    <strong id="gameHealth">—</strong>
+                </div>
+
+                <div>
+                    <span>Score</span>
+                    <strong id="gameScore">0</strong>
+                </div>
+
+                <div>
+                    <span id="gameResourceLabel">Energy</span>
+                    <strong id="gameResource">100%</strong>
+                </div>
+            </div>
+
+            <p
+                id="gameObjective"
+                class="game-objective"
+                role="status"
+            ></p>
+
+            <div class="game-stage" id="gameStage">
+                <canvas
+                    id="gameCanvas"
+                    width="960"
+                    height="600"
+                    tabindex="0"
+                    aria-label="Biome survival game. Instructions and controls are shown before each round."
+                >
+                    Your browser does not support the game canvas.
+                </canvas>
+
+                <div
+                    id="gameOverlay"
+                    class="game-overlay"
+                    role="region"
+                    aria-labelledby="gameOverlayTitle"
+                >
+                    <div class="game-overlay-card">
+                        <p id="gameOverlayLabel" class="eyebrow"></p>
+                        <h3 id="gameOverlayTitle"></h3>
+                        <p id="gameOverlayText"></p>
+
+                        <div id="adaptationChoices"></div>
+
+                        <div
+                            id="gameOverlayFeedback"
+                            class="feedback"
+                            role="status"
+                        ></div>
+
+                        <button
+                            id="gameActionButton"
+                            class="primary-button"
+                            type="button"
+                        >
+                            Start round
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="game-touch-controls"
+                aria-label="On-screen game controls"
+            >
+                <button
+                    data-game-control="left"
+                    type="button"
+                    aria-label="Move left"
+                >
+                    ←
+                </button>
+
+                <button
+                    data-game-control="up"
+                    type="button"
+                    aria-label="Move or jump forward"
+                >
+                    ↑
+                </button>
+
+                <button
+                    data-game-control="down"
+                    type="button"
+                    aria-label="Move down"
+                >
+                    ↓
+                </button>
+
+                <button
+                    data-game-control="right"
+                    type="button"
+                    aria-label="Move right"
+                >
+                    →
+                </button>
+
+                <button
+                    data-game-control="jump"
+                    type="button"
+                >
+                    Jump
+                </button>
+            </div>
+
+            <p id="gameControlsHelp" class="game-controls-help"></p>
+
+            <p class="simulation-note">
+                This is a simplified training simulation.
+                Resources and hazards represent environmental
+                challenges, not complete real-world survival advice.
+                Each successful round lasts two minutes.
+            </p>
+
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         CODE FRAGMENT
+         ============================================= -->
+
+    <dialog
+        id="codeDialog"
+        class="mission-dialog compact-dialog"
+        aria-labelledby="codeTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">System restored</p>
+                <h2 id="codeTitle">Code fragment recovered</h2>
+            </div>
+        </div>
+
+        <div class="dialog-body code-body">
+            <div id="codeNumber" class="code-number"></div>
+
+            <h3 id="repairName"></h3>
+            <p id="repairExplanation"></p>
+
+            <aside class="book-reminder">
+                <strong>Record this in your book</strong>
+                <p id="codeBookPrompt"></p>
+            </aside>
+        </div>
+
+        <div class="dialog-footer">
+            <button
+                id="codeContinueButton"
+                class="primary-button"
+                type="button"
+            >
+                Return to station
+            </button>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         EVIDENCE INVENTORY
+         ============================================= -->
+
+    <dialog
+        id="inventoryDialog"
+        class="mission-dialog"
+        aria-labelledby="inventoryTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">Recovered records</p>
+                <h2 id="inventoryTitle">Evidence file</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Close evidence file"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p>
+                Review the clues you have saved.
+                Reopen a restored station system to review its code.
+            </p>
+
+            <div id="inventoryContent"></div>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         BOOKWORK
+         ============================================= -->
+
+    <dialog
+        id="bookDialog"
+        class="mission-dialog"
+        aria-labelledby="bookTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">Offline field record</p>
+                <h2 id="bookTitle">Evacuation Investigation File</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Close book tasks"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p>
+                Record your code fragments in order.
+                Complete the evidence notes as each system is restored.
+            </p>
+
+            <div id="bookContent" class="book-grid"></div>
+        </div>
+    </dialog>
+
+    <!-- =============================================
+         RESCUE TRANSMITTER
+         ============================================= -->
+
+    <dialog
+        id="extractionDialog"
+        class="mission-dialog compact-dialog"
+        aria-labelledby="extractionTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">All systems verified</p>
+                <h2 id="extractionTitle">Transmit rescue code</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog
+                type="button"
+                aria-label="Return to station"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p>
+                Enter your five fragments in order:
+                climate, adaptations, simulator, equipment, route.
+            </p>
+
+            <output
+                id="keypadDisplay"
+                class="keypad-display"
+                aria-label="Entered rescue code"
+                aria-live="polite"
+            >
+                _ _ _ _ _
+            </output>
+
+            <div id="keypad" class="keypad">
+                <button data-key="1" type="button">1</button>
+                <button data-key="2" type="button">2</button>
+                <button data-key="3" type="button">3</button>
+                <button data-key="4" type="button">4</button>
+                <button data-key="5" type="button">5</button>
+                <button data-key="6" type="button">6</button>
+                <button data-key="7" type="button">7</button>
+                <button data-key="8" type="button">8</button>
+                <button data-key="9" type="button">9</button>
+                <button data-key="clear" type="button">Clear</button>
+                <button data-key="0" type="button">0</button>
+                <button data-key="enter" type="button">Transmit</button>
+            </div>
+
+            <p
+                id="keypadFeedback"
+                class="feedback"
+                role="status"
+            ></p>
+        </div>
+    </dialog>
+
+    <div
+        id="announcement"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+    <footer class="site-footer">
+        <span>GeoQuest 06 · Climate and Adaptation</span>
+
+        <a href="../index.html#quests">
+            Return to all quests
+        </a>
+    </footer>
+
+</body>
+</html>

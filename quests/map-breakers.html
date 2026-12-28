@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="GeoQuest 01: Map Breakers. An interactive map-skills rescue mission for learners aged 9 to 12."
+    >
+
+    <title>Map Breakers | GeoQuest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="map-breakers.css">
+</head>
+
+<body data-level="none">
+    <a class="skip-link" href="#mainContent">Skip to the quest</a>
+
+    <header class="site-header">
+        <a
+            class="brand"
+            href="../index.html"
+            aria-label="Return to the GeoQuest homepage"
+        >
+            <span class="brand-mark" aria-hidden="true">GQ</span>
+            <span class="brand-word">GEO<span>QUEST</span></span>
+        </a>
+
+        <div class="header-quest">
+            <span>Quest 01</span>
+            <strong>Map Breakers</strong>
+        </div>
+
+        <button
+            class="soundless-status"
+            type="button"
+            id="restartQuestButton"
+        >
+            Restart quest
+        </button>
+    </header>
+
+    <nav class="mission-nav" aria-label="Quest stages">
+        <a
+            class="mission-nav-link is-active"
+            href="#briefing"
+            data-stage-link="briefing"
+        >
+            <span>01</span> Briefing
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#route"
+            data-stage-link="route"
+        >
+            <span>02</span> Level
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#training"
+            data-stage-link="training"
+        >
+            <span>03</span> Training
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#locate"
+            data-stage-link="locate"
+        >
+            <span>04</span> Locate
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#rescue"
+            data-stage-link="rescue"
+        >
+            <span>05</span> Rescue
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#journal"
+            data-stage-link="journal"
+        >
+            <span>06</span> Journal
+        </a>
+    </nav>
+
+    <main id="mainContent">
+        <section
+            class="hero"
+            id="briefing"
+            data-stage="briefing"
+        >
+            <div class="hero-grid content-width">
+                <div class="hero-copy">
+                    <p class="eyebrow">
+                        GeoQuest 01 · Map and navigation skills
+                    </p>
+
+                    <h1>
+                        MAP<br>
+                        <span>BREAKERS</span>
+                    </h1>
+
+                    <p class="hero-intro">
+                        An expedition has missed its final check-in. A storm is
+                        moving across Te Wao Rahi and the rescue team has one
+                        damaged map, four radio clues and a rapidly closing
+                        weather window.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button button-gold" href="#route">
+                            Begin briefing
+                        </a>
+
+                        <span class="lesson-time">
+                            45–55 minute mission
+                        </span>
+                    </div>
+                </div>
+
+                <aside
+                    class="radio-card"
+                    aria-label="Recovered radio message"
+                >
+                    <div class="radio-topline">
+                        <span
+                            class="signal-dot"
+                            aria-hidden="true"
+                        ></span>
+
+                        Recovered transmission
+                    </div>
+
+                    <blockquote>
+                        “Kauri Base, this is Expedition One. We left the base
+                        and travelled northeast. We crossed Te Awa Kōhatu
+                        using the only bridge. Maunga Rahi is northwest of our
+                        campsite, and the waterfall is southeast of us. Our
+                        exact grid reference is—”
+                    </blockquote>
+
+                    <div class="radio-footer">
+                        <span>Signal lost · 16:42</span>
+                        <span>Weather warning active</span>
+                    </div>
+                </aside>
+            </div>
+
+            <div
+                class="mission-facts content-width"
+                aria-label="Quest objectives"
+            >
+                <article>
+                    <span>01</span>
+                    <p>
+                        Use compass directions and grid references accurately.
+                    </p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <p>
+                        Read symbols, keys and scale to interpret a map.
+                    </p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <p>
+                        Use geographical evidence to justify a safe rescue plan.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section
+            class="section route-section"
+            id="route"
+            data-stage="route"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Choose your expedition route
+                        </p>
+
+                        <h2>
+                            Three ways to complete the mission
+                        </h2>
+                    </div>
+
+                    <p>
+                        Every route teaches the same map skills. The difference
+                        is how much guidance you receive and how much evidence
+                        you must analyse.
+                    </p>
+                </div>
+                
+                  <section               
+    class="learning-mission hidden"
+    id="learningMission"
+    aria-labelledby="learningMissionTitle"
+>
+                    <div class="learning-mission-heading">
+                        <div>
+                            <p class="eyebrow">Curriculum connection</p>
+                            <h3 id="learningMissionTitle">Learning mission</h3>
+                        </div>
+                        <span id="learningYearBand">Choose a pathway</span>
+                    </div>
+
+                    <div class="learning-mission-grid">
+                        <article>
+                            <strong>Learning objective</strong>
+                            <p id="learningObjective">Use a map to find a place and choose a safe route.</p>
+                        </article>
+                        <article>
+                            <strong>Success criteria</strong>
+                            <ul id="successCriteria">
+                                <li>I can read a grid reference.</li>
+                                <li>I can use compass directions.</li>
+                                <li>I can explain a safe choice.</li>
+                            </ul>
+                        </article>
+                        <article>
+                            <strong>Key words</strong>
+                            <div class="learning-keywords" id="learningKeywords">
+                                <span>grid</span><span>north</span><span>route</span><span>safe</span>
+                            </div>
+                        </article>
+                        <article>
+                            <strong>Evidence of learning</strong>
+                            <p id="learningEvidence">Complete the map activities and record a rescue decision.</p>
+                        </article>
+                    </div>
+
+                    <details class="teacher-curriculum">
+                        <summary>Teacher curriculum notes</summary>
+                        <p>
+                            Mathematics and Statistics: interpret and create grid references,
+                            use the four compass points, and reason with distance and scale.
+                            Geography: use maps and spatial tools to interpret places,
+                            environments, movement and safe decisions.
+                        </p>
+                    </details>
+                </section>
+
+                <div class="level-grid" id="levelGrid">
+                    <article
+                        class="level-card level-guided"
+                        data-level-card="guided"
+                    >
+                        <div class="level-number">01</div>
+
+                        <p class="level-label">Extra support</p>
+
+                        <h3>Guided Explorer</h3>
+
+                        <p>
+                            Short instructions, picture clues and helpful hints
+                            at every stage.
+                        </p>
+
+                        <strong class="year-band">Working around Years 4–5</strong>
+
+                        <ul>
+                            <li>Three possible campsites</li>
+                            <li>Simple words and fewer choices</li>
+                            <li>Immediate hints and sentence starters</li>
+                        </ul>
+
+                        <button
+                            class="level-button"
+                            type="button"
+                            data-level-choice="guided"
+                        >
+                            Choose guided
+                        </button>
+                    </article>
+
+                    <article
+                        class="level-card level-explorer recommended"
+                        data-level-card="explorer"
+                    >
+                        <div class="recommended-tag">
+                            Recommended
+                        </div>
+
+                        <div class="level-number">02</div>
+
+                        <p class="level-label">Standard challenge</p>
+
+                        <h3>Field Explorer</h3>
+
+                        <p>
+                            Investigate the full mission using evidence,
+                            geographical vocabulary and short explanations.
+                        </p>
+
+                        <strong class="year-band">Working around Years 6–7</strong>
+
+                        <ul>
+                            <li>Compare at least two locations</li>
+                            <li>One additional decoy campsite</li>
+                            <li>Independent journal checklist</li>
+                        </ul>
+
+                        <button
+                            class="level-button"
+                            type="button"
+                            data-level-choice="explorer"
+                        >
+                            Choose explorer
+                        </button>
+                    </article>
+
+                    <article
+                        class="level-card level-navigator"
+                        data-level-card="navigator"
+                    >
+                        <div class="level-number">03</div>
+
+                        <p class="level-label">Advanced challenge</p>
+
+                        <h3>Master Navigator</h3>
+
+                        <p>
+                            Analyse every clue, connect map evidence and justify
+                            an important rescue decision.
+                        </p>
+
+                        <strong class="year-band">Working around Years 8–9</strong>
+
+                        <ul>
+                            <li>Compare at least three locations</li>
+                            <li>Two additional decoy campsites</li>
+                            <li>Advanced written justification</li>
+                        </ul>
+
+                        <button
+                            class="level-button"
+                            type="button"
+                            data-level-choice="navigator"
+                        >
+                            Choose navigator
+                        </button>
+                    </article>
+                </div>
+
+                <div
+                    class="level-confirmation hidden"
+                    id="levelConfirmation"
+                    aria-live="polite"
+                >
+                    <div>
+                        <span id="levelConfirmationEyebrow">
+                            Route selected
+                        </span>
+
+                        <strong id="levelConfirmationTitle">
+                            Field Explorer
+                        </strong>
+                    </div>
+
+                    <p id="levelConfirmationCopy"></p>
+
+                    <a
+                        class="button button-small"
+                        href="#training"
+                    >
+                        Start map training
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section training-section"
+            id="training"
+            data-stage="training"
+        >
+            <div class="content-width">
+                <div class="section-heading">
+                    <p class="eyebrow">Know before you go</p>
+
+                    <h2>Map training</h2>
+
+                    <p>
+                        These four tools will help you solve the rescue mission.
+                        Read each card before opening the expedition map.
+                    </p>
+                </div>
+
+                <div class="training-grid">
+                    <article class="training-card">
+                        <span class="training-code">A1</span>
+
+                        <h3>Grid references</h3>
+
+                        <p>
+                            Read the letter first, then the number. Grid
+                            <strong>B2</strong> means column B followed by row 2.
+                        </p>
+
+                        <div class="mini-grid" aria-hidden="true">
+                            <span>A1</span>
+                            <span>B1</span>
+                            <span>C1</span>
+
+                            <span>A2</span>
+                            <span class="mini-grid-active">B2</span>
+                            <span>C2</span>
+
+                            <span>A3</span>
+                            <span>B3</span>
+                            <span>C3</span>
+                        </div>
+                    </article>
+
+                    <article class="training-card">
+                        <span class="training-code">N·E</span>
+
+                        <h3>Compass directions</h3>
+
+                        <p>
+                            North is at the top. Northeast sits between north
+                            and east; southeast sits between south and east.
+                        </p>
+
+                        <div
+                            class="training-compass"
+                            aria-label="Eight-point compass"
+                        >
+                            <span class="north">N</span>
+                            <span class="north-east">NE</span>
+                            <span class="east">E</span>
+                            <span class="south-east">SE</span>
+                            <span class="south">S</span>
+                            <span class="south-west">SW</span>
+                            <span class="west">W</span>
+                            <span class="north-west">NW</span>
+                            <i aria-hidden="true"></i>
+                        </div>
+                    </article>
+
+                    <article class="training-card">
+                        <span class="training-code">KEY</span>
+
+                        <h3>Symbols and features</h3>
+
+                        <p>
+                            Physical features form naturally. Human features
+                            are made or changed by people.
+                        </p>
+
+                        <div class="feature-pairs">
+                            <span>
+                                <b>Physical</b>
+                                awa, maunga, ngahere
+                            </span>
+
+                            <span>
+                                <b>Human</b>
+                                base, bridge, campsite
+                            </span>
+                        </div>
+                    </article>
+
+                    <article class="training-card">
+                        <span class="training-code">1 KM</span>
+
+                        <h3>Scale and distance</h3>
+
+                        <p>
+                            Each map grid square represents one kilometre. Use
+                            the scale bar to make a sensible estimate rather
+                            than an exact measurement.
+                        </p>
+
+                        <div
+                            class="training-scale"
+                            aria-hidden="true"
+                        >
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div
+                            class="training-scale-labels"
+                            aria-hidden="true"
+                        >
+                            <span>0</span>
+                            <span>1 km</span>
+                            <span>2 km</span>
+                            <span>3 km</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="training-check">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="trainingComplete"
+                        >
+
+                        <span>
+                            I have completed map training and I am ready to
+                            open the map.
+                        </span>
+                    </label>
+
+                    <a
+                        class="button button-gold is-disabled"
+                        id="openMapButton"
+                        href="#locate"
+                        aria-disabled="true"
+                    >
+                        Open expedition map
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section map-section"
+            id="locate"
+            data-stage="locate"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Main challenge · 20–25 minutes
+                        </p>
+
+                        <h2>Locate the expedition</h2>
+                    </div>
+
+                    <p id="missionLevelSummary">
+                        Choose a level above to configure your expedition map.
+                    </p>
+                </div>
+
+                <div
+                    class="clue-grid"
+                    aria-label="Recovered clues"
+                >
+                    <article class="clue-card">
+                        <span>Clue 01 · Direction</span>
+
+                        <p>
+                            “We left Kauri Base and travelled northeast.”
+                        </p>
+                    </article>
+
+                    <article class="clue-card">
+                        <span>Clue 02 · Human feature</span>
+
+                        <p>
+                            “We crossed Te Awa Kōhatu using the only bridge.”
+                        </p>
+                    </article>
+
+                    <article class="clue-card">
+                        <span>Clue 03 · Physical feature</span>
+
+                        <p>
+                            “Maunga Rahi is northwest of our campsite.”
+                        </p>
+                    </article>
+
+                    <article class="clue-card">
+                        <span>Clue 04 · Relative location</span>
+
+                        <p>
+                            “The waterfall is southeast of our campsite.”
+                        </p>
+                    </article>
+                </div>
+
+                <div class="map-workspace">
+                    <div class="map-column">
+                        <div class="map-toolbar">
+                            <div>
+                                <span id="mapLevelBadge">
+                                    Level not selected
+                                </span>
+
+                                <strong id="comparisonRequirement">
+                                    Select your route to begin
+                                </strong>
+                            </div>
+
+                            <button
+                                class="text-button hidden"
+                                type="button"
+                                id="toggleCoachButton"
+                            >
+                                Open Clue Coach
+                            </button>
+                        </div>
+
+                        <div
+                            class="map-frame"
+                            id="mapFrame"
+                            aria-label="Te Wao Rahi expedition map"
+                        >
+                            <img
+                                src="../images/map-breakers-map.png"
+                                alt="A six-by-six expedition map with Kauri Base in A6, Te Awa Kōhatu crossing the map, the only bridge near C4, Maunga Rahi near C3, a waterfall near F5, ngahere near E5 and possible campsite markers."
+                            >
+
+                            <div
+                                class="weather-overlay"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="guided-feature guided-base"
+                                data-guided-only
+                                aria-hidden="true"
+                            >
+                                <span>Start here</span>
+                            </div>
+
+                            <div
+                                class="guided-feature guided-bridge"
+                                data-guided-only
+                                aria-hidden="true"
+                            >
+                                <span>Only crossing</span>
+                            </div>
+
+                            <div
+                                class="guided-feature guided-maunga"
+                                data-guided-only
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="guided-feature guided-waterfall"
+                                data-guided-only
+                                aria-hidden="true"
+                            ></div>
+
+                            <button
+                                class="candidate candidate-a"
+                                type="button"
+                                data-candidate="A"
+                                aria-label="Potential campsite A, grid B2"
+                            >
+                                A
+                            </button>
+
+                            <button
+                                class="candidate candidate-b"
+                                type="button"
+                                data-candidate="B"
+                                aria-label="Potential campsite B, grid F2"
+                            >
+                                B
+                            </button>
+
+                            <button
+                                class="candidate candidate-c"
+                                type="button"
+                                data-candidate="C"
+                                aria-label="Potential campsite C, grid C5"
+                            >
+                                C
+                            </button>
+
+                            <button
+                                class="candidate candidate-d"
+                                type="button"
+                                data-candidate="D"
+                                aria-label="Potential campsite D, grid E4"
+                            >
+                                D
+                            </button>
+
+                            <button
+                                class="candidate candidate-e hidden"
+                                type="button"
+                                data-candidate="E"
+                                aria-label="Potential campsite E, grid D2"
+                            >
+                                E
+                            </button>
+
+                            <button
+                                class="candidate candidate-f hidden"
+                                type="button"
+                                data-candidate="F"
+                                aria-label="Potential campsite F, grid A4"
+                            >
+                                F
+                            </button>
+
+                            <div
+                                class="located-camp hidden"
+                                id="locatedCamp"
+                                aria-live="polite"
+                            >
+                                <strong>Expedition located</strong>
+                                <span>Grid E4</span>
+                            </div>
+
+                            <div
+                                class="corrected-scale"
+                                aria-label="Map scale: every grid square represents one kilometre"
+                            >
+                                <div>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <p>
+                                    <span>0</span>
+                                    <span>1 km</span>
+                                    <span>2 km</span>
+                                    <span>3 km</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="map-caption">
+                            <span>
+                                Letters first, numbers second
+                            </span>
+
+                            <span>
+                                One grid square = 1 kilometre
+                            </span>
+
+                            <span>
+                                North is at the top
+                            </span>
+                        </div>
+                    </div>
+
+                    <aside class="control-panel">
+                        <p class="panel-label">Map control</p>
+
+                        <h3>Evidence Log</h3>
+
+                        <div class="map-key">
+                            <h4>Map key</h4>
+
+                            <div>
+                                <span class="key-symbol mountain-symbol">
+                                    ▲
+                                </span>
+
+                                Maunga / mountain
+                            </div>
+
+                            <div>
+                                <span class="key-symbol river-symbol">
+                                    ≈
+                                </span>
+
+                                Awa / river
+                            </div>
+
+                            <div>
+                                <span class="key-symbol forest-symbol">
+                                    ●
+                                </span>
+
+                                Ngahere / forest
+                            </div>
+
+                            <div>
+                                <span class="key-symbol bridge-symbol">
+                                    ═
+                                </span>
+
+                                Bridge
+                            </div>
+
+                            <div>
+                                <span class="key-symbol base-symbol">
+                                    ⌂
+                                </span>
+
+                                Kauri Base
+                            </div>
+                        </div>
+
+                        <div
+                            class="coach-panel hidden"
+                            id="coachPanel"
+                        >
+                            <h4>Clue Coach</h4>
+
+                            <ol>
+                                <li>
+                                    Begin at Kauri Base in A6.
+                                </li>
+
+                                <li>
+                                    Look northeast, not directly north.
+                                </li>
+
+                                <li>
+                                    The campsite must be beyond the bridge.
+                                </li>
+
+                                <li>
+                                    Stand at the campsite and check both
+                                    diagonal directions.
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div
+                            class="selection-status"
+                            id="selectionStatus"
+                        >
+                            <span>Selected location</span>
+
+                            <strong id="selectedCandidateLabel">
+                                None
+                            </strong>
+
+                            <p>
+                                Select a campsite marker on the map to begin
+                                analysing it.
+                            </p>
+                        </div>
+
+                        <form
+                            class="evidence-form hidden"
+                            id="evidenceForm"
+                        >
+                            <fieldset>
+                                <legend>
+                                    Does this location match each clue?
+                                </legend>
+
+                                <div id="evidenceQuestions"></div>
+                            </fieldset>
+
+                            <button
+                                class="button button-dark"
+                                id="analyseCandidateButton"
+                                type="submit"
+                            >
+                                Analyse this location
+                            </button>
+                        </form>
+
+                        <div
+                            class="advanced-check hidden"
+                            id="advancedCheck"
+                        >
+                            <p class="panel-label">
+                                Navigator checkpoint
+                            </p>
+
+                            <label for="navigatorGrid">
+                                Final grid reference
+                            </label>
+
+                            <input
+                                id="navigatorGrid"
+                                type="text"
+                                maxlength="2"
+                                autocomplete="off"
+                                placeholder="e.g. B2"
+                            >
+
+                            <label for="navigatorDistance">
+                                Estimated direct distance from Kauri Base
+                            </label>
+
+                            <select id="navigatorDistance">
+                                <option value="">
+                                    Choose an estimate
+                                </option>
+
+                                <option value="2">About 2 km</option>
+                                <option value="3">About 3 km</option>
+                                <option value="4">About 4 km</option>
+                                <option value="5">About 5 km</option>
+                                <option value="6">About 6 km</option>
+                            </select>
+                        </div>
+
+                        <div
+                            class="feedback"
+                            id="mapFeedback"
+                            aria-live="polite"
+                        >
+                            Choose a level, finish map training and select a
+                            location.
+                        </div>
+
+                        <button
+                            class="button button-gold full-width"
+                            id="lockLocationButton"
+                            type="button"
+                            disabled
+                        >
+                            Lock in campsite
+                        </button>
+
+                        <div class="comparison-meter">
+                            <span>Locations analysed</span>
+
+                            <strong id="comparisonCount">
+                                0 / 0
+                            </strong>
+
+                            <div>
+                                <i id="comparisonBar"></i>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section rescue-section"
+            id="rescue"
+            data-stage="rescue"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Decision challenge · 8–10 minutes
+                        </p>
+
+                        <h2>Choose the rescue route</h2>
+                    </div>
+
+                    <p>
+                        The shortest route is not always the safest. Compare
+                        distance, terrain, visibility and hazards before making
+                        your decision.
+                    </p>
+                </div>
+
+                <div class="rescue-grid" id="rescueGrid">
+                    <button
+                        class="rescue-card"
+                        type="button"
+                        data-rescue-route="ridge"
+                    >
+                        <span>Route A</span>
+
+                        <h3>Ridge Route</h3>
+
+                        <p>
+                            Short and direct, but steep and exposed to the
+                            approaching storm.
+                        </p>
+
+                        <div>
+                            <b>4 km</b>
+                            <b>Very steep</b>
+                            <b>Low shelter</b>
+                        </div>
+                    </button>
+
+                    <button
+                        class="rescue-card"
+                        type="button"
+                        data-rescue-route="river"
+                    >
+                        <span>Route B</span>
+
+                        <h3>River Route</h3>
+
+                        <p>
+                            Longer, but follows gentle land with clearer
+                            visibility.
+                        </p>
+
+                        <div>
+                            <b>6 km</b>
+                            <b>Gentle</b>
+                            <b>Clear route</b>
+                        </div>
+                    </button>
+
+                    <button
+                        class="rescue-card"
+                        type="button"
+                        data-rescue-route="bridge"
+                    >
+                        <span>Route C</span>
+
+                        <h3>Bridge Route</h3>
+
+                        <p>
+                            Easy terrain, but the only bridge may have storm
+                            damage.
+                        </p>
+
+                        <div>
+                            <b>5 km</b>
+                            <b>Mostly easy</b>
+                            <b>Damaged bridge</b>
+                        </div>
+                    </button>
+
+                    <button
+                        class="rescue-card"
+                        type="button"
+                        data-rescue-route="forest"
+                    >
+                        <span>Route D</span>
+
+                        <h3>Forest Route</h3>
+
+                        <p>
+                            Sheltered from wind, but the thick ngahere has no
+                            clear track.
+                        </p>
+
+                        <div>
+                            <b>5.5 km</b>
+                            <b>Poor visibility</b>
+                            <b>No track</b>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="rescue-decision">
+                    <div>
+                        <label for="routeAdvantage">
+                            Main advantage
+                        </label>
+
+                        <select id="routeAdvantage">
+                            <option value="">
+                                Choose an advantage
+                            </option>
+
+                            <option value="short">
+                                Shortest distance
+                            </option>
+
+                            <option value="gentle">
+                                Gentle terrain and clear visibility
+                            </option>
+
+                            <option value="vehicle">
+                                Suitable for vehicles
+                            </option>
+
+                            <option value="shelter">
+                                Shelter from the weather
+                            </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="routeRisk">
+                            Main risk
+                        </label>
+
+                        <select id="routeRisk">
+                            <option value="">
+                                Choose a risk
+                            </option>
+
+                            <option value="exposed">
+                                Steep, exposed ground
+                            </option>
+
+                            <option value="distance">
+                                Longer travelling distance
+                            </option>
+
+                            <option value="damage">
+                                Damaged bridge
+                            </option>
+
+                            <option value="lost">
+                                Poor visibility and no track
+                            </option>
+                        </select>
+                    </div>
+
+                    <button
+                        class="button button-gold"
+                        id="confirmRescueButton"
+                        type="button"
+                        disabled
+                    >
+                        Confirm rescue route
+                    </button>
+                </div>
+
+                <div
+                    class="feedback rescue-feedback"
+                    id="rescueFeedback"
+                    aria-live="polite"
+                >
+                    Select a route and match its main advantage and risk.
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section journal-section"
+            id="journal"
+            data-stage="journal"
+        >
+            <div class="content-width journal-shell">
+                <div class="journal-lock" id="journalLock">
+                    <span>Mission locked</span>
+
+                    <strong>
+                        Locate the expedition and confirm the rescue route
+                        first.
+                    </strong>
+                </div>
+
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Field journal · 8–12 minutes
+                        </p>
+
+                        <h2>Record your rescue plan</h2>
+                    </div>
+
+                    <p id="journalLevelCopy">
+                        Your journal instructions will adapt to the level you
+                        choose.
+                    </p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-task">
+                        <h3 id="journalTaskTitle">
+                            Mission report
+                        </h3>
+
+                        <div id="journalInstructions"></div>
+
+                        <button
+                            class="button button-outline"
+                            id="openBookExampleButton"
+                            type="button"
+                        >
+                            View a book example
+                        </button>
+                    </div>
+
+                    <div class="journal-checklist">
+                        <h3>Success checklist</h3>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="journal-check"
+                            >
+
+                            I wrote the final grid reference.
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="journal-check"
+                            >
+
+                            I used at least two compass directions.
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="journal-check"
+                            >
+
+                            I named geographical features from the map.
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="journal-check"
+                            >
+
+                            I explained why my route is safer.
+                        </label>
+
+                        <div class="journal-progress">
+                            <i id="journalProgress"></i>
+                        </div>
+
+                        <button
+                            class="button button-gold full-width"
+                            id="journalCompleteButton"
+                            type="button"
+                            disabled
+                        >
+                            Book mission complete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section final-section"
+            id="finish"
+            data-stage="finish"
+        >
+            <div class="content-width final-shell">
+                <div class="section-heading">
+                    <p class="eyebrow">
+                        Final coordinate check
+                    </p>
+
+                    <h2>Prove your map skills</h2>
+
+                    <p id="finalQuizInstructions">
+                        Answer all three questions to complete Map Breakers.
+                    </p>
+                </div>
+
+                <form id="finalQuiz" class="final-quiz">
+                    <fieldset data-quiz-question="1">
+                        <legend>
+                            1. Which feature is human-made?
+                        </legend>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q1"
+                                value="maunga"
+                            >
+                            Maunga
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q1"
+                                value="bridge"
+                            >
+                            Bridge
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q1"
+                                value="awa"
+                            >
+                            Awa
+                        </label>
+                    </fieldset>
+
+                    <fieldset data-quiz-question="2">
+                        <legend>
+                            2. In a grid reference, what do you read first?
+                        </legend>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q2"
+                                value="number"
+                            >
+                            The number
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q2"
+                                value="letter"
+                            >
+                            The letter
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q2"
+                                value="height"
+                            >
+                            The height
+                        </label>
+                    </fieldset>
+
+                    <fieldset data-quiz-question="3">
+                        <legend>
+                            3. Why might the shortest route be unsafe?
+                        </legend>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q3"
+                                value="colour"
+                            >
+                            It uses fewer map colours
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q3"
+                                value="hazards"
+                            >
+                            It may cross steep or hazardous land
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q3"
+                                value="scale"
+                            >
+                            It changes the map scale
+                        </label>
+                    </fieldset>
+
+                    <button
+                        class="button button-gold"
+                        type="submit"
+                    >
+                        Complete Quest 01
+                    </button>
+
+                    <div
+                        class="feedback"
+                        id="quizFeedback"
+                        aria-live="polite"
+                    ></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="../index.html">
+            <span class="brand-mark" aria-hidden="true">
+                GQ
+            </span>
+
+            <span class="brand-word">
+                GEO<span>QUEST</span>
+            </span>
+        </a>
+
+        <p>
+            Explore the world. Complete the challenge.
+        </p>
+
+        <a href="#briefing">
+            Back to top
+        </a>
+    </footer>
+
+    <dialog class="book-dialog" id="bookExampleDialog">
+        <div class="dialog-header">
+            <div>
+                <p class="eyebrow">
+                    Field journal example
+                </p>
+
+                <h2 id="exampleDialogTitle">
+                    What it could look like
+                </h2>
+            </div>
+
+            <button
+                class="dialog-close"
+                id="closeBookExampleButton"
+                type="button"
+                aria-label="Close book example"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="notebook-page">
+            <div
+                class="notebook-margin"
+                aria-hidden="true"
+            ></div>
+
+            <p class="notebook-date">
+                Quest 01 · Map Breakers
+            </p>
+
+            <h3>Rescue Plan</h3>
+
+            <div id="bookExampleContent"></div>
+
+            <div class="teacher-note">
+                This is an example of the structure and detail expected.
+                Students should use their own words rather than copying it
+                exactly.
+            </div>
+        </div>
+    </dialog>
+
+        <!-- ==================================================
+         MAP BREAKERS SUCCESS AND REWARD
+         ================================================== -->
+
+    <dialog
+        class="success-dialog map-reward-dialog"
+        id="successDialog"
+    >
+
+        <div class="map-success-summary">
+
+            <div class="success-coordinate">
+                E4
+            </div>
+
+            <div>
+
+                <p class="eyebrow">
+                    Quest complete
+                </p>
+
+                <h2>
+                    Expedition One has been rescued
+                </h2>
+
+                <p>
+                    You used direction, grid references, map symbols
+                    and geographical evidence to complete Map Breakers.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ===============================================
+             MAP MASTER REWARD
+             =============================================== -->
+
+        <section
+            class="map-geogogo-reward"
+            id="mapGeogogoReward"
+            aria-labelledby="mapRewardTitle"
+        >
+
+            <div class="map-reward-heading">
+
+                <div>
+
+                    <span>
+                        Expedition reward detected
+                    </span>
+
+                    <h3 id="mapRewardTitle">
+                        One GeoGogo recovered
+                    </h3>
+
+                </div>
+
+                <div class="map-reward-code">
+                    MM01
+                </div>
+
+            </div>
+
+            <!-- CLOSED EXPEDITION CHEST -->
+
+            <div
+                class="map-reward-pack"
+                id="mapRewardPack"
+            >
+
+                <div
+                    class="map-reward-energy"
+                    aria-hidden="true"
+                ></div>
+
+                <button
+                    class="map-reward-crate"
+                    id="mapRewardCrateButton"
+                    type="button"
+                    aria-label="Open the Map Master expedition chest"
+                >
+
+                    <img
+                        class="map-reward-crate-image"
+                        src="../images/rewards/reward-expedition-chest.png"
+                        alt=""
+                        draggable="false"
+                    >
+
+                    <span class="map-reward-crate-instruction">
+                        Click to open
+                    </span>
+
+                </button>
+
+            </div>
+
+            <!-- MAP MASTER REVEAL -->
+
+            <div
+                class="map-reward-reveal hidden"
+                id="mapRewardReveal"
+            >
+
+                <div
+                    class="map-reward-burst"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="map-reward-character-stage">
+
+                    <div
+                        class="map-reward-character-glow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <img
+                        class="map-reward-character"
+                        src="../images/rewards/reward-map-master.png"
+                        alt="Map Master GeoGogo, a small explorer character with a compass head carrying a map"
+                        draggable="false"
+                    >
+
+                </div>
+
+                <div class="map-reward-information">
+
+                    <span>
+                        GeoGogo unlocked
+                    </span>
+
+                    <h3>
+                        Map Master
+                    </h3>
+
+                    <p>
+                        This sharp-eyed explorer can read coordinates,
+                        follow compass directions and uncover routes
+                        hidden across any map.
+                    </p>
+
+                    <div class="map-reward-tags">
+
+                        <span>
+                            Direction
+                        </span>
+
+                        <span>
+                            Coordinates
+                        </span>
+
+                        <span>
+                            Navigation
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="button button-gold map-claim-reward"
+                    id="claimMapMasterButton"
+                    type="button"
+                >
+                    Add to my collection
+                </button>
+
+            </div>
+
+            <!-- ALREADY COLLECTED MESSAGE -->
+
+            <div
+                class="map-reward-owned hidden"
+                id="mapRewardOwnedMessage"
+            >
+
+                <span aria-hidden="true">
+                    ✓
+                </span>
+
+                <div>
+
+                    <strong>
+                        Map Master collected
+                    </strong>
+
+                    <p>
+                        Your GeoGogo has been added to the collection
+                        cabinet on the GeoQuest homepage.
+                    </p>
+
+                </div>
+
+                <a
+                    class="button button-outline"
+                    href="../index.html#geogogo-collection"
+                >
+                    View my collection
+                </a>
+
+            </div>
+
+        </section>
+
+        <div class="success-actions">
+
+            <button
+                class="button button-outline"
+                id="reviewQuestButton"
+                type="button"
+            >
+                Review mission
+            </button>
+
+            <a
+                class="button button-gold"
+                href="../index.html"
+            >
+                Return to GeoQuest
+            </a>
+
+        </div>
+
+    </dialog>
+
+    <script src="map-breakers.js"></script>
+</body>
+</html>

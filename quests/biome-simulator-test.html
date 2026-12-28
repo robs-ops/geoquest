@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>GeoQuest | Biome Simulator Test</title>
+
+    <link
+        rel="stylesheet"
+        href="biome-simulator-test.css"
+    >
+
+    <script
+        src="biome-simulator-test.js"
+        defer
+    ></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark" aria-hidden="true">GQ</span>
+            <span>GEOQUEST</span>
+        </a>
+
+        <span class="test-badge">
+            BIOME SIMULATOR · TEST BUILD
+        </span>
+
+        <button
+            class="button button--quiet"
+            id="soundButton"
+            type="button"
+            aria-pressed="false"
+        >
+            Sound off
+        </button>
+    </header>
+
+    <main id="mainContent">
+        <section class="briefing" id="briefing">
+            <p class="eyebrow">Research station · System 03</p>
+
+            <h1>THE SURVIVAL SIMULATOR</h1>
+
+            <p class="briefing-description">
+                The station’s environmental database is corrupted.
+                Explore three unknown environments, survive their
+                challenges and verify the evidence to recover a
+                security code.
+            </p>
+
+            <div class="mission-facts">
+                <span>3 environments</span>
+                <span>2 minutes of play per environment</span>
+                <span>Completed rounds saved</span>
+            </div>
+
+            <div class="setup-panel">
+                <label for="difficultySelect">
+                    Choose your support level
+                </label>
+
+                <select id="difficultySelect">
+                    <option value="guided">
+                        Guided · More support
+                    </option>
+
+                    <option value="standard" selected>
+                        Standard · Balanced challenge
+                    </option>
+
+                    <option value="expert">
+                        Expert · Greater challenge
+                    </option>
+                </select>
+
+                <div class="setup-actions">
+                    <button
+                        class="button button--primary"
+                        id="startButton"
+                        type="button"
+                        disabled
+                    >
+                        Checking artwork…
+                    </button>
+
+                    <button
+                        class="button button--quiet"
+                        id="resetProgressButton"
+                        type="button"
+                    >
+                        Reset simulator progress
+                    </button>
+                </div>
+
+                <p
+                    class="asset-status"
+                    id="assetStatus"
+                    role="status"
+                >
+                    Waiting for the simulator script.
+                </p>
+            </div>
+        </section>
+
+        <section
+            class="simulator"
+            id="simulator"
+            aria-label="Survival simulator"
+            hidden
+        >
+            <div class="simulator-topbar">
+                <div>
+                    <p class="eyebrow" id="environmentLabel">
+                        Environment A
+                    </p>
+
+                    <h2 id="roundTitle">
+                        Awaiting simulation
+                    </h2>
+                </div>
+
+                <div class="simulator-actions">
+                    <button
+                        class="button button--quiet"
+                        id="pauseButton"
+                        type="button"
+                        disabled
+                    >
+                        Pause
+                    </button>
+
+                    <button
+                        class="button button--quiet"
+                        id="helpButton"
+                        type="button"
+                    >
+                        Controls
+                    </button>
+                </div>
+            </div>
+
+            <ol
+                class="round-progress"
+                id="roundProgress"
+                aria-label="Environment progress"
+            >
+                <li data-round="0">01 · Environment A</li>
+                <li data-round="1">02 · Environment B</li>
+                <li data-round="2">03 · Environment C</li>
+            </ol>
+
+            <div class="game-layout">
+                <aside class="mission-sidebar">
+                    <p class="eyebrow">Your objective</p>
+
+                    <h3 id="objectiveTitle">
+                        Investigate and survive
+                    </h3>
+
+                    <p id="objectiveText"></p>
+
+                    <div class="control-summary">
+                        <h4>How to play</h4>
+                        <div id="controlsText"></div>
+                    </div>
+
+                    <div class="evidence-summary">
+                        <h4>Field observations</h4>
+
+                        <p>
+                            The timer pauses when an observation
+                            needs your attention.
+                        </p>
+
+                        <ol id="observationList"></ol>
+                    </div>
+
+                    <p class="learning-note">
+                        Surviving is only part of the mission.
+                        Use climate, vegetation and animal
+                        adaptations to identify each environment.
+                    </p>
+                </aside>
+
+                <div class="game-column">
+                    <div class="game-hud">
+                        <div>
+                            <span>Time remaining</span>
+                            <strong id="timerValue">2:00</strong>
+                        </div>
+
+                        <div>
+                            <span>Score</span>
+                            <strong id="scoreValue">0</strong>
+                        </div>
+
+                        <div>
+                            <span id="resourceLabel">Safety</span>
+                            <strong id="resourceValue">100%</strong>
+                        </div>
+
+                        <div>
+                            <span>Observations</span>
+                            <strong id="observationValue">0 / 3</strong>
+                        </div>
+                    </div>
+
+                    <div class="game-viewport" id="gameViewport">
+                        <canvas
+                            id="gameCanvas"
+                            width="1200"
+                            height="800"
+                            tabindex="0"
+                            aria-label="Biome survival game. Controls are explained beside the game."
+                        >
+                            Your browser needs canvas support
+                            to run this simulator.
+                        </canvas>
+
+                        <div
+                            class="game-overlay"
+                            id="gameOverlay"
+                            hidden
+                        >
+                            <div
+                                class="overlay-card"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="overlayTitle"
+                            >
+                                <p
+                                    class="eyebrow"
+                                    id="overlayEyebrow"
+                                ></p>
+
+                                <h3 id="overlayTitle"></h3>
+
+                                <div id="overlayContent"></div>
+
+                                <div
+                                    class="overlay-actions"
+                                    id="overlayActions"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="game-message"
+                        id="gameMessage"
+                        role="status"
+                    >
+                        Read the controls before starting.
+                    </div>
+
+                    <div
+                        class="touch-controls"
+                        id="touchControls"
+                        aria-label="On-screen game controls"
+                    >
+                        <div class="direction-pad">
+                            <button
+                                type="button"
+                                data-control="up"
+                                aria-label="Move up"
+                            >▲</button>
+
+                            <button
+                                type="button"
+                                data-control="left"
+                                aria-label="Move or aim left"
+                            >◀</button>
+
+                            <button
+                                type="button"
+                                data-control="down"
+                                aria-label="Move down"
+                            >▼</button>
+
+                            <button
+                                type="button"
+                                data-control="right"
+                                aria-label="Move or aim right"
+                            >▶</button>
+                        </div>
+
+                        <button
+                            class="action-control"
+                            id="actionButton"
+                            data-control="action"
+                            type="button"
+                        >
+                            Hold to charge · Release to jump
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="completion-panel"
+            id="completionPanel"
+            aria-labelledby="completionTitle"
+            hidden
+        >
+            <p class="eyebrow">Environmental database restored</p>
+
+            <h2 id="completionTitle">
+                SIMULATION VERIFIED
+            </h2>
+
+            <p>
+                You survived all three environments and verified
+                their evidence. The simulator’s security code
+                is ready.
+            </p>
+
+            <div class="security-code">
+                <span>Recovered code</span>
+                <strong id="securityCode">—</strong>
+            </div>
+
+            <div id="resultsSummary"></div>
+
+            <div class="book-task">
+                <h3>In your field notebook</h3>
+
+                <p>
+                    Choose two environments. Draw one animal
+                    from each and label an adaptation.
+                    Explain how each adaptation helps the
+                    animal survive in its environment.
+                </p>
+            </div>
+
+            <button
+                class="button button--primary"
+                id="replayButton"
+                type="button"
+            >
+                Play the simulator again
+            </button>
+        </section>
+    </main>
+
+    <noscript>
+        <p>
+            Enable JavaScript to use the biome simulator.
+        </p>
+    </noscript>
+</body>
+</html>

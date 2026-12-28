@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="GeoQuest — Explore the world and complete the challenge."
+    >
+
+    <title>GeoQuest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <header class="site-header">
+
+        <a
+            class="brand"
+            href="#home"
+            aria-label="GeoQuest homepage"
+        >
+            <span
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                <span class="compass"></span>
+            </span>
+
+            <span class="brand-name">
+                GEO<span>QUEST</span>
+            </span>
+        </a>
+
+        <nav
+    class="main-navigation"
+    id="mainNavigation"
+    aria-label="Main navigation"
+>
+    <a href="#quests">Quests</a>
+    <a href="#journal">Your Field Journal</a>
+    <a href="#geogogo-collection">Your GeoGogos</a>
+</nav>
+
+        <a
+            class="teacher-login"
+            href="#teacher-base"
+        >
+            Teacher Login
+        </a>
+
+        <button
+    id="resetGeoQuest"
+    class="teacher-login"
+    type="button"
+>
+    Reset progress
+</button>
+
+        <button
+            class="menu-button"
+            id="menuButton"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <main id="home">
+
+        <!-- ==================================================
+             HERO
+             ================================================== -->
+
+        <section class="hero">
+
+            <div
+                class="hero-coordinate coordinate-left"
+                aria-hidden="true"
+            >
+                <span>43° 53′ S</span>
+                <span>170° 42′ E</span>
+            </div>
+
+            <div
+                class="hero-coordinate coordinate-right"
+                aria-hidden="true"
+            >
+                <span>38° 58′ S</span>
+                <span>176° 15′ E</span>
+            </div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    A Geography Expedition
+                </p>
+
+                <h1 class="hero-title">
+                    The World Is Waiting
+                </h1>
+
+                <p class="hero-description">
+                    Explore dangerous landscapes, uncover geographical
+                    mysteries and complete ten unforgettable quests.
+                </p>
+
+                <a
+                    class="primary-button"
+                    href="#quests"
+                >
+                    <span>Begin Exploring</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <a
+                class="scroll-prompt"
+                href="#quests"
+                aria-label="Continue to the quests"
+            >
+                Discover the quests
+            </a>
+
+        </section>
+
+        <!-- ==================================================
+             QUEST CAROUSEL
+             ================================================== -->
+
+        <section
+            class="quests-section"
+            id="quests"
+        >
+
+            <div class="quest-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        The GeoQuest Collection
+                    </p>
+
+                    <h2 class="section-title">
+                        Choose Your Quest
+                    </h2>
+                </div>
+
+                <p class="quest-heading-copy">
+                    Ten landscapes. Ten challenges. One changing planet.
+                    Select an expedition and uncover how our world works.
+                </p>
+
+            </div>
+
+            <div class="carousel-shell">
+
+                <button
+                    class="carousel-arrow previous"
+                    id="previousQuest"
+                    type="button"
+                    aria-label="View previous quest"
+                >
+                    ←
+                </button>
+
+                <div
+                    class="quest-carousel"
+                    id="questCarousel"
+                    aria-label="GeoQuest expeditions"
+                >
+
+                    <!-- QUEST 01 -->
+
+                    <article
+                        class="quest-card active"
+                        data-quest="0"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 01
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Maps and Navigation
+                            </p>
+
+                            <h3 class="quest-title">
+                                Map Breakers
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Coordinates</span>
+                                <span>Scale</span>
+                                <span>Direction</span>
+                            </div>
+
+                    <p class="quest-description">
+    An expedition has disappeared. Use the damaged
+    map and its remaining clues to locate them
+    before the storm arrives.
+</p>
+
+<a
+    class="launch-quest"
+    href="quests/map-breakers.html"
+    onclick="event.stopImmediatePropagation();"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+</div>
+</article>
+
+<!-- QUEST 02 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="1"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 02
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Relief and Elevation
+                            </p>
+
+                            <h3 class="quest-title">
+                                Everest: Death Zone
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Contours</span>
+                                <span>Altitude</span>
+                                <span>Relief</span>
+                            </div>
+
+                            <p class="quest-description">
+                                Above 8,000 metres, the human body begins to
+                                fail. Navigate a safe route through the world's
+                                most dangerous mountain environment.
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/everest-death-zone.html"
+    onclick="event.stopImmediatePropagation();"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 03 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="2"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 03
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Plate Tectonics
+                            </p>
+
+                            <h3 class="quest-title">
+                                World in Motion
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Earthquakes</span>
+                                <span>Volcanoes</span>
+                                <span>Plates</span>
+                            </div>
+
+                            <p class="quest-description">
+                                The ground beneath us never truly stops moving.
+                                Discover the forces that reshape our planet.
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/world-in-motion.html"
+    onclick="event.stopImmediatePropagation();"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 04 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="3"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1689084567289-e889bf3f6f20?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 04
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Changing Landscapes
+                            </p>
+
+                            <h3 class="quest-title">
+                                Earth's Sculptors
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Erosion</span>
+                                <span>Weathering</span>
+                                <span>Deposition</span>
+                            </div>
+
+                            <p class="quest-description">
+                                Rivers, glaciers and gravity are constantly
+                                reshaping the land. Can you identify the
+                                force responsible?
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/earth-sculptors.html"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 05 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="4"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 05
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                River Systems
+                            </p>
+
+                            <h3 class="quest-title">
+                                Race the River
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Source</span>
+                                <span>Processes</span>
+                                <span>Mouth</span>
+                            </div>
+
+                            <p class="quest-description">
+                                Follow a single drop of water from the
+                                mountains to the ocean and discover how rivers
+                                transform the landscape.
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/race-the-river.html"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 06 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="5"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 06
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Climate and Adaptation
+                            </p>
+
+                            <h3 class="quest-title">
+                                Biome Battles
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Climate</span>
+                                <span>Survival</span>
+                                <span>Adaptation</span>
+                            </div>
+
+                            <p class="quest-description">
+                                You have been dropped into an unknown biome.
+                                Analyse the environment and make the right
+                                decisions to survive.
+                            </p>
+
+                            <a class="launch-quest" href="quests/biome-battles.html">
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 07 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="6"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 07
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Human Settlement
+                            </p>
+
+                            <h3 class="quest-title">
+                                Build Here or Die Trying
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Site</span>
+                                <span>Situation</span>
+                                <span>Risk</span>
+                            </div>
+
+                            <p class="quest-description">
+                                Choose where to establish a new settlement,
+                                but every location carries opportunities,
+                                dangers and consequences.
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/city-builders.html"
+    onclick="event.stopImmediatePropagation();"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 08 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="7"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 08
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                People and Whenua
+                            </p>
+
+                            <h3 class="quest-title">
+                                Whose Whenua?
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Land Use</span>
+                                <span>Perspectives</span>
+                                <span>Kaitiakitanga</span>
+                            </div>
+
+                            <p class="quest-description">
+                                Development could bring jobs, but at what cost
+                                to the whenua and the people connected to it?
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/whose-whenua.html"
+    onclick="event.stopImmediatePropagation();"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 09 -->
+
+                    <article
+                        class="quest-card"
+                        data-quest="8"
+                        style="--quest-image: url('https://images.unsplash.com/photo-1475776408506-9a5371e7a068?auto=format&fit=crop&w=1400&q=85');"
+                    >
+                        <div class="quest-card-shade"></div>
+
+                        <span class="quest-number">
+                            Quest 09
+                        </span>
+
+                        <div class="quest-card-content">
+
+                            <p class="quest-topic">
+                                Natural Hazards
+                            </p>
+
+                            <h3 class="quest-title">
+                                Disaster Zone
+                            </h3>
+
+                            <div class="quest-tags">
+                                <span>Hazards</span>
+                                <span>Response</span>
+                                <span>Recovery</span>
+                            </div>
+
+                            <p class="quest-description">
+                                The warning systems have failed. Identify the
+                                developing hazard and evacuate the town before
+                                it is too late.
+                            </p>
+
+                            <a
+    class="launch-quest"
+    href="quests/disaster-zone.html"
+    onclick="event.stopImmediatePropagation();"
+>
+    <span>Launch Quest</span>
+    <span aria-hidden="true">→</span>
+</a>
+
+                        </div>
+                    </article>
+
+                    <!-- QUEST 10 -->
+
+                   <article
+    class="quest-card"
+    data-quest="9"
+    style="--quest-image: url('https://images.unsplash.com/photo-1624153760428-e5c9b0b706f1?auto=format&fit=crop&w=1400&q=85');"
+>
+
+    <div class="quest-card-shade"></div>
+
+    <span class="quest-number">
+        Quest 10
+    </span>
+
+    <div class="quest-card-content">
+
+        <p class="quest-topic">
+            Migration and Population
+        </p>
+
+        <h3 class="quest-title">
+            People on the Move
+        </h3>
+
+        <div class="quest-tags">
+            <span>Migration</span>
+            <span>Population</span>
+            <span>Change</span>
+        </div>
+
+        <p class="quest-description">
+            What could make someone leave their home and
+            begin again somewhere completely different?
+        </p>
+
+        <a
+            class="launch-quest"
+            href="quests/people-on-the-move.html"
+            onclick="event.stopImmediatePropagation();"
+        >
+            <span>Launch Quest</span>
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+</article>
+
+                </div>
+
+                <button
+                    class="carousel-arrow next"
+                    id="nextQuest"
+                    type="button"
+                    aria-label="View next quest"
+                >
+                    →
+                </button>
+
+            </div>
+
+            <div
+                class="quest-navigation"
+                id="questNavigation"
+                aria-label="Select a quest"
+            >
+                <!-- JavaScript creates buttons 1–10 -->
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             EXPLORE AOTEAROA
+             ================================================== -->
+
+        <section
+            class="aotearoa-section"
+            id="aotearoa"
+        >
+
+            <div class="aotearoa-content">
+
+                <p class="eyebrow">
+                    Closer to Home
+                </p>
+
+                <h2 class="section-title">
+                    Explore Aotearoa
+                </h2>
+
+                <p class="section-copy">
+                    Investigate the whenua, awa, maunga and communities
+                    of Aotearoa through geographical knowledge, local
+                    connections and kaitiakitanga.
+                </p>
+
+                <a
+                    class="text-link"
+                    href="#quests"
+                >
+                    <span>Discover Local Connections</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <div class="aotearoa-points">
+
+                <div class="aotearoa-point">
+                    <span>01</span>
+                    <p>Understand the whenua</p>
+                </div>
+
+                <div class="aotearoa-point">
+                    <span>02</span>
+                    <p>Explore different perspectives</p>
+                </div>
+
+                <div class="aotearoa-point">
+                    <span>03</span>
+                    <p>Protect the future</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             FIELD JOURNAL
+             ================================================== -->
+
+        <section
+            class="journal-section"
+            id="journal"
+        >
+
+            <div
+                class="journal-number"
+                aria-hidden="true"
+            >
+                10
+            </div>
+
+            <div class="journal-content">
+
+                <p class="eyebrow">
+                    Your Expedition Record
+                </p>
+
+                <h2 class="section-title">
+                    The Field Journal
+                </h2>
+
+                <p class="section-copy">
+                    Record evidence, draw maps, justify decisions and
+                    capture discoveries as you travel through every
+                    GeoQuest.
+                </p>
+
+            </div>
+
+            <a
+                class="dark-outline-button"
+                href="#quests"
+            >
+                View the Quests
+            </a>
+
+        </section>
+
+                <!-- ==================================================
+             GEOGOGO COLLECTION
+             ================================================== -->
+
+        <section
+            class="geogogo-collection-section"
+            id="geogogo-collection"
+            aria-labelledby="geogogoCollectionTitle"
+        >
+
+            <div
+                class="collection-background-number"
+                aria-hidden="true"
+            >
+                10
+            </div>
+
+            <div class="collection-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        Expedition Rewards
+                    </p>
+
+                    <h2
+                        class="section-title"
+                        id="geogogoCollectionTitle"
+                    >
+                        GeoGogo Collection
+                    </h2>
+
+                    <p class="section-copy">
+                        Complete each GeoQuest to recover a unique
+                        GeoGogo character. Collect all ten and build
+                        your ultimate expedition team.
+                    </p>
+
+                </div>
+
+                <div class="collection-progress-panel">
+
+                    <span>
+                        Collection progress
+                    </span>
+
+                    <strong id="geogogoCollectionCount">
+                        0 / 10
+                    </strong>
+
+                    <div
+                        class="collection-progress-track"
+                        aria-hidden="true"
+                    >
+                        <i id="geogogoCollectionProgress"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="geogogo-cabinet"
+                id="geogogoCabinet"
+            >
+
+                <!-- QUEST 01: MAP MASTER -->
+
+                <article
+                    class="geogogo-slot locked"
+                    data-reward-slot="map-master"
+                >
+
+                    <div class="geogogo-slot-number">
+                        01
+                    </div>
+
+                    <div class="geogogo-display-window">
+
+                        <div
+                            class="geogogo-slot-glow"
+                            aria-hidden="true"
+                        ></div>
+
+                        <img
+                            class="geogogo-figure"
+                            src="images/rewards/reward-map-master.png"
+                            alt="Map Master GeoGogo"
+                            draggable="false"
+                        >
+
+                        <div class="geogogo-lock">
+
+                            <span aria-hidden="true">
+                                ?
+                            </span>
+
+                            <small>
+                                Complete Quest 01
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="geogogo-slot-information">
+
+                        <span>
+                            Quest 01
+                        </span>
+
+                        <h3>
+                            Map Master
+                        </h3>
+
+                        <p>
+                            Maps and Navigation
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- QUEST 02: DEATH ZONE RESCUER -->
+
+                <article
+                    class="geogogo-slot locked"
+                    data-reward-slot="death-zone-rescuer"
+                >
+
+                    <div class="geogogo-slot-number">
+                        02
+                    </div>
+
+                    <div class="geogogo-display-window">
+
+                        <div
+                            class="geogogo-slot-glow"
+                            aria-hidden="true"
+                        ></div>
+
+                        <img
+                            class="geogogo-figure"
+                            src="images/rewards/reward-death-zone-rescuer.png"
+                            alt="Death Zone Rescuer GeoGogo"
+                            draggable="false"
+                        >
+
+                        <div class="geogogo-lock">
+
+                            <span aria-hidden="true">
+                                ?
+                            </span>
+
+                            <small>
+                                Complete Quest 02
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="geogogo-slot-information">
+
+                        <span>
+                            Quest 02
+                        </span>
+
+                        <h3>
+                            Death Zone Rescuer
+                        </h3>
+
+                        <p>
+                            Relief and Elevation
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- QUEST 03: TECTONIC TITAN -->
+
+<article
+    class="geogogo-slot locked"
+    data-reward-slot="tectonic-titan"
+>
+    <div class="geogogo-slot-number">
+        03
+    </div>
+
+    <div class="geogogo-display-window">
+        <div
+            class="geogogo-slot-glow"
+            aria-hidden="true"
+        ></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-tectonic-titan.png"
+            alt="Tectonic Titan GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+            <span aria-hidden="true">
+                ?
+            </span>
+
+            <small>
+                Complete Quest 03
+            </small>
+        </div>
+    </div>
+
+    <div class="geogogo-slot-information">
+        <span>
+            Quest 03
+        </span>
+
+        <h3>
+            Tectonic Titan
+        </h3>
+
+        <p>
+            Plate Tectonics
+        </p>
+    </div>
+</article>
+
+                <!-- QUEST 04 -->
+
+                <article
+                    class="geogogo-slot locked"
+                    data-reward-slot="landform-guardian"
+                >
+
+                    <div class="geogogo-slot-number">
+                        04
+                    </div>
+
+                    <div class="geogogo-display-window">
+
+                        <div
+    class="geogogo-slot-glow"
+    aria-hidden="true"
+></div>
+
+<img
+    class="geogogo-figure"
+    src="images/rewards/reward-landform-guardian.png"
+    alt="Landform Guardian GeoGogo"
+    draggable="false"
+>
+
+                        <div class="geogogo-lock">
+
+                            <span aria-hidden="true">
+                                ?
+                            </span>
+
+                            <small>
+                                Complete Quest 04
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="geogogo-slot-information">
+
+                        <span>
+                            Quest 04
+                        </span>
+
+                        <h3>
+    Landform Guardian
+</h3>
+
+<p>
+    Landscapes and Natural Processes
+</p>
+
+                    </div>
+
+                </article>
+
+                <!-- QUEST 05 -->
+
+<article
+    class="geogogo-slot locked"
+    data-reward-slot="river-guardian"
+>
+    <div class="geogogo-slot-number">05</div>
+
+    <div class="geogogo-display-window">
+        <div
+            class="geogogo-slot-glow"
+            aria-hidden="true"
+        ></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-river-guardian.png"
+            alt="River Guardian GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+            <span aria-hidden="true">?</span>
+            <small>Complete Quest 05</small>
+        </div>
+    </div>
+
+    <div class="geogogo-slot-information">
+        <span>Quest 05</span>
+        <h3>River Guardian</h3>
+        <p>Rivers and Natural Processes</p>
+    </div>
+</article>
+
+                <!-- QUEST 06 -->
+
+                
+                <article class="geogogo-slot locked" data-reward-slot="biome-guardian">
+    <div class="geogogo-slot-number">06</div>
+
+    <div class="geogogo-display-window">
+        <div class="geogogo-slot-glow" aria-hidden="true"></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-biome-guardian.png"
+            alt="Biome Guardian GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+            <span aria-hidden="true">?</span>
+            <small>Complete Quest 06</small>
+        </div>
+    </div>
+
+    <div class="geogogo-slot-information">
+        <span>Quest 06</span>
+        <h3>Biome Guardian</h3>
+        <p>Climate and Adaptation</p>
+    </div>
+</article>
+
+                <!-- QUEST 07 -->
+
+<article
+    class="geogogo-slot locked"
+    data-reward-slot="settlement-sentinel"
+>
+    <div class="geogogo-slot-number">07</div>
+
+    <div class="geogogo-display-window">
+        <div
+            class="geogogo-slot-glow"
+            aria-hidden="true"
+        ></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-settlement-sentinel.png"
+            alt="Settlement Sentinel GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+            <span aria-hidden="true">?</span>
+            <small>Complete Quest 07</small>
+        </div>
+    </div>
+
+    <div class="geogogo-slot-information">
+        <span>Quest 07</span>
+        <h3>Settlement Sentinel</h3>
+        <p>Settlement and Survival</p>
+    </div>
+</article>
+
+                <!-- QUEST 08 -->
+
+<article
+    class="geogogo-slot locked"
+    data-reward-slot="landshaper"
+>
+    <div class="geogogo-slot-number">08</div>
+
+    <div class="geogogo-display-window">
+
+        <div
+            class="geogogo-slot-glow"
+            aria-hidden="true"
+        ></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-landshaper.png"
+            alt="Landshaper GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+            <span aria-hidden="true">?</span>
+            <small>Complete Quest 08</small>
+        </div>
+
+    </div>
+
+    <div class="geogogo-slot-information">
+        <span>Quest 08</span>
+        <h3>Landshaper</h3>
+        <p>Land Use and Kaitiakitanga</p>
+    </div>
+</article>
+
+                <!-- QUEST 09 REWARD -->
+
+<article
+    class="geogogo-slot locked"
+    data-reward-slot="deadline"
+>
+
+    <div class="geogogo-slot-number">
+        09
+    </div>
+
+    <div class="geogogo-display-window">
+
+        <div
+            class="geogogo-slot-glow"
+            aria-hidden="true"
+        ></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-deadline.png"
+            alt="Deadline, the undead correspondent GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+
+            <span aria-hidden="true">
+                ?
+            </span>
+
+            <small>
+                Complete Quest 09
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="geogogo-slot-information">
+
+        <span>
+            Quest 09
+        </span>
+
+        <h3>
+            Deadline
+        </h3>
+
+        <p>
+            Natural Hazards and Reporting
+        </p>
+
+    </div>
+
+</article>
+
+               
+
+            <!-- QUEST 10 REWARD -->
+
+<article
+    class="geogogo-slot locked"
+    data-reward-slot="wayfarer"
+>
+
+    <div class="geogogo-slot-number">
+        10
+    </div>
+
+    <div class="geogogo-display-window">
+
+        <div
+            class="geogogo-slot-glow"
+            aria-hidden="true"
+        ></div>
+
+        <img
+            class="geogogo-figure"
+            src="images/rewards/reward-wayfarer.png"
+            alt="Wayfarer, the Journey Keeper GeoGogo"
+            draggable="false"
+        >
+
+        <div class="geogogo-lock">
+
+            <span aria-hidden="true">
+                ?
+            </span>
+
+            <small>
+                Complete Quest 10
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="geogogo-slot-information">
+
+        <span>
+            Quest 10
+        </span>
+
+        <h3>
+            Wayfarer
+        </h3>
+
+        <p>
+            Migration and Connections
+        </p>
+
+    </div>
+
+</article>
+
+            </div>
+
+            <div class="collection-status-message">
+
+                <span aria-hidden="true">
+                    ◈
+                </span>
+
+                <p id="geogogoCollectionMessage">
+                    Complete a GeoQuest to begin your collection.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             TEACHER BASE CAMP
+             ================================================== -->
+
+        <section
+            class="teacher-section"
+            id="teacher-base"
+        >
+
+            <div class="teacher-panel">
+
+                <div class="teacher-label">
+                    Staff Access
+                </div>
+
+                <div class="teacher-content">
+
+                    <p class="eyebrow">
+                        Teacher Base Camp
+                    </p>
+
+                    <h2 class="teacher-title">
+                        Everything Needed to Lead the Expedition
+                    </h2>
+
+                    <p class="section-copy">
+                        Access lesson plans, suggested timings,
+                        curriculum connections, teaching resources,
+                        guidance and answers for every quest.
+                    </p>
+
+                </div>
+
+                <a
+                    class="teacher-button"
+                    id="teacherHubButton"
+                    href="#"
+                >
+                    <span>Open Teacher Hub</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <p class="access-note">
+                Access will be restricted to approved staff accounts.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================================
+         FOOTER
+         ================================================== -->
+
+    <footer class="site-footer">
+
+        <a
+            class="footer-brand"
+            href="#home"
+        >
+            GeoQuest
+        </a>
+
+        <p class="footer-message">
+            Explore the world. Complete the challenge.
+        </p>
+
+        <p class="footer-credit">
+            Geography learning for Years 7–8
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

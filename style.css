@@ -1,0 +1,2696 @@
+/* =========================================================
+   GEOQUEST — COMPLETE HOMEPAGE STYLESHEET
+   ========================================================= */
+
+/* -------------------------
+   DESIGN SYSTEM
+   ------------------------- */
+
+:root {
+    --black: #050706;
+    --charcoal: #0b0e0c;
+    --panel: #111511;
+    --panel-light: #181d18;
+
+    --white: #f4f1e8;
+    --muted: #aaa99f;
+    --muted-dark: #777a73;
+
+    --gold: #d99a2f;
+    --gold-light: #f0b84d;
+    --gold-dark: #8d5c18;
+
+    --forest: #243128;
+    --border: rgba(240, 184, 77, 0.3);
+    --soft-border: rgba(255, 255, 255, 0.1);
+
+    --heading-font: "Barlow Condensed", sans-serif;
+    --body-font: "Montserrat", sans-serif;
+
+    --header-height: 90px;
+    --page-width: 1500px;
+}
+
+/* -------------------------
+   GLOBAL RESET
+   ------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(61, 82, 65, 0.12),
+            transparent 32%
+        ),
+        var(--black);
+
+    color: var(--white);
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* -------------------------
+   REUSABLE TYPOGRAPHY
+   ------------------------- */
+
+.eyebrow {
+    margin-bottom: 16px;
+
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: var(--heading-font);
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+.section-copy {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.site-header {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+
+    width: 100%;
+    height: var(--header-height);
+    padding: 0 4.5vw;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    background: rgba(5, 7, 6, 0.87);
+    backdrop-filter: blur(20px);
+
+    transition:
+        height 250ms ease,
+        background 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.site-header.scrolled {
+    height: 72px;
+
+    background: rgba(5, 7, 6, 0.97);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* -------------------------
+   GEOQUEST BRAND
+   ------------------------- */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-mark {
+    position: relative;
+
+    display: grid;
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--gold);
+
+    place-items: center;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+    position: absolute;
+
+    width: 13px;
+    height: 13px;
+
+    content: "";
+}
+
+.brand-mark::before {
+    top: -4px;
+    left: -4px;
+
+    border-top: 2px solid var(--gold-light);
+    border-left: 2px solid var(--gold-light);
+}
+
+.brand-mark::after {
+    right: -4px;
+    bottom: -4px;
+
+    border-right: 2px solid var(--gold-light);
+    border-bottom: 2px solid var(--gold-light);
+}
+
+.compass {
+    position: relative;
+
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+}
+
+.compass::before {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+
+    width: 9px;
+    height: 22px;
+
+    content: "";
+
+    background: var(--gold-light);
+
+    clip-path:
+        polygon(
+            50% 0,
+            100% 50%,
+            58% 42%,
+            50% 100%,
+            42% 42%,
+            0 50%
+        );
+
+    transform: translateX(-50%);
+}
+
+.compass::after {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+
+    width: 22px;
+    height: 1px;
+
+    content: "";
+
+    background: var(--gold);
+}
+
+.brand-name {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.brand-name span {
+    color: var(--gold-light);
+}
+
+/* -------------------------
+   DESKTOP NAVIGATION
+   ------------------------- */
+
+.main-navigation {
+    display: flex;
+    justify-content: center;
+    gap: clamp(24px, 3vw, 55px);
+}
+
+.main-navigation a {
+    position: relative;
+
+    color: rgba(244, 241, 232, 0.72);
+
+    font-family: var(--heading-font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    transition: color 180ms ease;
+}
+
+.main-navigation a::after {
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    left: 0;
+
+    height: 1px;
+
+    content: "";
+
+    background: var(--gold);
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 180ms ease;
+}
+
+.main-navigation a:hover {
+    color: var(--white);
+}
+
+.main-navigation a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.teacher-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0 23px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.teacher-login:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* -------------------------
+   MOBILE MENU BUTTON
+   ------------------------- */
+
+.menu-button {
+    display: none;
+
+    width: 45px;
+
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+
+    width: 100%;
+    height: 1px;
+    margin: 7px 0;
+
+    background: var(--white);
+
+    transition:
+        transform 200ms ease,
+        opacity 200ms ease;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    padding:
+        calc(var(--header-height) + 70px)
+        7vw
+        120px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(3, 5, 4, 0.15),
+            rgba(3, 5, 4, 0.15) 38%,
+            rgba(3, 5, 4, 0.96) 100%
+        ),
+        url(
+            "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=2200&q=90"
+        );
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    content: "";
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 6, 5, 0.54),
+            transparent 36%,
+            transparent 64%,
+            rgba(4, 6, 5, 0.5)
+        ),
+        radial-gradient(
+            circle at center,
+            transparent 15%,
+            rgba(0, 0, 0, 0.32) 100%
+        );
+}
+
+/* Topographic effect */
+.hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    content: "";
+
+    opacity: 0.15;
+
+    background-image:
+        repeating-radial-gradient(
+            ellipse at 8% 50%,
+            transparent 0,
+            transparent 39px,
+            rgba(240, 184, 77, 0.8) 40px,
+            transparent 41px
+        ),
+        repeating-radial-gradient(
+            ellipse at 94% 54%,
+            transparent 0,
+            transparent 49px,
+            rgba(240, 184, 77, 0.6) 50px,
+            transparent 51px
+        );
+}
+
+.hero-content {
+    width: min(1000px, 100%);
+
+    text-align: center;
+}
+
+.hero-title {
+    font-family: var(--heading-font);
+    font-size: clamp(4.8rem, 10vw, 9.8rem);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 12px 38px rgba(0, 0, 0, 0.55);
+}
+
+.hero-description {
+    max-width: 720px;
+    margin: 30px auto 38px;
+
+    color: rgba(244, 241, 232, 0.84);
+
+    font-size: clamp(0.96rem, 1.4vw, 1.18rem);
+    line-height: 1.8;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 58px;
+    padding: 0 29px;
+    gap: 28px;
+
+    background: var(--gold);
+    color: var(--black);
+
+    font-family: var(--heading-font);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.3);
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.primary-button:hover {
+    background: var(--gold-light);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.45);
+}
+
+.hero-coordinate {
+    position: absolute;
+    bottom: 18%;
+
+    display: grid;
+
+    color: rgba(244, 241, 232, 0.48);
+
+    font-family: var(--heading-font);
+    font-size: 0.83rem;
+    letter-spacing: 0.15em;
+    line-height: 1.75;
+}
+
+.coordinate-left {
+    left: 5vw;
+}
+
+.coordinate-right {
+    right: 5vw;
+
+    text-align: right;
+}
+
+.scroll-prompt {
+    position: absolute;
+    bottom: 27px;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    color: rgba(244, 241, 232, 0.5);
+
+    font-family: var(--heading-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+
+    transform: translateX(-50%);
+}
+
+.scroll-prompt::after {
+    width: 52px;
+    height: 1px;
+
+    content: "";
+
+    background: var(--gold);
+}
+
+/* =========================================================
+   QUEST SECTION
+   ========================================================= */
+
+.quests-section {
+    position: relative;
+
+    padding: 115px 0 120px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 44%,
+            rgba(51, 70, 55, 0.2),
+            transparent 44%
+        ),
+        var(--black);
+}
+
+.quests-section::before {
+    position: absolute;
+    top: -140px;
+    left: 50%;
+
+    width: 650px;
+    height: 650px;
+
+    border: 1px solid rgba(240, 184, 77, 0.07);
+    border-radius: 50%;
+
+    content: "";
+
+    box-shadow:
+        0 0 0 70px rgba(240, 184, 77, 0.02),
+        0 0 0 140px rgba(240, 184, 77, 0.015);
+
+    transform: translateX(-50%);
+}
+
+.quest-heading {
+    position: relative;
+    z-index: 5;
+
+    display: grid;
+    grid-template-columns: 1fr minmax(290px, 500px);
+    align-items: end;
+
+    width: min(var(--page-width), calc(100% - 10vw));
+    margin: 0 auto 44px;
+    gap: 60px;
+}
+
+.quest-heading-copy {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+/* =========================================================
+   STACKED DOCUMENTARY CAROUSEL
+   ========================================================= */
+
+.carousel-shell {
+    position: relative;
+
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Gold atmospheric glow */
+.carousel-shell::before {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+
+    width: 620px;
+    height: 620px;
+
+    border-radius: 50%;
+
+    content: "";
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(217, 154, 47, 0.15),
+            transparent 68%
+        );
+
+    filter: blur(32px);
+    transform: translate(-50%, -50%);
+}
+
+.quest-carousel {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 690px;
+
+    overflow: visible;
+}
+
+/* -------------------------
+   BASE COVER
+   ------------------------- */
+
+.quest-card {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+
+    width: min(39vw, 600px);
+    height: 620px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 17px;
+
+    background-color: var(--panel);
+    background-image: var(--quest-image);
+    background-position: center;
+    background-size: cover;
+
+    opacity: 0;
+    pointer-events: none;
+
+    filter:
+        saturate(0.62)
+        brightness(0.58);
+
+    transform:
+        translateX(-50%)
+        scale(0.7);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.48);
+
+    transition:
+        transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 380ms ease,
+        filter 380ms ease,
+        border-color 380ms ease,
+        box-shadow 380ms ease;
+}
+
+/* Fine inner frame */
+.quest-card::after {
+    position: absolute;
+    z-index: 5;
+    inset: 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+
+    content: "";
+    pointer-events: none;
+}
+
+/* Darkens the image behind the information */
+.quest-card-shade {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(4, 6, 5, 0.98) 0%,
+            rgba(4, 6, 5, 0.82) 24%,
+            rgba(4, 6, 5, 0.28) 58%,
+            rgba(4, 6, 5, 0.08) 100%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(4, 6, 5, 0.35),
+            transparent 60%
+        );
+}
+
+/* -------------------------
+   CENTRE COVER
+   ------------------------- */
+
+.quest-card.active {
+    z-index: 10;
+
+    opacity: 1;
+    pointer-events: auto;
+
+    border-color: rgba(240, 184, 77, 0.9);
+
+    filter:
+        saturate(0.95)
+        brightness(1);
+
+    transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1);
+
+    box-shadow:
+        0 42px 95px rgba(0, 0, 0, 0.78),
+        0 0 45px rgba(217, 154, 47, 0.12),
+        0 0 0 1px rgba(240, 184, 77, 0.14);
+}
+
+.quest-card.active:hover {
+    border-color: var(--gold-light);
+
+    filter:
+        saturate(1.05)
+        brightness(1.05);
+
+    transform:
+        translateX(-50%)
+        translateY(-14px)
+        scale(1.018);
+
+    box-shadow:
+        0 52px 110px rgba(0, 0, 0, 0.86),
+        0 0 55px rgba(217, 154, 47, 0.2),
+        0 0 0 1px rgba(240, 184, 77, 0.35);
+}
+
+/* -------------------------
+   LEFT COVER
+   ------------------------- */
+
+.quest-card.previous-card {
+    z-index: 4;
+
+    opacity: 0.72;
+    pointer-events: none;
+
+    filter:
+        saturate(0.62)
+        brightness(0.58);
+
+    transform:
+        translateX(-125%)
+        translateY(37px)
+        scale(0.82);
+}
+
+/* -------------------------
+   RIGHT COVER
+   ------------------------- */
+
+.quest-card.next-card {
+    z-index: 4;
+
+    opacity: 0.72;
+    pointer-events: none;
+
+    filter:
+        saturate(0.62)
+        brightness(0.58);
+
+    transform:
+        translateX(25%)
+        translateY(37px)
+        scale(0.82);
+}
+
+/* All other covers */
+.quest-card.hidden-card {
+    z-index: 0;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform:
+        translateX(-50%)
+        translateY(45px)
+        scale(0.65);
+}
+
+/* -------------------------
+   COVER INFORMATION
+   ------------------------- */
+
+.quest-number {
+    position: absolute;
+    z-index: 4;
+    top: 31px;
+    right: 32px;
+
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.quest-card-content {
+    position: absolute;
+    z-index: 4;
+    right: 35px;
+    bottom: 35px;
+    left: 35px;
+}
+
+.quest-topic {
+    margin-bottom: 10px;
+
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.quest-title {
+    max-width: 100%;
+
+    font-family: var(--heading-font);
+    font-size: clamp(3rem, 4vw, 4.8rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+    text-transform: uppercase;
+}
+
+.quest-card[data-quest="6"] .quest-title {
+    font-size: clamp(2.8rem, 3.7vw, 4.4rem);
+}
+
+.quest-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    margin: 20px 0 17px;
+    gap: 7px;
+}
+
+.quest-tags span {
+    padding: 7px 10px;
+
+    border: 1px solid rgba(240, 184, 77, 0.37);
+
+    background: rgba(4, 6, 5, 0.62);
+    color: rgba(244, 241, 232, 0.76);
+
+    font-family: var(--heading-font);
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+
+    backdrop-filter: blur(8px);
+}
+
+.quest-description {
+    display: -webkit-box;
+    overflow: hidden;
+
+    color: rgba(244, 241, 232, 0.76);
+
+    font-size: 0.8rem;
+    line-height: 1.65;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.launch-quest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    margin-top: 20px;
+    padding: 0 20px;
+    gap: 18px;
+
+    background: var(--gold);
+    color: var(--black);
+
+    font-family: var(--heading-font);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.launch-quest:hover {
+    background: var(--gold-light);
+
+    transform: translateY(-2px);
+}
+
+/* -------------------------
+   LARGE CAROUSEL ARROWS
+   ------------------------- */
+
+.carousel-arrow {
+    position: absolute;
+    z-index: 30;
+    top: 50%;
+
+    display: grid;
+    width: 70px;
+    height: 70px;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    background: rgba(5, 7, 6, 0.94);
+    color: var(--gold-light);
+
+    font-size: 1.7rem;
+    cursor: pointer;
+    place-items: center;
+
+    transform: translateY(-50%);
+
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65);
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.carousel-arrow.previous {
+    left: 4vw;
+}
+
+.carousel-arrow.next {
+    right: 4vw;
+}
+
+.carousel-arrow:hover {
+    background: var(--gold);
+    color: var(--black);
+
+    transform:
+        translateY(-50%)
+        scale(1.08);
+
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(217, 154, 47, 0.22);
+}
+
+.carousel-arrow:active {
+    transform:
+        translateY(-50%)
+        scale(0.95);
+}
+
+/* -------------------------
+   QUEST NUMBER NAVIGATION
+   ------------------------- */
+
+.quest-navigation {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    margin-top: 10px;
+    gap: 9px;
+}
+
+.quest-navigation button {
+    display: grid;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid rgba(244, 241, 232, 0.22);
+    border-radius: 50%;
+
+    background: transparent;
+    color: rgba(244, 241, 232, 0.55);
+
+    font-family: var(--heading-font);
+    font-size: 0.78rem;
+
+    cursor: pointer;
+    place-items: center;
+
+    transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.quest-navigation button:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+
+    transform: translateY(-3px);
+}
+
+.quest-navigation button.active {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* =========================================================
+   EXPLORE AOTEAROA
+   ========================================================= */
+
+.aotearoa-section {
+    display: grid;
+    grid-template-columns: 1fr minmax(350px, 0.78fr);
+    align-items: center;
+
+    min-height: 680px;
+    padding: 100px 8vw;
+    gap: 9vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 8, 6, 0.97),
+            rgba(5, 8, 6, 0.82) 53%,
+            rgba(5, 8, 6, 0.52)
+        ),
+        url(
+            "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=2200&q=90"
+        );
+
+    background-position: center;
+    background-size: cover;
+}
+
+.aotearoa-content {
+    max-width: 670px;
+}
+
+.aotearoa-content .section-copy {
+    max-width: 610px;
+    margin-top: 29px;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+
+    margin-top: 31px;
+    padding-bottom: 8px;
+    gap: 17px;
+
+    border-bottom: 1px solid var(--gold);
+
+    font-family: var(--heading-font);
+    font-size: 0.91rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.text-link span {
+    color: var(--gold-light);
+
+    transition: transform 180ms ease;
+}
+
+.text-link:hover span {
+    transform: translateX(6px);
+}
+
+.aotearoa-points {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.aotearoa-point {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    align-items: center;
+
+    min-height: 105px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.aotearoa-point span {
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.84rem;
+    letter-spacing: 0.15em;
+}
+
+.aotearoa-point p {
+    font-family: var(--heading-font);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   FIELD JOURNAL
+   ========================================================= */
+
+.journal-section {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+
+    padding: 110px 8vw;
+    gap: clamp(35px, 6vw, 100px);
+
+    background: var(--white);
+    color: var(--black);
+}
+
+.journal-number {
+    color: transparent;
+
+    font-family: var(--heading-font);
+    font-size: clamp(8rem, 16vw, 15rem);
+    font-weight: 700;
+    line-height: 0.75;
+
+    -webkit-text-stroke:
+        1px rgba(5, 7, 6, 0.25);
+}
+
+.journal-content {
+    max-width: 660px;
+}
+
+.journal-content .eyebrow {
+    color: var(--gold-dark);
+}
+
+.journal-content .section-copy {
+    max-width: 610px;
+    margin-top: 27px;
+
+    color: rgba(5, 7, 6, 0.65);
+}
+
+.dark-outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 0 23px;
+
+    border: 1px solid var(--black);
+
+    color: var(--black);
+
+    font-family: var(--heading-font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.dark-outline-button:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+/* =========================================================
+   TEACHER BASE CAMP
+   ========================================================= */
+
+.teacher-section {
+    padding: 110px 8vw 45px;
+
+    background:
+        linear-gradient(
+            130deg,
+            rgba(47, 63, 51, 0.42),
+            transparent 56%
+        ),
+        var(--charcoal);
+}
+
+.teacher-panel {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr) auto;
+    align-items: center;
+
+    width: min(1400px, 100%);
+    margin: 0 auto;
+    padding: 56px;
+    gap: 50px;
+
+    border: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255, 255, 255, 0.025),
+            transparent
+        ),
+        rgba(5, 7, 6, 0.43);
+}
+
+.teacher-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.teacher-label::before {
+    width: 31px;
+    height: 1px;
+
+    content: "";
+
+    background: var(--gold);
+}
+
+.teacher-content {
+    max-width: 800px;
+}
+
+.teacher-title {
+    font-family: var(--heading-font);
+    font-size: clamp(3rem, 5vw, 5.4rem);
+    font-weight: 700;
+    line-height: 0.88;
+    text-transform: uppercase;
+}
+
+.teacher-content .section-copy {
+    max-width: 660px;
+    margin-top: 25px;
+}
+
+.teacher-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 225px;
+    min-height: 60px;
+    padding: 0 25px;
+    gap: 32px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold-light);
+
+    font-family: var(--heading-font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.teacher-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.access-note {
+    width: min(1400px, 100%);
+    margin: 19px auto 0;
+
+    color: rgba(244, 241, 232, 0.38);
+
+    font-size: 0.72rem;
+    text-align: right;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    padding: 40px 8vw;
+    gap: 35px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    background: #040605;
+    color: rgba(244, 241, 232, 0.5);
+
+    font-size: 0.75rem;
+}
+
+.footer-brand {
+    color: var(--white);
+
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.footer-message {
+    font-family: var(--heading-font);
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.footer-credit {
+    text-align: right;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .site-header {
+        grid-template-columns: auto auto;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+
+        display: none;
+        flex-direction: column;
+        align-items: center;
+
+        padding: 35px;
+        gap: 27px;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        background: rgba(5, 7, 6, 0.98);
+    }
+
+    .main-navigation.open {
+        display: flex;
+    }
+
+    .menu-button {
+        display: block;
+        justify-self: end;
+    }
+
+    .teacher-login {
+        display: none;
+    }
+
+    .quest-heading {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .quest-card {
+        width: min(56vw, 570px);
+    }
+
+    .quest-card.previous-card {
+        transform:
+            translateX(-120%)
+            translateY(42px)
+            scale(0.78);
+    }
+
+    .quest-card.next-card {
+        transform:
+            translateX(20%)
+            translateY(42px)
+            scale(0.78);
+    }
+
+    .aotearoa-section {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-section {
+        grid-template-columns: auto 1fr;
+    }
+
+    .journal-section .dark-outline-button {
+        grid-column: 2;
+
+        width: fit-content;
+    }
+
+    .teacher-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-label {
+        display: none;
+    }
+
+    .teacher-button {
+        width: fit-content;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 720px) {
+    :root {
+        --header-height: 72px;
+    }
+
+    .site-header {
+        padding: 0 20px;
+    }
+
+    .brand {
+        gap: 11px;
+    }
+
+    .brand-mark {
+        width: 39px;
+        height: 39px;
+    }
+
+    .brand-name {
+        font-size: 1.42rem;
+    }
+
+    .hero {
+        min-height: 820px;
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .hero-title {
+        font-size: clamp(4rem, 20vw, 6.3rem);
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .hero-coordinate,
+    .scroll-prompt {
+        display: none;
+    }
+
+    .quests-section {
+        padding: 85px 0;
+    }
+
+    .quest-heading {
+        width: calc(100% - 42px);
+    }
+
+    .quest-carousel {
+        height: 570px;
+    }
+
+    .quest-card {
+        top: 30px;
+
+        width: 78vw;
+        height: 520px;
+
+        border-radius: 14px;
+    }
+
+    .quest-card.previous-card {
+        opacity: 0.35;
+
+        transform:
+            translateX(-105%)
+            translateY(35px)
+            scale(0.72);
+    }
+
+    .quest-card.next-card {
+        opacity: 0.35;
+
+        transform:
+            translateX(5%)
+            translateY(35px)
+            scale(0.72);
+    }
+
+    .quest-card.active:hover {
+        transform:
+            translateX(-50%)
+            translateY(-7px)
+            scale(1.01);
+    }
+
+    .quest-card-content {
+        right: 27px;
+        bottom: 28px;
+        left: 27px;
+    }
+
+    .quest-title,
+    .quest-card[data-quest="6"] .quest-title {
+        font-size: 3.05rem;
+    }
+
+    .quest-description {
+        -webkit-line-clamp: 2;
+    }
+
+    .carousel-arrow {
+        width: 49px;
+        height: 49px;
+    }
+
+    .carousel-arrow.previous {
+        left: 7px;
+    }
+
+    .carousel-arrow.next {
+        right: 7px;
+    }
+
+    .quest-navigation {
+        max-width: 380px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .quest-navigation button {
+        width: 29px;
+        height: 29px;
+
+        font-size: 0.7rem;
+    }
+
+    .aotearoa-section {
+        min-height: auto;
+        padding: 85px 24px;
+    }
+
+    .journal-section {
+        grid-template-columns: 1fr;
+
+        padding: 80px 24px;
+    }
+
+    .journal-number {
+        font-size: 8rem;
+    }
+
+    .journal-section .dark-outline-button {
+        grid-column: auto;
+    }
+
+    .teacher-section {
+        padding: 75px 18px 35px;
+    }
+
+    .teacher-panel {
+        padding: 35px 26px;
+    }
+
+    .teacher-button {
+        width: 100%;
+    }
+
+    .access-note {
+        text-align: left;
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+
+        padding: 40px 24px;
+    }
+
+    .footer-message,
+    .footer-credit {
+        text-align: left;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   CAROUSEL FINAL REFINEMENTS
+   ========================================================= */
+
+/* Slightly reduce the overall carousel height */
+
+.quest-carousel {
+    height: 625px;
+}
+
+/* More compact documentary-cover shape */
+
+.quest-card {
+    top: 25px;
+    width: min(36vw, 560px);
+    height: 555px;
+}
+
+/* Bring the central card forward */
+
+.quest-card.active {
+    transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1);
+
+    box-shadow:
+        0 45px 100px rgba(0, 0, 0, 0.82),
+        0 0 55px rgba(217, 154, 47, 0.16),
+        0 0 0 1px rgba(240, 184, 77, 0.18);
+}
+
+/* Stronger but controlled hover */
+
+.quest-card.active:hover {
+    transform:
+        translateX(-50%)
+        translateY(-13px)
+        scale(1.025);
+}
+
+/* Move side covers further behind the selected cover */
+
+.quest-card.previous-card {
+    opacity: 0.68;
+
+    transform:
+        translateX(-127%)
+        translateY(38px)
+        scale(0.79);
+}
+
+.quest-card.next-card {
+    opacity: 0.68;
+
+    transform:
+        translateX(27%)
+        translateY(38px)
+        scale(0.79);
+}
+
+/* Side cards only show their topic and title */
+
+.quest-card.previous-card .quest-tags,
+.quest-card.previous-card .quest-description,
+.quest-card.previous-card .launch-quest,
+.quest-card.next-card .quest-tags,
+.quest-card.next-card .quest-description,
+.quest-card.next-card .launch-quest {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Smooth information reveal */
+
+.quest-tags,
+.quest-description,
+.launch-quest {
+    transition:
+        opacity 300ms ease,
+        visibility 300ms ease,
+        transform 300ms ease;
+}
+
+.quest-card.active .quest-tags,
+.quest-card.active .quest-description,
+.quest-card.active .launch-quest {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Keep side titles near the bottom */
+
+.quest-card.previous-card .quest-card-content,
+.quest-card.next-card .quest-card-content {
+    bottom: 38px;
+}
+
+/* Slightly smaller main title */
+
+.quest-title {
+    font-size: clamp(2.9rem, 3.6vw, 4.25rem);
+    line-height: 0.84;
+}
+
+/* Long title adjustment */
+
+.quest-card[data-quest="6"] .quest-title {
+    max-width: 480px;
+
+    font-size: clamp(2.7rem, 3.3vw, 3.9rem);
+}
+
+/* Less text on the main card */
+
+.quest-description {
+    max-width: 485px;
+
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   CLEAN NATIONAL GEOGRAPHIC-STYLE ARROWS
+   ========================================================= */
+
+.carousel-arrow {
+    width: 76px;
+    height: 92px;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--white);
+
+    font-size: 0;
+
+    box-shadow: none;
+}
+
+/* Create large chevrons using borders */
+
+.carousel-arrow::before {
+    width: 34px;
+    height: 34px;
+
+    content: "";
+
+    border-top: 5px solid currentColor;
+    border-left: 5px solid currentColor;
+
+    transition:
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.carousel-arrow.previous::before {
+    transform:
+        rotate(-45deg)
+        translate(5px, 5px);
+}
+
+.carousel-arrow.next::before {
+    transform:
+        rotate(135deg)
+        translate(5px, 5px);
+}
+
+/* Arrow positions */
+
+.carousel-arrow.previous {
+    left: 2.5vw;
+}
+
+.carousel-arrow.next {
+    right: 2.5vw;
+}
+
+/* Arrow hover */
+
+.carousel-arrow:hover {
+    background: transparent;
+    color: var(--gold-light);
+
+    box-shadow: none;
+}
+
+.carousel-arrow.previous:hover {
+    transform:
+        translateY(-50%)
+        translateX(-7px);
+}
+
+.carousel-arrow.next:hover {
+    transform:
+        translateY(-50%)
+        translateX(7px);
+}
+
+.carousel-arrow:active {
+    transform:
+        translateY(-50%)
+        scale(0.9);
+}
+
+/* =========================================================
+   ACTIVE QUEST ACCENT
+   ========================================================= */
+
+/* Small gold line above the topic */
+
+.quest-card.active .quest-topic::before {
+    display: inline-block;
+
+    width: 30px;
+    height: 2px;
+    margin-right: 12px;
+
+    content: "";
+
+    background: var(--gold);
+
+    vertical-align: middle;
+}
+
+/* Give the launch button a stronger documentary feel */
+
+.launch-quest {
+    min-width: 220px;
+
+    box-shadow:
+        0 15px 34px rgba(0, 0, 0, 0.3);
+}
+
+.launch-quest span:last-child {
+    margin-left: auto;
+
+    font-size: 1.1rem;
+}
+
+/* =========================================================
+   TABLET REFINEMENTS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .quest-carousel {
+        height: 600px;
+    }
+
+    .quest-card {
+        width: min(52vw, 535px);
+        height: 535px;
+    }
+
+    .quest-card.previous-card {
+        transform:
+            translateX(-119%)
+            translateY(40px)
+            scale(0.76);
+    }
+
+    .quest-card.next-card {
+        transform:
+            translateX(19%)
+            translateY(40px)
+            scale(0.76);
+    }
+
+    .carousel-arrow.previous {
+        left: 5px;
+    }
+
+    .carousel-arrow.next {
+        right: 5px;
+    }
+}
+
+/* =========================================================
+   MOBILE REFINEMENTS
+   ========================================================= */
+
+@media (max-width: 720px) {
+    .quest-carousel {
+        height: 550px;
+    }
+
+    .quest-card {
+        width: 76vw;
+        height: 500px;
+    }
+
+    .quest-card.previous-card {
+        transform:
+            translateX(-104%)
+            translateY(34px)
+            scale(0.7);
+    }
+
+    .quest-card.next-card {
+        transform:
+            translateX(4%)
+            translateY(34px)
+            scale(0.7);
+    }
+
+    .quest-title,
+    .quest-card[data-quest="6"] .quest-title {
+        font-size: 2.9rem;
+    }
+
+    .carousel-arrow {
+        width: 50px;
+        height: 70px;
+    }
+
+    .carousel-arrow::before {
+        width: 25px;
+        height: 25px;
+
+        border-width: 4px 0 0 4px;
+    }
+
+    .carousel-arrow.previous {
+        left: 2px;
+    }
+
+    .carousel-arrow.next {
+        right: 2px;
+    }
+}
+
+/* =====================================================
+   GEOGOGO COLLECTION
+   ===================================================== */
+
+.geogogo-collection-section {
+    position: relative;
+    padding: 110px clamp(24px, 6vw, 100px);
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 5%,
+            rgba(38, 167, 201, 0.14),
+            transparent 38%
+        ),
+        linear-gradient(
+            180deg,
+            #07151a 0%,
+            #091d24 55%,
+            #061217 100%
+        );
+    border-top: 1px solid rgba(116, 218, 239, 0.18);
+    border-bottom: 1px solid rgba(116, 218, 239, 0.18);
+    isolation: isolate;
+}
+
+.geogogo-collection-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0.16;
+    background-image:
+        linear-gradient(
+            rgba(106, 205, 226, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(106, 205, 226, 0.12) 1px,
+            transparent 1px
+        );
+    background-size: 52px 52px;
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 18%,
+            black 82%,
+            transparent
+        );
+}
+
+.geogogo-collection-section::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -340px;
+    z-index: -1;
+    width: 750px;
+    height: 750px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(
+            circle,
+            rgba(45, 196, 224, 0.12),
+            transparent 66%
+        );
+    pointer-events: none;
+}
+
+.collection-background-number {
+    position: absolute;
+    top: 32px;
+    right: clamp(25px, 6vw, 100px);
+    z-index: -1;
+    color: rgba(255, 255, 255, 0.025);
+    font-size: clamp(11rem, 24vw, 25rem);
+    font-weight: 900;
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =====================================================
+   COLLECTION HEADING
+   ===================================================== */
+
+.collection-heading {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
+    gap: 70px;
+    align-items: end;
+    max-width: 1500px;
+    margin: 0 auto 64px;
+}
+
+.collection-heading .section-copy {
+    max-width: 720px;
+}
+
+.collection-progress-panel {
+    padding: 25px 26px 28px;
+    border: 1px solid rgba(117, 216, 236, 0.26);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13, 39, 48, 0.96),
+            rgba(5, 21, 27, 0.96)
+        );
+    box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.28),
+        inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.collection-progress-panel > span {
+    display: block;
+    margin-bottom: 8px;
+    color: #78d9ec;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.collection-progress-panel > strong {
+    display: block;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+}
+
+.collection-progress-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.collection-progress-track i {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background:
+        linear-gradient(
+            90deg,
+            #31c88b,
+            #79dbef
+        );
+    box-shadow: 0 0 18px rgba(77, 216, 205, 0.65);
+    transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =====================================================
+   COLLECTION CABINET
+   ===================================================== */
+
+.geogogo-cabinet {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 22px;
+    border: 1px solid rgba(124, 218, 238, 0.26);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8, 29, 37, 0.97),
+            rgba(4, 17, 22, 0.98)
+        );
+    box-shadow:
+        0 36px 90px rgba(0, 0, 0, 0.48),
+        inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.geogogo-cabinet::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+/* =====================================================
+   INDIVIDUAL DISPLAY SLOT
+   ===================================================== */
+
+.geogogo-slot {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(117, 213, 234, 0.2);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(14, 38, 47, 0.98),
+            rgba(6, 23, 29, 0.98)
+        );
+    transition:
+        transform 240ms ease,
+        border-color 240ms ease,
+        box-shadow 240ms ease;
+}
+
+.geogogo-slot-number {
+    position: absolute;
+    top: 13px;
+    left: 14px;
+    z-index: 8;
+    min-width: 40px;
+    padding: 7px 9px;
+    border: 1px solid rgba(130, 216, 234, 0.28);
+    background: rgba(3, 18, 24, 0.88);
+    color: #85dbed;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+.geogogo-display-window {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 275px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 58%,
+            rgba(58, 180, 205, 0.13),
+            transparent 52%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(17, 49, 60, 0.72),
+            rgba(5, 20, 26, 0.96)
+        );
+    border-bottom: 1px solid rgba(112, 208, 228, 0.18);
+}
+
+.geogogo-display-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background:
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.035) 38%,
+            transparent 54%
+        );
+    pointer-events: none;
+}
+
+.geogogo-display-window::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 17px;
+    z-index: 1;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.68);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.geogogo-slot-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    transform: translate(-50%, -48%);
+    background:
+        radial-gradient(
+            circle,
+            rgba(69, 215, 234, 0.35),
+            rgba(41, 129, 167, 0.1) 46%,
+            transparent 70%
+        );
+    opacity: 0;
+    transition: opacity 350ms ease;
+}
+
+.geogogo-figure {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 92%;
+    height: 92%;
+    object-fit: contain;
+    object-position: center bottom;
+    transform-origin: center bottom;
+    transition:
+        transform 280ms ease,
+        filter 280ms ease,
+        opacity 280ms ease;
+    user-select: none;
+}
+
+/* =====================================================
+   LOCKED CHARACTERS
+   ===================================================== */
+
+.geogogo-slot.locked .geogogo-figure {
+    opacity: 0.09;
+    filter:
+        grayscale(1)
+        brightness(0.35)
+        blur(4px);
+    transform: scale(0.88);
+}
+
+.geogogo-lock {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(4, 21, 27, 0.35),
+            rgba(3, 15, 20, 0.76)
+        );
+    text-align: center;
+    transition:
+        opacity 300ms ease,
+        visibility 300ms ease;
+}
+
+.geogogo-lock > span {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 18px;
+    border: 2px solid rgba(125, 216, 235, 0.48);
+    border-radius: 50%;
+    background: rgba(7, 28, 36, 0.92);
+    color: #7dd7e9;
+    font-size: 2rem;
+    font-weight: 900;
+    box-shadow:
+        0 0 0 9px rgba(74, 182, 207, 0.055),
+        0 0 30px rgba(47, 176, 208, 0.12);
+}
+
+.geogogo-lock small {
+    color: rgba(224, 240, 243, 0.68);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   UNLOCKED CHARACTERS
+   ===================================================== */
+
+.geogogo-slot.unlocked {
+    border-color: rgba(70, 211, 168, 0.62);
+    box-shadow:
+        inset 0 0 28px rgba(47, 206, 161, 0.05),
+        0 0 20px rgba(38, 195, 160, 0.06);
+}
+
+.geogogo-slot.unlocked::after {
+    content: "Recovered";
+    position: absolute;
+    top: 15px;
+    right: -33px;
+    z-index: 9;
+    width: 125px;
+    padding: 7px 4px;
+    transform: rotate(42deg);
+    background: #35cc91;
+    color: #031713;
+    font-size: 0.58rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.32);
+}
+
+.geogogo-slot.unlocked .geogogo-lock {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.geogogo-slot.unlocked .geogogo-slot-glow {
+    opacity: 1;
+}
+
+.geogogo-slot.unlocked:hover {
+    z-index: 5;
+    transform: translateY(-9px) scale(1.025);
+    border-color: rgba(85, 228, 187, 0.9);
+    box-shadow:
+        0 24px 40px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(53, 204, 145, 0.17);
+}
+
+.geogogo-slot.unlocked:hover .geogogo-figure {
+    transform:
+        translateY(-4px)
+        rotate(-2deg)
+        scale(1.07);
+    filter:
+        saturate(1.08)
+        brightness(1.07)
+        drop-shadow(0 15px 11px rgba(0, 0, 0, 0.45));
+}
+
+/* =====================================================
+   MYSTERY FIGURES
+   ===================================================== */
+
+.mystery-figure {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 140px;
+    height: 190px;
+    color: rgba(126, 205, 221, 0.08);
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(83, 194, 217, 0.08);
+    user-select: none;
+}
+
+.mystery-figure::before {
+    content: "";
+    position: absolute;
+    inset: 10px 5px 0;
+    z-index: -1;
+    border-radius: 48% 48% 34% 34%;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(113, 197, 216, 0.06),
+            rgba(38, 104, 119, 0.025)
+        );
+}
+
+/* =====================================================
+   CHARACTER INFORMATION
+   ===================================================== */
+
+.geogogo-slot-information {
+    min-height: 138px;
+    padding: 21px 19px 23px;
+}
+
+.geogogo-slot-information > span {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffab2f;
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+}
+
+.geogogo-slot-information h3 {
+    margin: 0 0 9px;
+    color: #ffffff;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    line-height: 1.08;
+    text-transform: uppercase;
+}
+
+.geogogo-slot-information p {
+    margin: 0;
+    color: rgba(212, 228, 232, 0.58);
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.geogogo-slot.locked .geogogo-slot-information h3 {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.geogogo-slot.locked .geogogo-slot-information p {
+    color: rgba(212, 228, 232, 0.32);
+}
+
+/* =====================================================
+   COLLECTION STATUS
+   ===================================================== */
+
+.collection-status-message {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    max-width: 1500px;
+    margin: 24px auto 0;
+    padding: 20px 24px;
+    border-left: 4px solid #ff9f1c;
+    background: rgba(10, 31, 39, 0.88);
+    color: rgba(225, 238, 241, 0.74);
+}
+
+.collection-status-message > span {
+    color: #ffab2f;
+    font-size: 1.45rem;
+}
+
+.collection-status-message p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   RESPONSIVE COLLECTION
+   ===================================================== */
+
+@media (max-width: 1250px) {
+    .geogogo-cabinet {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .collection-heading {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        align-items: start;
+    }
+
+    .collection-progress-panel {
+        width: min(100%, 430px);
+    }
+
+    .geogogo-cabinet {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .geogogo-collection-section {
+        padding:
+            80px
+            clamp(16px, 5vw, 30px);
+    }
+
+    .collection-heading {
+        margin-bottom: 42px;
+    }
+
+    .geogogo-cabinet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .geogogo-display-window {
+        height: 225px;
+    }
+
+    .geogogo-slot-information {
+        min-height: 125px;
+        padding: 17px 14px 20px;
+    }
+
+    .geogogo-lock {
+        padding: 16px 10px;
+    }
+
+    .geogogo-lock > span {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 13px;
+        font-size: 1.55rem;
+    }
+
+    .geogogo-lock small {
+        font-size: 0.55rem;
+    }
+}
+
+@media (max-width: 440px) {
+    .geogogo-cabinet {
+        grid-template-columns: 1fr;
+    }
+
+    .geogogo-display-window {
+        height: 300px;
+    }
+
+    .geogogo-figure {
+        width: 86%;
+        height: 94%;
+    }
+
+    .geogogo-slot-information {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .geogogo-slot,
+    .geogogo-figure,
+    .geogogo-lock,
+    .collection-progress-track i {
+        transition: none;
+    }
+}
+
+/* Hide unfinished sections during classroom testing.
+   Remove this block when those sections are ready. */
+
+#aotearoa,
+#teacher-base,
+.site-header .teacher-login {
+    display: none !important;
+}
+
+/* Reset button */
+.site-header #resetGeoQuest {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font: inherit;
+}

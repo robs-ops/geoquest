@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="GeoQuest 02: Everest, Death Zone. An interactive high-altitude geography and contour-map challenge for students aged 9 to 12."
+    >
+
+    <title>Everest: Death Zone | GeoQuest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="everest-death-zone.css"
+    >
+</head>
+
+<body data-level="none">
+    <a class="skip-link" href="#mainContent">
+        Skip to the quest
+    </a>
+
+    <!-- ===================================================
+         HEADER
+         =================================================== -->
+
+    <header class="site-header">
+        <a
+            class="brand"
+            href="../index.html"
+            aria-label="Return to the GeoQuest homepage"
+        >
+            <span
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                GQ
+            </span>
+
+            <span class="brand-word">
+                GEO<span>QUEST</span>
+            </span>
+        </a>
+
+        <div class="header-quest">
+            <span>Quest 02</span>
+            <strong>Everest: Death Zone</strong>
+        </div>
+
+        <button
+            class="restart-button"
+            id="restartQuestButton"
+            type="button"
+        >
+            Restart expedition
+        </button>
+    </header>
+
+    <!-- ===================================================
+         STAGE NAVIGATION
+         =================================================== -->
+
+    <nav
+        class="mission-nav"
+        aria-label="Expedition stages"
+    >
+        <a
+            class="mission-nav-link is-active"
+            href="#briefing"
+            data-stage-link="briefing"
+        >
+            <span>01</span>
+            Briefing
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#pack"
+            data-stage-link="pack"
+        >
+            <span>02</span>
+            Equipment
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#death-zone"
+            data-stage-link="death-zone"
+        >
+            <span>03</span>
+            Death Zone
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#contours"
+            data-stage-link="contours"
+        >
+            <span>04</span>
+            Training
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#routes"
+            data-stage-link="routes"
+        >
+            <span>05</span>
+            Route
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#storm"
+            data-stage-link="storm"
+        >
+            <span>06</span>
+            Emergency
+        </a>
+
+        <a
+            class="mission-nav-link"
+            href="#journal"
+            data-stage-link="journal"
+        >
+            <span>07</span>
+            Journal
+        </a>
+    </nav>
+
+    <main id="mainContent">
+        <!-- ===============================================
+             HERO AND BRIEFING
+             =============================================== -->
+
+        <section
+            class="hero"
+            id="briefing"
+            data-stage="briefing"
+        >
+            <div
+                class="snow snow-back"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="snow"
+                aria-hidden="true"
+            ></div>
+
+            <div class="hero-grid content-width">
+                <div class="hero-copy">
+                    <div class="hero-warning">
+                        Death Zone entered
+                    </div>
+
+                    <p class="eyebrow">
+                        GeoQuest 02 · Relief and elevation
+                    </p>
+
+                    <h1>
+                        EVEREST<br>
+                        <span>DEATH ZONE</span>
+                    </h1>
+
+                    <p class="hero-intro">
+                        Expedition Two is trapped above Camp Four.
+                        Oxygen is running low, visibility is falling
+                        and a storm is moving towards the mountain.
+                        Learn to read the terrain and guide the team
+                        below 8,000 metres before conditions collapse.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a
+                            class="button button-orange"
+                            href="#level"
+                        >
+                            Begin expedition
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <span class="lesson-time">
+                            50–60 minute mission
+                        </span>
+                    </div>
+                </div>
+
+                <aside
+                    class="expedition-dashboard"
+                    aria-label="Expedition status"
+                >
+                    <div class="dashboard-header">
+                        <div>
+                            <span>Expedition status</span>
+                            <strong>Camp Four Team</strong>
+                        </div>
+
+                        <div class="live-status">
+                            Emergency
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-stat">
+                            <span>Current elevation</span>
+
+                            <strong class="danger-value">
+                                8,300 m
+                            </strong>
+
+                            <div class="dashboard-meter">
+                                <i
+                                    style="
+                                        --meter-value: 86%;
+                                        --meter-colour: var(--orange);
+                                    "
+                                ></i>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-stat">
+                            <span>Available oxygen</span>
+                            <strong>72%</strong>
+
+                            <div class="dashboard-meter">
+                                <i
+                                    style="
+                                        --meter-value: 72%;
+                                        --meter-colour: var(--ice-blue);
+                                    "
+                                ></i>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-stat">
+                            <span>Temperature</span>
+                            <strong>−28°C</strong>
+
+                            <div class="dashboard-meter">
+                                <i
+                                    style="
+                                        --meter-value: 35%;
+                                        --meter-colour: var(--blue);
+                                    "
+                                ></i>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-stat">
+                            <span>Storm arrival</span>
+
+                            <strong class="danger-value">
+                                3 hours
+                            </strong>
+
+                            <div class="dashboard-meter">
+                                <i
+                                    style="
+                                        --meter-value: 42%;
+                                        --meter-colour: var(--red);
+                                    "
+                                ></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-objective">
+                        <span>Primary objective</span>
+
+                        <p>
+                            Move all four climbers below the
+                            8,000-metre Death Zone boundary.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             LEVEL SELECTION
+             =============================================== -->
+
+        <section
+            class="section level-section"
+            id="level"
+            data-stage="briefing"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Select your expedition
+                        </p>
+
+                        <h2>
+                            Choose your climbing level
+                        </h2>
+                    </div>
+
+                    <p>
+                        Every level teaches the same geographical
+                        knowledge. The amount of support, number of
+                        choices and difficulty of the evidence will
+                        change.
+                    </p>
+                </div>
+
+                <div class="level-grid">
+                    <article
+                        class="level-card level-guided"
+                        data-level-card="guided"
+                    >
+                        <div class="level-number">
+                            Route 01
+                        </div>
+
+                        <p class="level-label">
+                            Extra support
+                        </p>
+
+                        <h3>Guided Climber</h3>
+
+                        <p>
+                            Short instructions, picture clues and
+                            helpful hints at every stage.
+                        </p>
+
+                        <strong class="year-band">
+                            Working around Years 4–5
+                        </strong>
+
+                        <ul>
+                            <li>Seven equipment choices</li>
+                            <li>Three climber reports</li>
+                            <li>Three mountain routes</li>
+                            <li>One route comparison required</li>
+                            <li>Guided journal sentence starters</li>
+                        </ul>
+
+                        <button
+                            class="level-button"
+                            type="button"
+                            data-level-choice="guided"
+                        >
+                            Choose guided
+                        </button>
+                    </article>
+
+                    <article
+                        class="level-card level-explorer"
+                        data-level-card="explorer"
+                    >
+                        <div class="recommended-tag">
+                            Recommended
+                        </div>
+
+                        <div class="level-number">
+                            Route 02
+                        </div>
+
+                        <p class="level-label">
+                            Standard challenge
+                        </p>
+
+                        <strong class="year-band">
+                            Working around Years 6–7
+                        </strong>
+
+                        <h3>Mountain Explorer</h3>
+
+                        <p>
+                            The complete Everest mission with
+                            independent map reading, evidence and
+                            decision-making.
+                        </p>
+
+                        <ul>
+                            <li>Ten equipment choices</li>
+                            <li>Four climber reports</li>
+                            <li>Four mountain routes</li>
+                            <li>Two route comparisons required</li>
+                            <li>Independent expedition report</li>
+                        </ul>
+
+                        <button
+                            class="level-button"
+                            type="button"
+                            data-level-choice="explorer"
+                        >
+                            Choose explorer
+                        </button>
+                    </article>
+
+                    <article
+                        class="level-card level-navigator"
+                        data-level-card="navigator"
+                    >
+                        <div class="level-number">
+                            Route 03
+                        </div>
+
+                        <p class="level-label">
+                            Advanced challenge
+                        </p>
+
+                        <strong class="year-band">
+                            Working around Years 8–9
+                        </strong>
+
+                        <h3>Master Mountaineer</h3>
+
+                        <p>
+                            Additional decoys, tighter equipment
+                            limits, whiteout conditions and advanced
+                            geographical justification.
+                        </p>
+
+                        <ul>
+                            <li>Eleven equipment choices</li>
+                            <li>Reduced map visibility</li>
+                            <li>Five mountain routes</li>
+                            <li>Three route comparisons required</li>
+                            <li>Advanced written evaluation</li>
+                        </ul>
+
+                        <button
+                            class="level-button"
+                            type="button"
+                            data-level-choice="navigator"
+                        >
+                            Choose navigator
+                        </button>
+                    </article>
+                </div>
+
+                <div
+                    class="level-confirmation hidden"
+                    id="levelConfirmation"
+                    aria-live="polite"
+                >
+                    <div>
+                        <span>Expedition selected</span>
+
+                        <strong id="levelConfirmationTitle">
+                            Mountain Explorer
+                        </strong>
+                    </div>
+
+                    <p id="levelConfirmationCopy">
+                        Your expedition activities are ready.
+                    </p>
+
+                    <a
+                        class="button button-small button-ice"
+                        href="#pack"
+                    >
+                        Pack equipment
+                    </a>
+                </div>
+
+                <section
+                    class="learning-mission hidden"
+                    id="learningMission"
+                    aria-labelledby="learningMissionTitle"
+                >
+                    <div class="learning-mission-heading">
+                        <div>
+                            <p class="eyebrow">
+                                Curriculum connection
+                            </p>
+
+                            <h3 id="learningMissionTitle">
+                                Learning mission
+                            </h3>
+                        </div>
+
+                        <span id="learningYearBand">
+                            Choose a pathway
+                        </span>
+                    </div>
+
+                    <div class="learning-mission-grid">
+                        <article>
+                            <strong>Learning objective</strong>
+
+                            <p id="learningObjective">
+                                Use geographical evidence to plan a
+                                safe mountain rescue.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>Success criteria</strong>
+
+                            <ul id="successCriteria">
+                                <li>
+                                    I can read height and contour
+                                    information.
+                                </li>
+
+                                <li>
+                                    I can identify mountain hazards.
+                                </li>
+
+                                <li>
+                                    I can explain a safe decision.
+                                </li>
+                            </ul>
+                        </article>
+
+                        <article>
+                            <strong>Key words</strong>
+
+                            <div
+                                class="learning-keywords"
+                                id="learningKeywords"
+                            >
+                                <span>height</span>
+                                <span>slope</span>
+                                <span>oxygen</span>
+                                <span>safe</span>
+                            </div>
+                        </article>
+
+                        <article>
+                            <strong>Evidence of learning</strong>
+
+                            <p id="learningEvidence">
+                                Complete the rescue activities and
+                                record your decision.
+                            </p>
+                        </article>
+                    </div>
+
+                    <details class="teacher-curriculum">
+                        <summary>
+                            Teacher curriculum notes
+                        </summary>
+
+                        <p>
+                            Geography: interpret maps, contour
+                            patterns, environments and hazards.
+                            Mathematics and Statistics: compare
+                            elevation, calculate change and use
+                            quantitative information when making
+                            decisions. Health and Physical Education:
+                            recognise risk and choose actions that
+                            support wellbeing.
+                        </p>
+                    </details>
+                </section>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             EQUIPMENT PACKING
+             =============================================== -->
+
+        <section
+            class="section pack-section"
+            id="pack"
+            data-stage="pack"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Stage 01 · Survival equipment
+                        </p>
+
+                        <h2>Pack for the Death Zone</h2>
+                    </div>
+
+                    <p>
+                        Every kilogram slows the expedition. Select
+                        only the equipment needed to keep the team
+                        alive and moving.
+                    </p>
+                </div>
+
+                <div class="pack-layout">
+                    <div class="equipment-panel">
+                        <div class="activity-header">
+                            <h3>Equipment supply</h3>
+
+                            <span>
+                                Drag or click an item
+                            </span>
+                        </div>
+
+                        <div
+                            class="equipment-grid"
+                            id="equipmentGrid"
+                        >
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="oxygen"
+                            >
+                                <span class="equipment-weight">
+                                    3 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-oxygen.png"
+                                        alt="Oxygen cylinder"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>
+                                        Oxygen cylinder
+                                    </strong>
+
+                                    <small>
+                                        Helps climbers breathe and
+                                        think at extreme altitude.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="radio"
+                            >
+                                <span class="equipment-weight">
+                                    1 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-radio.png"
+                                        alt="Emergency radio"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Emergency radio</strong>
+
+                                    <small>
+                                        Allows the team to communicate
+                                        during an emergency.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="first-aid"
+                            >
+                                <span class="equipment-weight">
+                                    2 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-first-aid.png"
+                                        alt="First-aid kit"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>First-aid kit</strong>
+
+                                    <small>
+                                        Contains emergency medical
+                                        supplies.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="crampons"
+                            >
+                                <span class="equipment-weight">
+                                    2 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-crampons.png"
+                                        alt="Pair of climbing crampons"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Crampons</strong>
+
+                                    <small>
+                                        Metal spikes that provide grip
+                                        on snow and ice.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="warm-layer"
+                            >
+                                <span class="equipment-weight">
+                                    2 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-clothing.png"
+                                        alt="Insulated climbing jacket"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>
+                                        Insulated clothing
+                                    </strong>
+
+                                    <small>
+                                        Protects the body from extreme
+                                        cold and wind.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="water"
+                            >
+                                <span class="equipment-weight">
+                                    2 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-water.png"
+                                        alt="Insulated water bottle"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Water supply</strong>
+
+                                    <small>
+                                        Prevents dehydration during
+                                        the descent.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="rope"
+                            >
+                                <span class="equipment-weight">
+                                    4 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-rope.png"
+                                        alt="Coiled climbing rope"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Spare rope coil</strong>
+
+                                    <small>
+                                        The rescue route already has
+                                        fixed ropes. This extra coil
+                                        adds unnecessary weight.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="camera"
+                            >
+                                <span class="equipment-weight">
+                                    4 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-camera.png"
+                                        alt="Heavy camera"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Heavy camera</strong>
+
+                                    <small>
+                                        Records the expedition but
+                                        does not improve survival.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="flag"
+                            >
+                                <span class="equipment-weight">
+                                    1 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-flag.png"
+                                        alt="Souvenir expedition flag"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Souvenir flag</strong>
+
+                                    <small>
+                                        A summit souvenir with no
+                                        emergency purpose.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="stove"
+                            >
+                                <span class="equipment-weight">
+                                    5 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-stove.png"
+                                        alt="Large cooking stove"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Large cooking stove</strong>
+
+                                    <small>
+                                        Useful at camp, but too heavy
+                                        for an emergency descent.
+                                    </small>
+                                </span>
+                            </button>
+
+                            <button
+                                class="drag-card"
+                                type="button"
+                                data-equipment="souvenir"
+                            >
+                                <span class="equipment-weight">
+                                    4 kg
+                                </span>
+
+                                <span class="equipment-image-wrap">
+                                    <img
+                                        class="equipment-image"
+                                        src="../images/everest-assets/equipment-rocks.png"
+                                        alt="Heavy collection of rocks"
+                                        draggable="false"
+                                    >
+                                </span>
+
+                                <span class="equipment-information">
+                                    <strong>Rock collection</strong>
+
+                                    <small>
+                                        Interesting souvenirs that
+                                        create unnecessary weight.
+                                    </small>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="backpack-panel">
+                        <div class="backpack-visual">
+                            <div class="backpack-stage">
+                                <img
+                                    class="backpack-image"
+                                    src="../images/everest-assets/backpack-open.png"
+                                    alt=""
+                                    draggable="false"
+                                >
+
+                                <div
+                                    class="backpack-dropzone"
+                                    id="backpackDropzone"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Open expedition backpack. Drop or add equipment here."
+                                >
+                                    <p
+                                        class="backpack-empty-message"
+                                        id="backpackEmptyMessage"
+                                    >
+                                        <strong>
+                                            Backpack empty
+                                        </strong>
+
+                                        Drag an item here, or select an
+                                        item and click the backpack.
+                                    </p>
+
+                                    <div
+                                        class="packed-items"
+                                        id="packedItems"
+                                        aria-live="polite"
+                                    ></div>
+                                </div>
+
+                                <p class="backpack-remove-instruction">
+                                    Click an item inside the backpack
+                                    to remove it.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="weight-panel">
+                            <div class="weight-row">
+                                <span>Backpack weight</span>
+
+                                <strong id="packedWeight">
+                                    0 / 14 kg
+                                </strong>
+                            </div>
+
+                            <div
+                                class="weight-meter"
+                                id="weightMeter"
+                            >
+                                <i></i>
+                            </div>
+
+                            <p class="randomised-note">
+                                Equipment order is randomised each
+                                time.
+                            </p>
+
+                            <div
+                                class="feedback"
+                                id="equipmentFeedback"
+                                aria-live="polite"
+                            >
+                                Choose an expedition level before
+                                packing equipment.
+                            </div>
+
+                            <div class="activity-header">
+                                <span
+                                    class="attempt-counter"
+                                    id="equipmentAttempt"
+                                >
+                                    Attempt 0
+                                </span>
+                            </div>
+
+                            <button
+                                class="button button-dark full-width"
+                                id="removeLastItemButton"
+                                type="button"
+                                disabled
+                            >
+                                Remove last item
+                            </button>
+
+                            <button
+                                class="button button-orange full-width"
+                                id="confirmEquipmentButton"
+                                type="button"
+                                disabled
+                            >
+                                Confirm equipment
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             DEATH ZONE HOTSPOTS
+             =============================================== -->
+
+        <section
+            class="section hotspot-section"
+            id="death-zone"
+            data-stage="death-zone"
+        >
+            <div
+                class="stage-lock"
+                id="hotspotLock"
+            >
+                <div>
+                    <span>Stage locked</span>
+
+                    <strong>
+                        Confirm your survival equipment first
+                    </strong>
+                </div>
+            </div>
+
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Stage 02 · Investigate the mountain
+                        </p>
+
+                        <h2>Inside the Death Zone</h2>
+                    </div>
+
+                    <p>
+                        Search the mountain for evidence. The
+                        information you collect will help you make
+                        safer decisions later in the expedition.
+                    </p>
+                </div>
+
+                <div class="investigation-instructions">
+                    <div class="investigation-instructions-title">
+                        <span>Your mission</span>
+
+                        <strong>
+                            Collect the evidence
+                        </strong>
+                    </div>
+
+                    <div class="investigation-step">
+                        <span class="investigation-step-number">
+                            1
+                        </span>
+
+                        <div>
+                            <strong>Select a marker</strong>
+
+                            <p>
+                                Click one of the numbered markers on
+                                the mountain image.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="investigation-step">
+                        <span class="investigation-step-number">
+                            2
+                        </span>
+
+                        <div>
+                            <strong>Read the evidence</strong>
+
+                            <p>
+                                The evidence file will explain what
+                                has happened at that location.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="investigation-step">
+                        <span class="investigation-step-number">
+                            3
+                        </span>
+
+                        <div>
+                            <strong>Complete your search</strong>
+
+                            <p>
+                                Investigate enough different
+                                locations to unlock the next stage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotspot-workspace">
+                    <div
+                        class="mountain-scene"
+                        role="group"
+                        aria-label="Interactive Everest Death Zone investigation. Select the numbered locations to collect evidence."
+                    >
+                        <button
+                            class="hotspot hotspot-one"
+                            type="button"
+                            data-hotspot="oxygen"
+                            aria-label="Evidence marker 1. Investigate the abandoned oxygen cylinder."
+                        >
+                            <span aria-hidden="true">
+                                01
+                            </span>
+
+                            <span class="hotspot-object-label">
+                                Oxygen cylinder
+                            </span>
+                        </button>
+
+                        <button
+                            class="hotspot hotspot-two"
+                            type="button"
+                            data-hotspot="tent"
+                            aria-label="Evidence marker 2. Investigate the damaged high-altitude tent."
+                        >
+                            <span aria-hidden="true">
+                                02
+                            </span>
+
+                            <span class="hotspot-object-label">
+                                Damaged tent
+                            </span>
+                        </button>
+
+                        <button
+                            class="hotspot hotspot-three"
+                            type="button"
+                            data-hotspot="climber"
+                            aria-label="Evidence marker 3. Investigate the confused climber."
+                        >
+                            <span aria-hidden="true">
+                                03
+                            </span>
+
+                            <span class="hotspot-object-label">
+                                Confused climber
+                            </span>
+                        </button>
+
+                        <button
+                            class="hotspot hotspot-four"
+                            type="button"
+                            data-hotspot="ridge"
+                            aria-label="Evidence marker 4. Investigate the exposed icy ridge."
+                        >
+                            <span aria-hidden="true">
+                                04
+                            </span>
+
+                            <span class="hotspot-object-label">
+                                Exposed ridge
+                            </span>
+                        </button>
+
+                        <button
+                            class="hotspot hotspot-five"
+                            type="button"
+                            data-hotspot="cloud"
+                            aria-label="Evidence marker 5. Investigate the approaching storm."
+                        >
+                            <span aria-hidden="true">
+                                05
+                            </span>
+
+                            <span class="hotspot-object-label">
+                                Approaching storm
+                            </span>
+                        </button>
+                    </div>
+
+                    <aside class="hotspot-file">
+                        <div class="hotspot-file-header">
+                            <span>
+                                Expedition evidence
+                            </span>
+
+                            <h3 id="hotspotTitle">
+                                Select a numbered marker
+                            </h3>
+                        </div>
+
+                        <div class="hotspot-content">
+                            <p id="hotspotText">
+                                Select one of the numbered markers
+                                on the mountain image. Information
+                                about that location will appear in
+                                this evidence file.
+                            </p>
+
+                            <div
+                                class="hotspot-fact"
+                                id="hotspotFact"
+                            >
+                                Look carefully at the image and
+                                investigate different parts of the
+                                mountain.
+                            </div>
+                        </div>
+
+                        <div class="hotspot-progress">
+                            <div class="progress-row">
+                                <span>
+                                    Evidence collected
+                                </span>
+
+                                <strong id="hotspotCount">
+                                    0 / 5
+                                </strong>
+                            </div>
+
+                            <div
+                                class="progress-bar"
+                                aria-hidden="true"
+                            >
+                                <i id="hotspotBar"></i>
+                            </div>
+
+                            <div
+                                class="feedback"
+                                id="hotspotFeedback"
+                                aria-live="polite"
+                            >
+                                Start by selecting a numbered marker
+                                on the mountain.
+                            </div>
+
+                            <button
+                                class="button button-ice full-width"
+                                id="hotspotContinueButton"
+                                type="button"
+                                disabled
+                            >
+                                Assess the climbing team
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- ===============================================
+             MEDICAL MATCH
+             =============================================== -->
+
+        <section
+            class="section medical-section"
+            id="medical"
+            data-stage="death-zone"
+        >
+            <div
+                class="stage-lock"
+                id="medicalLock"
+            >
+                <div>
+                    <span>Stage locked</span>
+
+                    <strong>
+                        Collect the required Death Zone evidence
+                    </strong>
+                </div>
+            </div>
+
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Stage 03 · Team emergency
+                        </p>
+
+                        <h2>Who needs help first?</h2>
+                    </div>
+
+                    <p>
+                        Read each climber report, then match the
+                        most suitable emergency action to that
+                        person.
+                    </p>
+                </div>
+
+                <div class="climber-grid">
+                    <article
+                        class="climber-card"
+                        data-climber-card="maya"
+                    >
+                        <div class="climber-image">
+                            <img
+                                src="../images/everest-assets/climber-maya.png"
+                                alt="Climber Maya wearing cold-weather equipment"
+                            >
+                        </div>
+
+                        <div class="climber-details">
+                            <span>Climber 01</span>
+
+                            <h3>Maya</h3>
+
+                            <p>
+                                Maya can still walk, but her
+                                personal oxygen supply is almost
+                                empty and her breathing is becoming
+                                difficult.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="climber-card"
+                        data-climber-card="wiremu"
+                    >
+                        <div class="climber-image">
+                            <img
+                                src="../images/everest-assets/climber-wiremu.png"
+                                alt="Climber Wiremu wearing cold-weather equipment"
+                            >
+                        </div>
+
+                        <div class="climber-details">
+                            <span>Climber 02</span>
+
+                            <h3>Wiremu</h3>
+
+                            <p>
+                                Wiremu is extremely cold and moving
+                                slowly, but he understands the route
+                                and responds clearly.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="climber-card"
+                        data-climber-card="sophie"
+                    >
+                        <div class="climber-image">
+                            <img
+                                src="../images/everest-assets/climber-sophie.png"
+                                alt="Climber Sophie wearing cold-weather equipment"
+                            >
+                        </div>
+
+                        <div class="climber-details">
+                            <span>Climber 03</span>
+
+                            <h3>Sophie</h3>
+
+                            <p>
+                                Sophie appears confused, repeatedly
+                                removes her gloves and cannot follow
+                                simple directions.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="climber-card"
+                        data-climber-card="daniel"
+                    >
+                        <div class="climber-image">
+                            <img
+                                src="../images/everest-assets/climber-daniel.png"
+                                alt="Climber Daniel wearing cold-weather equipment"
+                            >
+                        </div>
+
+                        <div class="climber-details">
+                            <span>Climber 04</span>
+
+                            <h3>Daniel</h3>
+
+                            <p>
+                                Daniel is physically strong, has
+                                oxygen remaining and is able to
+                                carry additional emergency gear.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="match-workspace">
+                    <div class="match-bank">
+                        <h3>Emergency actions</h3>
+
+                        <div
+                            class="match-card-list"
+                            id="matchCardList"
+                        >
+                            <button
+                                class="match-card"
+                                type="button"
+                                data-match-card="maya"
+                                data-action="oxygen"
+                                data-action-label="Give emergency oxygen"
+                            >
+                                <strong>
+                                    Give emergency oxygen
+                                </strong>
+
+                                <span>
+                                    Support a climber whose supply
+                                    is almost empty.
+                                </span>
+                            </button>
+
+                            <button
+                                class="match-card"
+                                type="button"
+                                data-match-card="wiremu"
+                                data-action="warmth"
+                                data-action-label="Add warmth and a partner"
+                            >
+                                <strong>
+                                    Add warmth and a partner
+                                </strong>
+
+                                <span>
+                                    Protect a cold climber while
+                                    keeping them moving.
+                                </span>
+                            </button>
+
+                            <button
+                                class="match-card"
+                                type="button"
+                                data-match-card="sophie"
+                                data-action="descend"
+                                data-action-label="Descend with a guide"
+                            >
+                                <strong>
+                                    Descend with a guide
+                                </strong>
+
+                                <span>
+                                    Help a confused climber leave
+                                    extreme altitude immediately.
+                                </span>
+                            </button>
+
+                            <button
+                                class="match-card"
+                                type="button"
+                                data-match-card="daniel"
+                                data-action="equipment"
+                                data-action-label="Carry rescue equipment"
+                            >
+                                <strong>
+                                    Carry rescue equipment
+                                </strong>
+
+                                <span>
+                                    Give the additional load to the
+                                    strongest team member.
+                                </span>
+                            </button>
+                        </div>
+
+                        <p class="randomised-note">
+                            Actions are randomised
+                        </p>
+                    </div>
+
+                    <div class="match-destinations">
+                        <h3>Team action board</h3>
+
+                        <div
+                            class="match-dropzone"
+                            data-match-dropzone="maya"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <strong>Maya</strong>
+
+                            <div class="match-answer">
+                                Choose an action
+                            </div>
+                        </div>
+
+                        <div
+                            class="match-dropzone"
+                            data-match-dropzone="wiremu"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <strong>Wiremu</strong>
+
+                            <div class="match-answer">
+                                Choose an action
+                            </div>
+                        </div>
+
+                        <div
+                            class="match-dropzone"
+                            data-match-dropzone="sophie"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <strong>Sophie</strong>
+
+                            <div class="match-answer">
+                                Choose an action
+                            </div>
+                        </div>
+
+                        <div
+                            class="match-dropzone"
+                            data-match-dropzone="daniel"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <strong>Daniel</strong>
+
+                            <div class="match-answer">
+                                Choose an action
+                            </div>
+                        </div>
+
+                        <div
+                            class="feedback"
+                            id="medicalFeedback"
+                            aria-live="polite"
+                        >
+                            Match every climber with an action.
+                        </div>
+
+                        <div class="activity-header">
+                            <span
+                                class="attempt-counter"
+                                id="medicalAttempt"
+                            >
+                                Attempt 0
+                            </span>
+                        </div>
+
+                        <button
+                            class="button button-dark"
+                            id="resetMedicalButton"
+                            type="button"
+                        >
+                            Reset and reshuffle
+                        </button>
+
+                        <button
+                            class="button button-orange"
+                            id="checkMedicalButton"
+                            type="button"
+                            disabled
+                        >
+                            Check emergency plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             CONTOUR TRAINING
+             =============================================== -->
+
+        <section
+            class="section contour-section"
+            id="contours"
+            data-stage="contours"
+        >
+            <div
+                class="stage-lock"
+                id="contourLock"
+            >
+                <div>
+                    <span>Training locked</span>
+
+                    <strong>
+                        Complete the climber emergency first
+                    </strong>
+                </div>
+            </div>
+
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Stage 04 · Know before you climb
+                        </p>
+
+                        <h2>Crack the contour code</h2>
+                    </div>
+
+                    <p>
+                        Contour lines allow geographers to represent
+                        a three-dimensional mountain on a flat map.
+                    </p>
+                </div>
+
+                <div class="contour-lesson">
+                    <div class="contour-visual">
+                        <div
+                            class="contour-mountain"
+                            aria-hidden="true"
+                        ></div>
+                    </div>
+
+                    <div class="contour-explanation">
+                        <p class="activity-code">
+                            Mountain training file
+                        </p>
+
+                        <h3>
+                            Read the shape of the land
+                        </h3>
+
+                        <p>
+                            Each contour line connects places at the
+                            same elevation. The distance between the
+                            lines shows how quickly the land rises or
+                            falls.
+                        </p>
+
+                        <div class="rule-card">
+                            <strong>
+                                Closely spaced lines
+                            </strong>
+
+                            <span>
+                                Elevation changes rapidly, showing
+                                steep terrain.
+                            </span>
+                        </div>
+
+                        <div class="rule-card">
+                            <strong>
+                                Widely spaced lines
+                            </strong>
+
+                            <span>
+                                Elevation changes gradually, showing
+                                gentler terrain.
+                            </span>
+                        </div>
+
+                        <div class="rule-card">
+                            <strong>Elevation</strong>
+
+                            <span>
+                                The height of a place above sea
+                                level.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slope-challenge">
+                    <div class="activity-header">
+                        <h3>Which slope is steepest?</h3>
+
+                        <span>
+                            Select one diagram
+                        </span>
+                    </div>
+
+                    <div class="slope-options">
+                        <button
+                            class="slope-option"
+                            type="button"
+                            data-slope-answer="gentle"
+                        >
+                            <div
+                                class="contour-pattern"
+                                aria-hidden="true"
+                            >
+                                <i style="--ring-size: 100%;"></i>
+                                <i style="--ring-size: 72%;"></i>
+                                <i style="--ring-size: 45%;"></i>
+                            </div>
+
+                            <strong>Pattern A</strong>
+                        </button>
+
+                        <button
+                            class="slope-option"
+                            type="button"
+                            data-slope-answer="steep"
+                        >
+                            <div
+                                class="contour-pattern"
+                                aria-hidden="true"
+                            >
+                                <i style="--ring-size: 72%;"></i>
+                                <i style="--ring-size: 62%;"></i>
+                                <i style="--ring-size: 52%;"></i>
+                                <i style="--ring-size: 42%;"></i>
+                            </div>
+
+                            <strong>Pattern B</strong>
+                        </button>
+
+                        <button
+                            class="slope-option"
+                            type="button"
+                            data-slope-answer="summit"
+                        >
+                            <div
+                                class="contour-pattern"
+                                aria-hidden="true"
+                            >
+                                <i style="--ring-size: 96%;"></i>
+                                <i style="--ring-size: 60%;"></i>
+                                <i style="--ring-size: 22%;"></i>
+                            </div>
+
+                            <strong>Pattern C</strong>
+                        </button>
+                    </div>
+
+                    <div
+                        class="feedback"
+                        id="contourFeedback"
+                        aria-live="polite"
+                    >
+                        Select the contour pattern showing the
+                        steepest slope.
+                    </div>
+
+                    <div class="activity-header">
+                        <span
+                            class="attempt-counter"
+                            id="contourAttempt"
+                        >
+                            Attempt 0
+                        </span>
+                    </div>
+
+                    <button
+                        class="button button-orange"
+                        id="checkContourButton"
+                        type="button"
+                        disabled
+                    >
+                        Check contour pattern
+                    </button>
+                </div>
+
+                <!-- ===============================================
+                     NAVIGATION BRIEFING
+                     =============================================== -->
+
+                <div class="navigation-briefing">
+                    <div class="navigation-briefing-header">
+                        <div>
+                            <span>
+                                Information file
+                            </span>
+
+                            <h3>
+                                Navigation briefing
+                            </h3>
+                        </div>
+
+                        <div class="navigation-briefing-badge">
+                            Read before answering
+                        </div>
+                    </div>
+
+                    <div class="navigation-facts">
+                        <article class="navigation-fact">
+                            <span>
+                                Camp Four elevation
+                            </span>
+
+                            <strong>
+                                7,950 m
+                            </strong>
+
+                            <p>
+                                Camp Four is the final major camp
+                                climbers use before attempting to
+                                reach the summit.
+                            </p>
+                        </article>
+
+                        <article class="navigation-fact">
+                            <span>
+                                Team’s current elevation
+                            </span>
+
+                            <strong>
+                                8,300 m
+                            </strong>
+
+                            <p>
+                                The rescue team is currently above
+                                Camp Four and inside the Death Zone.
+                            </p>
+                        </article>
+
+                        <article class="navigation-fact">
+                            <span>
+                                Everest summit
+                            </span>
+
+                            <strong>
+                                8,849 m
+                            </strong>
+
+                            <p>
+                                This is the highest point on Mount
+                                Everest and the highest point above
+                                sea level on Earth.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="navigation-calculation">
+                        <span
+                            class="navigation-calculation-icon"
+                            aria-hidden="true"
+                        >
+                            −
+                        </span>
+
+                        <div>
+                            <strong>
+                                Calculation clue
+                            </strong>
+
+                            <p>
+                                To calculate how much higher the
+                                summit is than Camp Four, subtract
+                                the Camp Four elevation from the
+                                summit elevation:
+                                <code>summit − Camp Four</code>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===============================================
+                     EXPEDITION PERMIT
+                     =============================================== -->
+
+                <form
+                    class="permit"
+                    id="permitForm"
+                >
+                    <div class="permit-header">
+                        <div>
+                            <p class="eyebrow">
+                                Expedition permit
+                            </p>
+
+                            <h3>
+                                Mountain navigation clearance
+                            </h3>
+                        </div>
+
+                        <span>
+                            Complete all statements
+                        </span>
+                    </div>
+
+                    <p class="permit-sentence">
+                        Camp Four is located at approximately
+
+                        <select
+                            class="inline-select permit-select"
+                            aria-label="Camp Four elevation"
+                        >
+                            <option value="">
+                                Choose
+                            </option>
+
+                            <option value="6400">
+                                6,400 metres
+                            </option>
+
+                            <option value="7200">
+                                7,200 metres
+                            </option>
+
+                            <option value="7950">
+                                7,950 metres
+                            </option>
+
+                            <option value="8849">
+                                8,849 metres
+                            </option>
+                        </select>
+
+                        above sea level.
+                    </p>
+
+                    <p class="permit-sentence">
+                        Everest’s summit is 8,849 metres, which is
+
+                        <select
+                            class="inline-select permit-select"
+                            aria-label="Elevation difference"
+                        >
+                            <option value="">
+                                Choose
+                            </option>
+
+                            <option value="499">
+                                499 metres
+                            </option>
+
+                            <option value="899">
+                                899 metres
+                            </option>
+
+                            <option value="1050">
+                                1,050 metres
+                            </option>
+
+                            <option value="1699">
+                                1,699 metres
+                            </option>
+                        </select>
+
+                        higher than Camp Four.
+                    </p>
+
+                    <p class="permit-sentence">
+                        Closely spaced contour lines normally show
+
+                        <select
+                            class="inline-select permit-select"
+                            aria-label="Closely spaced contours"
+                        >
+                            <option value="">
+                                Choose
+                            </option>
+
+                            <option value="flat">
+                                flat land
+                            </option>
+
+                            <option value="steep">
+                                a steep slope
+                            </option>
+
+                            <option value="river">
+                                a river
+                            </option>
+
+                            <option value="road">
+                                a road
+                            </option>
+                        </select>.
+                    </p>
+
+                    <p class="permit-sentence">
+                        Widely spaced contour lines normally show
+
+                        <select
+                            class="inline-select permit-select"
+                            aria-label="Widely spaced contours"
+                        >
+                            <option value="">
+                                Choose
+                            </option>
+
+                            <option value="cliff">
+                                a cliff
+                            </option>
+
+                            <option value="summit">
+                                a summit
+                            </option>
+
+                            <option value="gentle">
+                                a gentle slope
+                            </option>
+
+                            <option value="crevasse">
+                                a crevasse
+                            </option>
+                        </select>.
+                    </p>
+
+                    <div
+                        class="permit-stamp"
+                        id="permitStamp"
+                        aria-hidden="true"
+                    >
+                        Cleared for<br>
+                        navigation
+                    </div>
+
+                    <div
+                        class="feedback"
+                        id="permitFeedback"
+                        aria-live="polite"
+                    >
+                        Complete the permit to unlock the mountain
+                        map.
+                    </div>
+
+                    <div class="activity-header">
+                        <span
+                            class="attempt-counter"
+                            id="permitAttempt"
+                        >
+                            Attempt 0
+                        </span>
+                    </div>
+
+                    <button
+                        class="button button-orange"
+                        type="submit"
+                    >
+                        Submit expedition permit
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             ROUTE CHALLENGE
+             =============================================== -->
+
+        <section
+            class="section route-section"
+            id="routes"
+            data-stage="routes"
+        >
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Main challenge · 20–25 minutes
+                        </p>
+
+                        <h2>Escape the Death Zone</h2>
+                    </div>
+
+                    <p>
+                        The team is at 8,300 metres. Investigate the
+                        routes, compare their evidence and select
+                        the safest way below 8,000 metres.
+                    </p>
+                </div>
+
+                <div class="investigation-instructions">
+                    <div class="investigation-instructions-title">
+                        <span>Your mission</span>
+
+                        <strong>
+                            Find the safest route
+                        </strong>
+                    </div>
+
+                    <div class="investigation-step">
+                        <span class="investigation-step-number">
+                            1
+                        </span>
+
+                        <div>
+                            <strong>Select a route</strong>
+
+                            <p>
+                                Click a letter on the map to open
+                                that route’s information in the
+                                Route Dossier.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="investigation-step">
+                        <span class="investigation-step-number">
+                            2
+                        </span>
+
+                        <div>
+                            <strong>Study the evidence</strong>
+
+                            <p>
+                                Read the distance and route
+                                description. Look at how closely
+                                packed the contour lines are.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="investigation-step">
+                        <span class="investigation-step-number">
+                            3
+                        </span>
+
+                        <div>
+                            <strong>Complete the dossier</strong>
+
+                            <p>
+                                Choose the slope, main hazard and
+                                main advantage, then press Analyse
+                                This Route.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-task-reminder">
+                    <strong>Remember</strong>
+
+                    <p>
+                        The shortest route is not always the safest.
+                        Compare the slope, distance, weather
+                        exposure and hazards before making your
+                        final rescue decision.
+                    </p>
+                </div>
+
+                <div class="route-workspace">
+                    <div
+                        class="stage-lock"
+                        id="routeLock"
+                    >
+                        <div>
+                            <span>Mountain map locked</span>
+
+                            <strong>
+                                Complete contour training and your
+                                expedition permit
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="route-map-panel">
+                        <div class="route-map-header">
+                            <div>
+                                <span>
+                                    Topographical rescue map
+                                </span>
+
+                                <strong>
+                                    Mount Everest · South Side
+                                </strong>
+                            </div>
+
+                            <div class="altitude-readout">
+                                Team altitude · 8,300 m
+                            </div>
+                        </div>
+
+                        <div
+                            class="topographic-map"
+                            aria-label="Interactive topographical route map"
+                        >
+                            <div
+                                class="map-mountain"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div class="map-label summit-label">
+                                Summit · 8,849 m
+                            </div>
+
+                            <div class="map-label start-label">
+                                Expedition · 8,300 m
+                            </div>
+
+                            <div class="map-label safe-label">
+                                Safe zone · below 8,000 m
+                            </div>
+
+                            <div
+                                class="route-path route-a"
+                                data-route-path="A"
+                            ></div>
+
+                            <div
+                                class="route-path route-b"
+                                data-route-path="B"
+                            ></div>
+
+                            <div
+                                class="route-path route-c"
+                                data-route-path="C"
+                            ></div>
+
+                            <div
+                                class="route-path route-d"
+                                data-route-path="D"
+                            ></div>
+
+                            <div
+                                class="route-path route-e"
+                                data-route-path="E"
+                            ></div>
+
+                            <button
+                                class="route-marker route-marker-a"
+                                type="button"
+                                data-route="A"
+                                aria-label="Investigate Route A"
+                            >
+                                A
+                            </button>
+
+                            <button
+                                class="route-marker route-marker-b"
+                                type="button"
+                                data-route="B"
+                                aria-label="Investigate Route B"
+                            >
+                                B
+                            </button>
+
+                            <button
+                                class="route-marker route-marker-c"
+                                type="button"
+                                data-route="C"
+                                aria-label="Investigate Route C"
+                            >
+                                C
+                            </button>
+
+                            <button
+                                class="route-marker route-marker-d"
+                                type="button"
+                                data-route="D"
+                                aria-label="Investigate Route D"
+                            >
+                                D
+                            </button>
+
+                            <button
+                                class="route-marker route-marker-e"
+                                type="button"
+                                data-route="E"
+                                aria-label="Investigate Route E"
+                            >
+                                E
+                            </button>
+
+                            <div class="route-elevation-key">
+                                <span>Contour interval</span>
+                                <strong>50 metres</strong>
+                            </div>
+
+                            <div
+                                class="navigator-whiteout"
+                                aria-hidden="true"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <aside class="route-control">
+                        <div class="route-control-header">
+                            <p class="panel-label">
+                                Expedition control
+                            </p>
+
+                            <h3>Route dossier</h3>
+                        </div>
+
+                        <div
+                            class="route-summary"
+                            id="routeSummary"
+                        >
+                            <p class="route-summary-placeholder">
+                                Select a route marker on the map to
+                                open its expedition information.
+                            </p>
+                        </div>
+
+                        <div class="dossier-form">
+                            <div class="form-field">
+                                <label for="routeSlope">
+                                    Contour pattern
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="routeSlope"
+                                    disabled
+                                >
+                                    <option value="">
+                                        Choose the slope
+                                    </option>
+
+                                    <option value="very-steep">
+                                        Very steep
+                                    </option>
+
+                                    <option value="gentle">
+                                        Gentle
+                                    </option>
+
+                                    <option value="mixed">
+                                        Mixed slopes
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="routeHazard">
+                                    Main hazard
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="routeHazard"
+                                    disabled
+                                >
+                                    <option value="">
+                                        Choose the hazard
+                                    </option>
+
+                                    <option value="exposure">
+                                        Exposed ridge
+                                    </option>
+
+                                    <option value="distance">
+                                        Longer distance
+                                    </option>
+
+                                    <option value="icefall">
+                                        Unstable ice
+                                    </option>
+
+                                    <option value="whiteout">
+                                        Whiteout conditions
+                                    </option>
+
+                                    <option value="fall">
+                                        Severe fall risk
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="routeAdvantage">
+                                    Main advantage
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="routeAdvantage"
+                                    disabled
+                                >
+                                    <option value="">
+                                        Choose the advantage
+                                    </option>
+
+                                    <option value="shortest">
+                                        Shortest route
+                                    </option>
+
+                                    <option value="visibility">
+                                        Gentle and visible
+                                    </option>
+
+                                    <option value="rapid-descent">
+                                        Rapid elevation loss
+                                    </option>
+
+                                    <option value="shelter">
+                                        Shelter from wind
+                                    </option>
+
+                                    <option value="direct">
+                                        Direct descent
+                                    </option>
+                                </select>
+                            </div>
+
+                            <button
+                                class="button button-dark full-width"
+                                id="analyseRouteButton"
+                                type="button"
+                                disabled
+                            >
+                                Analyse this route
+                            </button>
+                        </div>
+
+                        <div
+                            class="feedback"
+                            id="routeFeedback"
+                            aria-live="polite"
+                        >
+                            Complete training to unlock the routes.
+                        </div>
+
+                        <div class="comparison-tracker">
+                            <div class="progress-row">
+                                <span>Routes analysed</span>
+
+                                <strong id="routeComparisonCount">
+                                    0 / 0
+                                </strong>
+                            </div>
+
+                            <div class="progress-bar">
+                                <i id="routeComparisonBar"></i>
+                            </div>
+
+                            <span
+                                class="attempt-counter"
+                                id="routeAttempt"
+                            >
+                                Attempt 0
+                            </span>
+                        </div>
+
+                        <button
+                            class="button button-orange full-width"
+                            id="lockRouteButton"
+                            type="button"
+                            disabled
+                        >
+                            Confirm rescue route
+                        </button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- ===============================================
+             STORM EMERGENCY
+             =============================================== -->
+
+        <section
+            class="section storm-section"
+            id="storm"
+            data-stage="storm"
+        >
+            <div class="storm-shell content-width">
+                <div
+                    class="stage-lock"
+                    id="stormLock"
+                >
+                    <div>
+                        <span>Emergency locked</span>
+
+                        <strong>
+                            Confirm your rescue route first
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="emergency-banner">
+                    <div
+                        class="emergency-icon"
+                        aria-hidden="true"
+                    >
+                        !
+                    </div>
+
+                    <div>
+                        <span>
+                            Emergency weather update
+                        </span>
+
+                        <h3>
+                            The storm is moving faster
+                        </h3>
+                    </div>
+
+                    <strong class="emergency-time">
+                        45 MIN
+                    </strong>
+                </div>
+
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Stage 06 · Conditions changed
+                        </p>
+
+                        <h2>Rank the decisions</h2>
+                    </div>
+
+                    <p>
+                        Place the emergency decisions in order from
+                        safest to most dangerous. The cards are
+                        shuffled whenever the activity is reset.
+                    </p>
+                </div>
+
+                <div class="rank-workspace">
+                    <div class="decision-bank">
+                        <h3>Decision cards</h3>
+
+                        <div
+                            class="rank-card-list"
+                            id="decisionBank"
+                        >
+                            <button
+                                class="rank-card"
+                                type="button"
+                                data-rank-card="oxygen-descend"
+                                data-rank-label="Use oxygen and descend immediately"
+                            >
+                                <strong>
+                                    Use oxygen and descend
+                                </strong>
+
+                                <span>
+                                    Begin moving below 8,000 metres
+                                    immediately.
+                                </span>
+                            </button>
+
+                            <button
+                                class="rank-card"
+                                type="button"
+                                data-rank-card="stay-together"
+                                data-rank-label="Keep the team together"
+                            >
+                                <strong>
+                                    Keep the team together
+                                </strong>
+
+                                <span>
+                                    Pair stronger climbers with
+                                    those needing support.
+                                </span>
+                            </button>
+
+                            <button
+                                class="rank-card"
+                                type="button"
+                                data-rank-card="shortest-route"
+                                data-rank-label="Change to the shortest route"
+                            >
+                                <strong>
+                                    Take the shortest route
+                                </strong>
+
+                                <span>
+                                    Ignore terrain and prioritise
+                                    speed.
+                                </span>
+                            </button>
+
+                            <button
+                                class="rank-card"
+                                type="button"
+                                data-rank-card="split-team"
+                                data-rank-label="Split the climbing team"
+                            >
+                                <strong>
+                                    Split the team
+                                </strong>
+
+                                <span>
+                                    Send stronger climbers ahead
+                                    without the others.
+                                </span>
+                            </button>
+
+                            <button
+                                class="rank-card"
+                                type="button"
+                                data-rank-card="wait"
+                                data-rank-label="Wait above 8,000 metres"
+                            >
+                                <strong>
+                                    Stop and wait
+                                </strong>
+
+                                <span>
+                                    Remain in the Death Zone until
+                                    the storm has passed.
+                                </span>
+                            </button>
+                        </div>
+
+                        <p class="randomised-note">
+                            Decision cards are randomised
+                        </p>
+                    </div>
+
+                    <div class="ranking-board">
+                        <h3>Safety ranking</h3>
+
+                        <div
+                            class="rank-slot"
+                            data-rank-slot="1"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <span class="rank-number">01</span>
+
+                            <div class="rank-answer">
+                                Safest decision
+                            </div>
+                        </div>
+
+                        <div
+                            class="rank-slot"
+                            data-rank-slot="2"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <span class="rank-number">02</span>
+
+                            <div class="rank-answer">
+                                Second-safest decision
+                            </div>
+                        </div>
+
+                        <div
+                            class="rank-slot"
+                            data-rank-slot="3"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <span class="rank-number">03</span>
+
+                            <div class="rank-answer">
+                                Third decision
+                            </div>
+                        </div>
+
+                        <div
+                            class="rank-slot"
+                            data-rank-slot="4"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <span class="rank-number">04</span>
+
+                            <div class="rank-answer">
+                                Fourth decision
+                            </div>
+                        </div>
+
+                        <div
+                            class="rank-slot"
+                            data-rank-slot="5"
+                            tabindex="0"
+                            role="button"
+                        >
+                            <span class="rank-number">05</span>
+
+                            <div class="rank-answer">
+                                Most dangerous decision
+                            </div>
+                        </div>
+
+                        <div
+                            class="feedback"
+                            id="stormFeedback"
+                            aria-live="polite"
+                        >
+                            Rank the emergency decisions.
+                        </div>
+
+                        <div class="activity-header">
+                            <span
+                                class="attempt-counter"
+                                id="stormAttempt"
+                            >
+                                Attempt 0
+                            </span>
+                        </div>
+
+                        <button
+                            class="button button-dark"
+                            id="resetStormButton"
+                            type="button"
+                        >
+                            Reset and reshuffle
+                        </button>
+
+                        <button
+                            class="button button-orange"
+                            id="checkStormButton"
+                            type="button"
+                            disabled
+                        >
+                            Confirm emergency response
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             OXYGEN ALLOCATION
+             =============================================== -->
+
+        <section
+            class="section oxygen-section"
+            id="oxygen"
+            data-stage="storm"
+        >
+            <div
+                class="stage-lock"
+                id="oxygenLock"
+            >
+                <div>
+                    <span>Oxygen supply locked</span>
+
+                    <strong>
+                        Complete the emergency decision first
+                    </strong>
+                </div>
+            </div>
+
+            <div class="content-width">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Stage 07 · Limited oxygen
+                        </p>
+
+                        <h2>Who gets the oxygen?</h2>
+                    </div>
+
+                    <p>
+                        The rescue team has five cylinders. Allocate
+                        every cylinder according to the climbers’
+                        conditions and responsibilities.
+                    </p>
+                </div>
+
+                <div class="oxygen-dashboard">
+                    <aside class="oxygen-supply">
+                        <h3>Emergency supply</h3>
+
+                        <p>
+                            Allocate all five cylinders. A climber
+                            may receive up to three.
+                        </p>
+
+                        <div
+                            class="oxygen-cylinders"
+                            id="oxygenCylinders"
+                            aria-hidden="true"
+                        >
+                            <span class="oxygen-cylinder"></span>
+                            <span class="oxygen-cylinder"></span>
+                            <span class="oxygen-cylinder"></span>
+                            <span class="oxygen-cylinder"></span>
+                            <span class="oxygen-cylinder"></span>
+                        </div>
+
+                        <div class="oxygen-count">
+                            <strong id="oxygenRemaining">
+                                5 remaining
+                            </strong>
+
+                            <span>
+                                Oxygen cylinders
+                            </span>
+                        </div>
+
+                        <div
+                            class="feedback"
+                            id="oxygenFeedback"
+                            aria-live="polite"
+                        >
+                            Allocate the supply using the climber
+                            reports.
+                        </div>
+
+                        <span
+                            class="attempt-counter"
+                            id="oxygenAttempt"
+                        >
+                            Attempt 0
+                        </span>
+
+                        <button
+                            class="button button-dark full-width"
+                            id="resetOxygenButton"
+                            type="button"
+                        >
+                            Reset oxygen
+                        </button>
+
+                        <button
+                            class="button button-orange full-width"
+                            id="checkOxygenButton"
+                            type="button"
+                            disabled
+                        >
+                            Confirm allocation
+                        </button>
+                    </aside>
+
+                    <div class="oxygen-climbers">
+                        <article
+                            class="oxygen-card"
+                            data-oxygen-climber="maya"
+                        >
+                            <span>Supply almost empty</span>
+
+                            <h3>Maya</h3>
+
+                            <p>
+                                Breathing is becoming difficult, but
+                                Maya remains alert and can walk.
+                            </p>
+
+                            <div class="oxygen-allocation">
+                                <button
+                                    type="button"
+                                    data-oxygen-change="-1"
+                                    data-oxygen-climber="maya"
+                                    aria-label="Remove one cylinder from Maya"
+                                >
+                                    −
+                                </button>
+
+                                <strong data-oxygen-value>
+                                    0
+                                </strong>
+
+                                <button
+                                    type="button"
+                                    data-oxygen-change="1"
+                                    data-oxygen-climber="maya"
+                                    aria-label="Give one cylinder to Maya"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </article>
+
+                        <article
+                            class="oxygen-card"
+                            data-oxygen-climber="wiremu"
+                        >
+                            <span>Cold and moving slowly</span>
+
+                            <h3>Wiremu</h3>
+
+                            <p>
+                                Wiremu needs support but is alert and
+                                can still understand the route.
+                            </p>
+
+                            <div class="oxygen-allocation">
+                                <button
+                                    type="button"
+                                    data-oxygen-change="-1"
+                                    data-oxygen-climber="wiremu"
+                                    aria-label="Remove one cylinder from Wiremu"
+                                >
+                                    −
+                                </button>
+
+                                <strong data-oxygen-value>
+                                    0
+                                </strong>
+
+                                <button
+                                    type="button"
+                                    data-oxygen-change="1"
+                                    data-oxygen-climber="wiremu"
+                                    aria-label="Give one cylinder to Wiremu"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </article>
+
+                        <article
+                            class="oxygen-card"
+                            data-oxygen-climber="sophie"
+                        >
+                            <span>Confused and disorientated</span>
+
+                            <h3>Sophie</h3>
+
+                            <p>
+                                Sophie is the most vulnerable team
+                                member and must descend with close
+                                supervision.
+                            </p>
+
+                            <div class="oxygen-allocation">
+                                <button
+                                    type="button"
+                                    data-oxygen-change="-1"
+                                    data-oxygen-climber="sophie"
+                                    aria-label="Remove one cylinder from Sophie"
+                                >
+                                    −
+                                </button>
+
+                                <strong data-oxygen-value>
+                                    0
+                                </strong>
+
+                                <button
+                                    type="button"
+                                    data-oxygen-change="1"
+                                    data-oxygen-climber="sophie"
+                                    aria-label="Give one cylinder to Sophie"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </article>
+
+                        <article
+                            class="oxygen-card"
+                            data-oxygen-climber="daniel"
+                        >
+                            <span>Strong and well supplied</span>
+
+                            <h3>Daniel</h3>
+
+                            <p>
+                                Daniel has oxygen remaining and is
+                                carrying the emergency equipment.
+                            </p>
+
+                            <div class="oxygen-allocation">
+                                <button
+                                    type="button"
+                                    data-oxygen-change="-1"
+                                    data-oxygen-climber="daniel"
+                                    aria-label="Remove one cylinder from Daniel"
+                                >
+                                    −
+                                </button>
+
+                                <strong data-oxygen-value>
+                                    0
+                                </strong>
+
+                                <button
+                                    type="button"
+                                    data-oxygen-change="1"
+                                    data-oxygen-climber="daniel"
+                                    aria-label="Give one cylinder to Daniel"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             FIELD JOURNAL
+             =============================================== -->
+
+        <section
+            class="section journal-section"
+            id="journal"
+            data-stage="journal"
+        >
+            <div
+                class="stage-lock"
+                id="journalLock"
+            >
+                <div>
+                    <span>Field journal locked</span>
+
+                    <strong>
+                        Complete the oxygen allocation first
+                    </strong>
+                </div>
+            </div>
+
+            <div class="content-width journal-shell">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="eyebrow">
+                            Field journal · 10–12 minutes
+                        </p>
+
+                        <h2>Record the rescue</h2>
+                    </div>
+
+                    <p id="journalLevelCopy">
+                        Your writing instructions will adapt to
+                        your expedition level.
+                    </p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-task">
+                        <h3 id="journalTaskTitle">
+                            Everest expedition report
+                        </h3>
+
+                        <div id="journalInstructions">
+                            Select a level to configure your field
+                            journal.
+                        </div>
+
+                        <button
+                            class="button button-outline"
+                            id="openExampleButton"
+                            type="button"
+                        >
+                            View an unrelated practice example
+                        </button>
+                    </div>
+
+                    <aside class="journal-checklist">
+                        <h3>Success checklist</h3>
+
+                        <label>
+                            <input
+                                class="journal-check"
+                                type="checkbox"
+                            >
+
+                            I recorded the starting and safe-zone
+                            elevations.
+                        </label>
+
+                        <label>
+                            <input
+                                class="journal-check"
+                                type="checkbox"
+                            >
+
+                            I used contour-line evidence.
+                        </label>
+
+                        <label>
+                            <input
+                                class="journal-check"
+                                type="checkbox"
+                            >
+
+                            I identified at least two hazards.
+                        </label>
+
+                        <label>
+                            <input
+                                class="journal-check"
+                                type="checkbox"
+                            >
+
+                            I compared my route with an alternative.
+                        </label>
+
+                        <label>
+                            <input
+                                class="journal-check"
+                                type="checkbox"
+                            >
+
+                            I explained how altitude or weather
+                            affected the decision.
+                        </label>
+
+                        <div class="journal-progress">
+                            <i id="journalProgress"></i>
+                        </div>
+
+                        <button
+                            class="button button-orange full-width"
+                            id="journalCompleteButton"
+                            type="button"
+                            disabled
+                        >
+                            Field report complete
+                        </button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================
+             FINAL CHECK
+             =============================================== -->
+
+        <section
+            class="section final-section"
+            id="finish"
+            data-stage="journal"
+        >
+            <div class="content-width final-shell">
+                <div class="section-heading">
+                    <p class="eyebrow">
+                        Final descent check
+                    </p>
+
+                    <h2>Escape the mountain</h2>
+
+                    <p id="finalQuizInstructions">
+                        Answer all four questions to move Expedition
+                        Two below the Death Zone.
+                    </p>
+                </div>
+
+                <form
+                    class="final-quiz"
+                    id="finalQuiz"
+                >
+                    <fieldset data-quiz-question="1">
+                        <legend>
+                            1. What do closely spaced contour lines
+                            normally show?
+                        </legend>
+
+                        <div class="quiz-options">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q1"
+                                    value="flat"
+                                >
+
+                                Flat land
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q1"
+                                    value="steep"
+                                >
+
+                                A steep slope
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q1"
+                                    value="road"
+                                >
+
+                                A human-made road
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset data-quiz-question="2">
+                        <legend>
+                            2. What does elevation describe?
+                        </legend>
+
+                        <div class="quiz-options">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q2"
+                                    value="temperature"
+                                >
+
+                                The temperature of a place
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q2"
+                                    value="distance"
+                                >
+
+                                Its distance from a city
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q2"
+                                    value="elevation"
+                                >
+
+                                Its height above sea level
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset data-quiz-question="3">
+                        <legend>
+                            3. Why is remaining above 8,000 metres
+                            dangerous?
+                        </legend>
+
+                        <div class="quiz-options">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q3"
+                                    value="sunlight"
+                                >
+
+                                There is no sunlight
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q3"
+                                    value="oxygen"
+                                >
+
+                                The body receives too little oxygen
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q3"
+                                    value="gravity"
+                                >
+
+                                Gravity completely disappears
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset data-quiz-question="4">
+                        <legend>
+                            4. Why might the shortest route not be
+                            the safest?
+                        </legend>
+
+                        <div class="quiz-options">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q4"
+                                    value="colour"
+                                >
+
+                                It might use the wrong map colour
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q4"
+                                    value="hazards"
+                                >
+
+                                It may cross steep or hazardous
+                                terrain
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="q4"
+                                    value="height"
+                                >
+
+                                Short routes never change elevation
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button
+                        class="button button-orange"
+                        type="submit"
+                    >
+                        Complete Quest 02
+                    </button>
+
+                    <div
+                        class="feedback"
+                        id="quizFeedback"
+                        aria-live="polite"
+                    ></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================
+         FOOTER
+         =================================================== -->
+
+    <footer class="site-footer">
+        <a
+            class="brand"
+            href="../index.html"
+        >
+            <span
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                GQ
+            </span>
+
+            <span class="brand-word">
+                GEO<span>QUEST</span>
+            </span>
+        </a>
+
+        <p>
+            Explore the world. Complete the challenge.
+        </p>
+
+        <a href="#briefing">
+            Back to top
+        </a>
+    </footer>
+
+    <!-- ===================================================
+         PRACTICE EXAMPLE DIALOG
+         =================================================== -->
+
+    <dialog
+        class="example-dialog"
+        id="exampleDialog"
+    >
+        <div class="dialog-header">
+            <div>
+                <p class="eyebrow">
+                    Field journal support
+                </p>
+
+                <h2 id="exampleDialogTitle">
+                    Unrelated practice example
+                </h2>
+            </div>
+
+            <button
+                class="dialog-close"
+                id="closeExampleButton"
+                type="button"
+                aria-label="Close practice example"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="notebook-page">
+            <h3>
+                Practice Mountain Rescue
+            </h3>
+
+            <div id="exampleContent">
+                The example will adapt to your selected
+                expedition level.
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===================================================
+         RESULTS AND GEOGOGO REWARD DIALOG
+         =================================================== -->
+
+    <dialog
+        class="results-dialog reward-dialog"
+        id="resultsDialog"
+    >
+        <div class="dialog-header">
+            <div>
+                <p class="eyebrow">
+                    Quest 02 complete
+                </p>
+
+                <h2>
+                    Expedition rescued
+                </h2>
+            </div>
+
+            <button
+                class="dialog-close"
+                id="closeResultsButton"
+                type="button"
+                aria-label="Close expedition results"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="results-hero">
+            <div class="results-altitude">
+                7,950 M
+
+                <span>
+                    Death Zone escaped
+                </span>
+            </div>
+
+            <h3>
+                Expedition Two is safe
+            </h3>
+
+            <p>
+                You used contour lines, elevation, weather,
+                oxygen and route evidence to guide the team
+                below 8,000 metres.
+            </p>
+
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span>Level</span>
+
+                    <strong id="resultLevel">
+                        Explorer
+                    </strong>
+                </div>
+
+                <div class="result-stat">
+                    <span>Route</span>
+
+                    <strong id="resultRoute">
+                        Western Traverse
+                    </strong>
+                </div>
+
+                <div class="result-stat">
+                    <span>Total attempts</span>
+
+                    <strong id="resultAttempts">
+                        0
+                    </strong>
+                </div>
+
+                <div class="result-stat">
+                    <span>Final elevation</span>
+
+                    <strong>
+                        7,950 m
+                    </strong>
+                </div>
+            </div>
+
+            <div class="result-rank">
+                <span>Expedition rank</span>
+
+                <strong id="resultRank">
+                    Death Zone Survivor
+                </strong>
+            </div>
+        </div>
+
+        <!-- ===============================================
+             GEOGOGO REWARD
+             =============================================== -->
+
+        <section
+            class="geogogo-reward"
+            id="geogogoReward"
+            aria-labelledby="geogogoRewardTitle"
+        >
+            <div class="reward-heading">
+                <div>
+                    <span>
+                        Expedition reward detected
+                    </span>
+
+                    <h3 id="geogogoRewardTitle">
+                        One GeoGogo recovered
+                    </h3>
+                </div>
+
+                <div class="reward-code">
+                    DZ02
+                </div>
+            </div>
+
+            <div
+                class="reward-pack"
+                id="rewardPack"
+            >
+                <div
+                    class="reward-energy"
+                    aria-hidden="true"
+                ></div>
+
+                <button
+                    class="reward-crate"
+                    id="rewardCrateButton"
+                    type="button"
+                    aria-label="Open the GeoGogo expedition chest"
+                >
+                    <img
+                        class="reward-crate-image"
+                        src="../images/rewards/reward-expedition-chest.png"
+                        alt=""
+                        draggable="false"
+                    >
+
+                    <span class="reward-crate-instruction">
+                        Click to open
+                    </span>
+                </button>
+            </div>
+
+            <div
+                class="reward-reveal hidden"
+                id="rewardReveal"
+            >
+                <div
+                    class="reward-burst"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="reward-character-stage">
+                    <div
+                        class="reward-character-glow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <img
+                        class="reward-character"
+                        id="rewardCharacter"
+                        src="../images/rewards/reward-death-zone-rescuer.png"
+                        alt="Death Zone Rescuer GeoGogo, a small skeleton mountaineer wearing high-altitude rescue equipment"
+                        draggable="false"
+                    >
+                </div>
+
+                <div class="reward-information">
+                    <span>
+                        GeoGogo unlocked
+                    </span>
+
+                    <h3>
+                        Death Zone Rescuer
+                    </h3>
+
+                    <p>
+                        This fearless high-altitude rescuer carries
+                        oxygen, climbing equipment and the knowledge
+                        needed to escape the Death Zone.
+                    </p>
+
+                    <div class="reward-traits">
+                        <span>Rescue</span>
+                        <span>Elevation</span>
+                        <span>Survival</span>
+                    </div>
+                </div>
+
+                <button
+                    class="button button-orange"
+                    id="claimGeoGogoButton"
+                    type="button"
+                >
+                    Add to my collection
+                </button>
+            </div>
+
+            <div
+                class="reward-owned-message hidden"
+                id="rewardOwnedMessage"
+                aria-live="polite"
+            >
+                <span aria-hidden="true">
+                    ✓
+                </span>
+
+                <div>
+                    <strong>
+                        Death Zone Rescuer collected
+                    </strong>
+
+                    <p>
+                        Your GeoGogo has been added to the collection
+                        cabinet on the GeoQuest homepage.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="dialog-actions">
+            <button
+                class="button button-outline"
+                id="reviewQuestButton"
+                type="button"
+            >
+                Review route
+            </button>
+
+            <a
+                class="button button-ice hidden"
+                id="viewGeoGogoCollectionButton"
+                href="../index.html#geogogo-collection"
+            >
+                View my collection
+            </a>
+
+            <a
+                class="button button-orange"
+                href="../index.html"
+            >
+                Return to GeoQuest
+            </a>
+        </div>
+    </dialog>
+
+    <script src="everest-death-zone.js"></script>
+</body>
+</html>

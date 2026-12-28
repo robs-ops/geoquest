@@ -1,0 +1,4271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="World in Motion is an interactive GeoQuest about Earth's layers, tectonic plates, earthquakes, volcanoes and tsunami safety."
+    >
+
+    <title>
+        World in Motion | GeoQuest
+    </title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="world-in-motion.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         AMBIENT BACKGROUND
+         ================================================== -->
+
+    <div
+        class="tectonic-ambient"
+        aria-hidden="true"
+    >
+
+        <div class="ambient-grid"></div>
+
+        <div class="ambient-fault fault-one"></div>
+
+        <div class="ambient-fault fault-two"></div>
+
+        <div class="ambient-glow"></div>
+
+        <div class="ambient-particles"></div>
+
+    </div>
+
+    <!-- ==================================================
+         SITE HEADER
+         ================================================== -->
+
+    <header class="mission-header">
+
+        <a
+            class="mission-brand"
+            href="../index.html"
+            aria-label="Return to the GeoQuest homepage"
+        >
+
+            <span class="brand-mark">
+                GQ
+            </span>
+
+            <span>
+
+                <strong>
+                    GeoQuest
+                </strong>
+
+                <small>
+                    World in Motion
+                </small>
+
+            </span>
+
+        </a>
+
+        <div class="header-mission-status">
+
+            <span
+                class="status-light"
+                aria-hidden="true"
+            ></span>
+
+            <span>
+                Tectonic activity detected
+            </span>
+
+        </div>
+
+        <a
+            class="header-exit"
+            href="../index.html"
+        >
+            Exit Quest
+        </a>
+
+    </header>
+
+    <!-- ==================================================
+         MISSION PROGRESS
+         ================================================== -->
+
+    <nav
+        class="mission-progress"
+        aria-label="Quest progress"
+    >
+
+        <button
+            class="progress-stage active"
+            type="button"
+            data-progress-target="mission-briefing"
+        >
+
+            <span>
+                00
+            </span>
+
+            <strong>
+                Briefing
+            </strong>
+
+        </button>
+
+        <button
+            class="progress-stage"
+            type="button"
+            data-progress-target="earth-core"
+            disabled
+        >
+
+            <span>
+                01
+            </span>
+
+            <strong>
+                Earth’s Core
+            </strong>
+
+        </button>
+
+        <button
+            class="progress-stage"
+            type="button"
+            data-progress-target="boundary-lab"
+            disabled
+        >
+
+            <span>
+                02
+            </span>
+
+            <strong>
+                Boundary Lab
+            </strong>
+
+        </button>
+
+        <button
+            class="progress-stage"
+            type="button"
+            data-progress-target="evidence-board"
+            disabled
+        >
+
+            <span>
+                03
+            </span>
+
+            <strong>
+                Evidence
+            </strong>
+
+        </button>
+
+        <button
+            class="progress-stage"
+            type="button"
+            data-progress-target="protect-island"
+            disabled
+        >
+
+            <span>
+                04
+            </span>
+
+            <strong>
+                Protect
+            </strong>
+
+        </button>
+
+        <button
+            class="progress-stage"
+            type="button"
+            data-progress-target="final-decision"
+            disabled
+        >
+
+            <span>
+                05
+            </span>
+
+            <strong>
+                Decision
+            </strong>
+
+        </button>
+
+        <div
+            class="mission-progress-line"
+            aria-hidden="true"
+        >
+
+            <i id="missionProgressFill"></i>
+
+        </div>
+
+    </nav>
+
+    <main>
+
+        <!-- ==================================================
+             HERO
+             ================================================== -->
+
+        <section
+            class="tectonic-hero"
+            id="mission-briefing"
+            data-stage="briefing"
+        >
+
+            <img
+                class="hero-background"
+                src="../images/world-in-motion-assets/tectonic-control-room-bg.png"
+                alt=""
+                draggable="false"
+            >
+
+            <div
+                class="hero-overlay"
+                aria-hidden="true"
+            ></div>
+
+            <div class="hero-content">
+
+                <div class="mission-alert">
+
+                    <span
+                        class="alert-pulse"
+                        aria-hidden="true"
+                    ></span>
+
+                    Quest 03 · Geological Emergency
+
+                </div>
+
+                <p class="hero-eyebrow">
+                    Plate Tectonics
+                </p>
+
+                <h1>
+
+                    <span>
+                        World in
+                    </span>
+
+                    Motion
+
+                </h1>
+
+                <p class="hero-introduction">
+                    Unusual seismic activity has been detected beneath
+                    a remote Pacific island. Investigate the evidence,
+                    understand the moving plates and protect the
+                    communities before conditions become more dangerous.
+                </p>
+
+                <div class="hero-tags">
+
+                    <span>
+                        Earthquakes
+                    </span>
+
+                    <span>
+                        Volcanoes
+                    </span>
+
+                    <span>
+                        Plate Boundaries
+                    </span>
+
+                    <span>
+                        Tsunami Safety
+                    </span>
+
+                </div>
+
+                <a
+                    class="primary-action"
+                    href="#choose-level"
+                >
+
+                    Enter Tectonic Control
+
+                    <span aria-hidden="true">
+                        ↓
+                    </span>
+
+                </a>
+
+            </div>
+
+            <aside class="hero-status-panel">
+
+                <div class="status-panel-heading">
+
+                    <div>
+
+                        <span>
+                            Island status
+                        </span>
+
+                        <strong>
+                            Te Motu Ahi
+                        </strong>
+
+                    </div>
+
+                    <div class="status-emergency">
+                        Elevated
+                    </div>
+
+                </div>
+
+                <div class="status-readings">
+
+                    <article>
+
+                        <span>
+                            Ground movement
+                        </span>
+
+                        <strong>
+                            Increasing
+                        </strong>
+
+                        <div class="reading-meter warning">
+
+                            <i style="width: 72%;"></i>
+
+                        </div>
+
+                    </article>
+
+                    <article>
+
+                        <span>
+                            Volcanic gas
+                        </span>
+
+                        <strong>
+                            Above normal
+                        </strong>
+
+                        <div class="reading-meter danger">
+
+                            <i style="width: 84%;"></i>
+
+                        </div>
+
+                    </article>
+
+                    <article>
+
+                        <span>
+                            Coastal status
+                        </span>
+
+                        <strong>
+                            Monitoring
+                        </strong>
+
+                        <div class="reading-meter">
+
+                            <i style="width: 56%;"></i>
+
+                        </div>
+
+                    </article>
+
+                    <article>
+
+                        <span>
+                            Communities
+                        </span>
+
+                        <strong>
+                            3 exposed
+                        </strong>
+
+                        <div class="reading-meter warning">
+
+                            <i style="width: 65%;"></i>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="pressure-display">
+
+                    <div>
+
+                        <span>
+                            Earth pressure
+                        </span>
+
+                        <strong id="heroPressureReading">
+                            18%
+                        </strong>
+
+                    </div>
+
+                    <div
+                        class="pressure-track"
+                        aria-hidden="true"
+                    >
+
+                        <i id="heroPressureBar"></i>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    <!-- ==================================================
+     CHOOSE LEARNING PATHWAY
+     ================================================== -->
+
+<section
+    class="quest-section level-section"
+    id="choose-level"
+>
+    <div class="content-width">
+
+        <div class="section-heading split-heading">
+
+            <div>
+                <p class="section-eyebrow">
+                    Choose your challenge
+                </p>
+
+                <h2>
+                    Select your investigation pathway
+                </h2>
+            </div>
+
+            <p>
+                Every pathway teaches the same important ideas.
+                Choose the level that gives you the right amount
+                of support and challenge.
+            </p>
+
+        </div>
+
+        <div
+            class="level-grid"
+            id="levelGrid"
+        >
+
+            <!-- GUIDED PATHWAY -->
+
+            <button
+                class="level-card guided-level-card"
+                type="button"
+                data-level="guided"
+                aria-pressed="false"
+            >
+                <span class="level-number">
+                    01
+                </span>
+
+                <span class="level-access">
+                    Extra support
+                </span>
+
+                <strong>
+                    Guided Explorer
+                </strong>
+
+                <p>
+                    Short instructions, picture clues and helpful
+                    hints at every stage.
+                </p>
+
+                <span class="pathway-year-band">
+                    Working around Years 4–5
+                </span>
+
+                <span class="level-details">
+
+                    <span>
+                        Simple words
+                    </span>
+
+                    <span>
+                        Fewer choices
+                    </span>
+
+                    <span>
+                        Picture clues
+                    </span>
+
+                    <span>
+                        Immediate hints
+                    </span>
+
+                    <span>
+                        Very little writing
+                    </span>
+
+                </span>
+
+                <span class="level-select">
+                    Choose Guided Explorer
+                </span>
+            </button>
+
+            <!-- FIELD PATHWAY -->
+
+            <button
+                class="level-card recommended explorer-level-card"
+                type="button"
+                data-level="explorer"
+                aria-pressed="false"
+            >
+                <span class="recommended-label">
+                    Recommended
+                </span>
+
+                <span class="level-number">
+                    02
+                </span>
+
+                <span class="level-access">
+                    Standard challenge
+                </span>
+
+                <strong>
+                    Field Investigator
+                </strong>
+
+                <p>
+                    Investigate the full mission using evidence,
+                    geographical vocabulary and short explanations.
+                </p>
+
+                <span class="pathway-year-band">
+                    Working around Years 6–7
+                </span>
+
+                <span class="level-details">
+
+                    <span>
+                        Full activities
+                    </span>
+
+                    <span>
+                        Geography vocabulary
+                    </span>
+
+                    <span>
+                        Five evidence reports
+                    </span>
+
+                    <span>
+                        Some hints
+                    </span>
+
+                    <span>
+                        Short explanations
+                    </span>
+
+                </span>
+
+                <span class="level-select">
+                    Choose Field Investigator
+                </span>
+            </button>
+
+            <!-- EXPERT PATHWAY -->
+
+            <button
+                class="level-card expert-level-card"
+                type="button"
+                data-level="expert"
+                aria-pressed="false"
+            >
+                <span class="level-number">
+                    03
+                </span>
+
+                <span class="level-access">
+                    Advanced challenge
+                </span>
+
+                <strong>
+                    Tectonic Expert
+                </strong>
+
+                <p>
+                    Analyse every report, connect multiple hazards
+                    and justify important emergency decisions.
+                </p>
+
+                <span class="pathway-year-band">
+                    Working around Years 8–9
+                </span>
+
+                <span class="level-details">
+
+                    <span>
+                        Technical vocabulary
+                    </span>
+
+                    <span>
+                        Limited hints
+                    </span>
+
+                    <span>
+                        All evidence required
+                    </span>
+
+                    <span>
+                        Independent decisions
+                    </span>
+
+                    <span>
+                        Written justification
+                    </span>
+
+                </span>
+
+                <span class="level-select">
+                    Choose Tectonic Expert
+                </span>
+            </button>
+
+        </div>
+
+        <div
+            class="level-feedback"
+            id="levelFeedback"
+            aria-live="polite"
+        >
+            Select the pathway that gives you the right amount
+            of support and challenge.
+        </div>
+
+        <!-- LEARNING MISSION -->
+
+        <section
+            class="learning-mission-panel"
+            id="learningMissionPanel"
+            aria-live="polite"
+        >
+            <div class="learning-mission-header">
+
+                <div>
+                    <p class="section-eyebrow">
+                        Curriculum connection
+                    </p>
+
+                    <h2>
+                        Your learning mission
+                    </h2>
+                </div>
+
+                <span
+                    class="selected-pathway-badge"
+                    id="selectedPathwayBadge"
+                >
+                    Choose a pathway
+                </span>
+
+            </div>
+
+            <div class="curriculum-focus-panel">
+
+                <span>
+                    Curriculum focus
+                </span>
+
+                <strong>
+                    Science: Planet Earth and Beyond
+                </strong>
+
+                <p>
+                    Earth systems, tectonic plate movement,
+                    natural hazards, evidence and community safety.
+                </p>
+
+            </div>
+
+            <div class="learning-mission-grid">
+
+                <article class="learning-mission-card objective-card">
+
+                    <span class="learning-card-label">
+                        We are learning to
+                    </span>
+
+                    <p id="pathwayLearningObjective">
+                        Understand how moving tectonic plates can
+                        change Earth and create natural hazards.
+                    </p>
+
+                </article>
+
+                <article class="learning-mission-card success-card">
+
+                    <span class="learning-card-label">
+                        I will be successful when I can
+                    </span>
+
+                    <ul id="pathwaySuccessCriteria">
+                        <li>
+                            identify Earth’s main layers
+                        </li>
+
+                        <li>
+                            recognise how tectonic plates move
+                        </li>
+
+                        <li>
+                            connect plate movement to natural hazards
+                        </li>
+
+                        <li>
+                            choose actions that protect communities
+                        </li>
+                    </ul>
+
+                </article>
+
+                <article class="learning-mission-card vocabulary-card">
+
+                    <span class="learning-card-label">
+                        Key words
+                    </span>
+
+                    <div
+                        class="pathway-vocabulary-list"
+                        id="pathwayVocabularyList"
+                    >
+                        <span>crust</span>
+                        <span>mantle</span>
+                        <span>tectonic plate</span>
+                        <span>earthquake</span>
+                        <span>volcano</span>
+                    </div>
+
+                </article>
+
+                <article class="learning-mission-card evidence-card">
+
+                    <span class="learning-card-label">
+                        Evidence of learning
+                    </span>
+
+                    <p id="pathwayEvidenceOfLearning">
+                        Complete the interactive investigation and
+                        record your final geological report.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <details class="teacher-curriculum-details">
+
+                <summary>
+                    Teacher curriculum information
+                </summary>
+
+                <div class="teacher-curriculum-content">
+
+                    <div>
+                        <strong>
+                            Primary learning area
+                        </strong>
+
+                        <p>
+                            Science, Planet Earth and Beyond:
+                            investigating Earth systems, tectonic
+                            processes and natural hazards.
+                        </p>
+                    </div>
+
+                    <div>
+                        <strong>
+                            Supporting geography skills
+                        </strong>
+
+                        <p>
+                            Interpreting visual information, examining
+                            evidence, recognising relationships between
+                            people and environments, and recommending
+                            responses that protect communities.
+                        </p>
+                    </div>
+
+                    <div>
+                        <strong>
+                            Assessment evidence
+                        </strong>
+
+                        <p>
+                            Earth-layer activity, boundary
+                            classification, field-report analysis,
+                            emergency planning, final decision and
+                            completed geological report.
+                        </p>
+                    </div>
+
+                </div>
+
+            </details>
+
+        </section>
+
+        <button
+            class="primary-action centred-action"
+            id="confirmLevelButton"
+            type="button"
+            disabled
+        >
+            Confirm pathway
+        </button>
+
+    </div>
+</section>
+
+        <!-- ==================================================
+             KNOW BEFORE YOU GO
+             ================================================== -->
+
+        <section
+            class="quest-section knowledge-section locked-section"
+            id="knowledge-briefing"
+        >
+
+            <div class="content-width">
+
+                <div class="section-heading">
+
+                    <p class="section-eyebrow">
+                        Know before you go
+                    </p>
+
+                    <h2>
+                        The ground is not standing still
+                    </h2>
+
+                    <p>
+                        Earth’s surface is divided into enormous moving
+                        sections called tectonic plates. Their movement
+                        creates many of the world’s mountains,
+                        earthquakes, volcanoes and ocean trenches.
+                    </p>
+
+                </div>
+
+                <div class="knowledge-grid">
+
+                    <article class="knowledge-card">
+
+                        <span class="knowledge-icon">
+                            01
+                        </span>
+
+                        <h3>
+                            Earth has layers
+                        </h3>
+
+                        <p>
+                            The crust sits above the thick mantle. At
+                            Earth’s centre are the liquid outer core
+                            and solid inner core.
+                        </p>
+
+                    </article>
+
+                    <article class="knowledge-card">
+
+                        <span class="knowledge-icon">
+                            02
+                        </span>
+
+                        <h3>
+                            Plates move slowly
+                        </h3>
+
+                        <p>
+                            Tectonic plates normally move only a few
+                            centimetres each year, but stress can build
+                            where their edges meet.
+                        </p>
+
+                    </article>
+
+                    <article class="knowledge-card">
+
+                        <span class="knowledge-icon">
+                            03
+                        </span>
+
+                        <h3>
+                            Boundaries create hazards
+                        </h3>
+
+                        <p>
+                            Plates may collide, move apart or slide
+                            sideways. Each movement creates different
+                            landforms and hazards.
+                        </p>
+
+                    </article>
+
+                    <article class="knowledge-card mātauranga-card">
+
+                        <span class="knowledge-icon">
+                            04
+                        </span>
+
+                        <h3>
+                            Rūaumoko
+                        </h3>
+
+                        <p>
+                            In mātauranga Māori, Rūaumoko is associated
+                            with earthquakes, volcanoes and movements
+                            beneath the whenua.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="mission-objectives">
+
+                    <div>
+
+                        <span>
+                            Mission objectives
+                        </span>
+
+                        <h3>
+                            What you must accomplish
+                        </h3>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            Reconstruct Earth’s internal layers.
+                        </li>
+
+                        <li>
+                            Test three types of plate boundary.
+                        </li>
+
+                        <li>
+                            Investigate geological evidence.
+                        </li>
+
+                        <li>
+                            Protect exposed island communities.
+                        </li>
+
+                        <li>
+                            Justify a final emergency decision.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <button
+                    class="primary-action centred-action"
+                    id="beginCoreMissionButton"
+                    type="button"
+                >
+                    Begin Stage 01
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             STAGE 01: EARTH'S INTERIOR
+             ================================================== -->
+
+        <section
+            class="quest-section stage-section locked-section"
+            id="earth-core"
+            data-stage="earth-core"
+        >
+
+            <div class="content-width">
+
+                <div class="stage-heading">
+
+                    <div class="stage-identifier">
+
+                        <span>
+                            Stage
+                        </span>
+
+                        <strong>
+                            01
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            Journey to Earth’s core
+                        </p>
+
+                        <h2>
+                            Reconstruct the planet
+                        </h2>
+
+                        <p>
+                            Examine each illustrated geological specimen.
+                            Drag it onto the region of Earth where it
+                            belongs. The specimen order is randomised
+                            every time the quest begins.
+                        </p>
+
+                    </div>
+
+                    <div class="stage-status">
+
+                        <span>
+                            Layers installed
+                        </span>
+
+                        <strong id="layerProgressCount">
+                            0 / 4
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="task-instruction-panel">
+
+                    <span aria-hidden="true">
+                        ↔
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Drag or select an image
+                        </strong>
+
+                        <p>
+                            Drag a geological specimen onto the matching
+                            part of Earth. You can also select a specimen
+                            and then click the matching region.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="earth-lab-layout">
+
+                    <!-- EARTH PUZZLE -->
+
+                    <div class="earth-puzzle-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <span>
+                                    Geological scanner
+                                </span>
+
+                                <h3>
+                                    Earth cross-section
+                                </h3>
+
+                            </div>
+
+                            <div class="scanner-status">
+
+                                <span
+                                    aria-hidden="true"
+                                ></span>
+
+                                Scanner active
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="earth-puzzle"
+                            id="earthPuzzle"
+                        >
+
+                            <div
+                                class="earth-scan-ring"
+                                aria-hidden="true"
+                            ></div>
+
+                            <img
+                                class="earth-cutaway-image"
+                                src="../images/world-in-motion-assets/earth-cutaway-base.png"
+                                alt="A cutaway Earth showing four internal regions without labels"
+                                draggable="false"
+                            >
+
+                            <!-- CRUST DROP REGION -->
+
+                            <button
+                                class="earth-drop-region crust-region"
+                                type="button"
+                                data-layer-drop="crust"
+                                aria-label="Select the thin outer region of Earth"
+                            >
+
+                                <span>
+                                    Outer region
+                                </span>
+
+                            </button>
+
+                            <!-- MANTLE DROP REGION -->
+
+                            <button
+                                class="earth-drop-region mantle-region"
+                                type="button"
+                                data-layer-drop="mantle"
+                                aria-label="Select the thick rocky region beneath the crust"
+                            >
+
+                                <span>
+                                    Thick rocky region
+                                </span>
+
+                            </button>
+
+                            <!-- OUTER CORE DROP REGION -->
+
+                            <button
+                                class="earth-drop-region outer-core-region"
+                                type="button"
+                                data-layer-drop="outer-core"
+                                aria-label="Select the liquid metallic region surrounding Earth's centre"
+                            >
+
+                                <span>
+                                    Liquid centre region
+                                </span>
+
+                            </button>
+
+                            <!-- INNER CORE DROP REGION -->
+
+                            <button
+                                class="earth-drop-region inner-core-region"
+                                type="button"
+                                data-layer-drop="inner-core"
+                                aria-label="Select the solid region at the centre of Earth"
+                            >
+
+                                <span>
+                                    Central region
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="earth-legend hidden" id="earthLegend">
+
+                            <span class="legend-crust">
+                                Crust
+                            </span>
+
+                            <span class="legend-mantle">
+                                Mantle
+                            </span>
+
+                            <span class="legend-outer">
+                                Outer core
+                            </span>
+
+                            <span class="legend-inner">
+                                Inner core
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DRAGGABLE LAYER BANK -->
+
+                    <aside class="layer-bank-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <span>
+                                    Recovered specimens
+                                </span>
+
+                                <h3>
+                                    Layer image bank
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="layer-card-bank"
+                            id="layerCardBank"
+                        >
+
+                            <!-- CRUST -->
+
+                            <button
+                                class="layer-card"
+                                type="button"
+                                draggable="true"
+                                data-layer-card="crust"
+                                aria-label="Select crust specimen"
+                            >
+
+                                <span class="specimen-code">
+                                    Specimen
+                                </span>
+
+                                <div class="layer-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/earth-layer-crust.png"
+                                        alt="A thin curved rocky layer with land and ocean above it"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <span class="specimen-name hidden">
+                                    Crust
+                                </span>
+
+                            </button>
+
+                            <!-- MANTLE -->
+
+                            <button
+                                class="layer-card"
+                                type="button"
+                                draggable="true"
+                                data-layer-card="mantle"
+                                aria-label="Select mantle specimen"
+                            >
+
+                                <span class="specimen-code">
+                                    Specimen
+                                </span>
+
+                                <div class="layer-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/earth-layer-mantle.png"
+                                        alt="A thick curved section of hot slowly moving rock"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <span class="specimen-name hidden">
+                                    Mantle
+                                </span>
+
+                            </button>
+
+                            <!-- OUTER CORE -->
+
+                            <button
+                                class="layer-card"
+                                type="button"
+                                draggable="true"
+                                data-layer-card="outer-core"
+                                aria-label="Select outer core specimen"
+                            >
+
+                                <span class="specimen-code">
+                                    Specimen
+                                </span>
+
+                                <div class="layer-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/earth-layer-outer-core.png"
+                                        alt="A hollow ring of glowing molten metal"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <span class="specimen-name hidden">
+                                    Outer core
+                                </span>
+
+                            </button>
+
+                            <!-- INNER CORE -->
+
+                            <button
+                                class="layer-card"
+                                type="button"
+                                draggable="true"
+                                data-layer-card="inner-core"
+                                aria-label="Select inner core specimen"
+                            >
+
+                                <span class="specimen-code">
+                                    Specimen
+                                </span>
+
+                                <div class="layer-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/earth-layer-inner-core.png"
+                                        alt="A compact solid sphere of compressed glowing metal"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <span class="specimen-name hidden">
+                                    Inner core
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="task-feedback"
+                            id="layerFeedback"
+                            aria-live="polite"
+                        >
+                            Select a specimen to begin reconstructing Earth.
+                        </div>
+
+                        <button
+                            class="secondary-action full-width"
+                            id="resetLayersButton"
+                            type="button"
+                        >
+                            Reset specimens
+                        </button>
+
+                    </aside>
+
+                </div>
+
+                <!-- DISCOVERED LAYER FACTS -->
+
+                <div
+                    class="layer-discovery-grid"
+                    id="layerDiscoveryGrid"
+                >
+
+                    <article
+                        class="layer-discovery locked"
+                        data-layer-discovery="crust"
+                    >
+
+                        <span>
+                            01
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Crust
+                            </h3>
+
+                            <p>
+                                Earth’s thin solid outer layer. It
+                                includes both continental and oceanic
+                                crust.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article
+                        class="layer-discovery locked"
+                        data-layer-discovery="mantle"
+                    >
+
+                        <span>
+                            02
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Mantle
+                            </h3>
+
+                            <p>
+                                A very thick layer of hot rock that
+                                moves extremely slowly over geological
+                                time.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article
+                        class="layer-discovery locked"
+                        data-layer-discovery="outer-core"
+                    >
+
+                        <span>
+                            03
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Outer core
+                            </h3>
+
+                            <p>
+                                A liquid layer made mainly from molten
+                                iron and nickel.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article
+                        class="layer-discovery locked"
+                        data-layer-discovery="inner-core"
+                    >
+
+                        <span>
+                            04
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Inner core
+                            </h3>
+
+                            <p>
+                                A dense solid centre made mainly from
+                                iron and nickel under enormous pressure.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="stage-completion-panel">
+
+                    <div>
+
+                        <span>
+                            Stage 01 clearance
+                        </span>
+
+                        <strong>
+                            Install all four layers to continue.
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="primary-action"
+                        id="completeLayerStageButton"
+                        type="button"
+                        disabled
+                    >
+                        Enter Boundary Lab
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+                <!-- ==================================================
+             STAGE 02: PLATE BOUNDARY LAB
+             ================================================== -->
+
+        <section
+            class="quest-section stage-section locked-section"
+            id="boundary-lab"
+            data-stage="boundary-lab"
+        >
+
+            <div class="content-width">
+
+                <div class="stage-heading">
+
+                    <div class="stage-identifier">
+
+                        <span>
+                            Stage
+                        </span>
+
+                        <strong>
+                            02
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            Plate boundary laboratory
+                        </p>
+
+                        <h2>
+                            Make the planet move
+                        </h2>
+
+                        <p>
+                            Select a plate movement and run the
+                            simulation. Watch what happens at the
+                            boundary, then match the movement with its
+                            correct geological result.
+                        </p>
+
+                    </div>
+
+                    <div class="stage-status">
+
+                        <span>
+                            Tests completed
+                        </span>
+
+                        <strong id="boundaryProgressCount">
+                            0 / 3
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="task-instruction-panel">
+
+                    <span aria-hidden="true">
+                        ⇆
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Test all three movements
+                        </strong>
+
+                        <p>
+                            Choose an experiment, run the plate
+                            animation and study the result image. The
+                            experiment order is randomised.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="boundary-lab-layout">
+
+                    <!-- EXPERIMENT CONTROLS -->
+
+                    <aside class="boundary-control-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <span>
+                                    Movement controls
+                                </span>
+
+                                <h3>
+                                    Select an experiment
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="movement-control-bank"
+                            id="movementControlBank"
+                        >
+
+                            <button
+                                class="movement-control"
+                                type="button"
+                                data-boundary-control="convergent"
+                            >
+
+                                <span class="movement-arrows">
+                                    → ←
+                                </span>
+
+                                <strong>
+                                    Move together
+                                </strong>
+
+                                <small>
+                                    Experiment A
+                                </small>
+
+                            </button>
+
+                            <button
+                                class="movement-control"
+                                type="button"
+                                data-boundary-control="divergent"
+                            >
+
+                                <span class="movement-arrows">
+                                    ← →
+                                </span>
+
+                                <strong>
+                                    Move apart
+                                </strong>
+
+                                <small>
+                                    Experiment B
+                                </small>
+
+                            </button>
+
+                            <button
+                                class="movement-control"
+                                type="button"
+                                data-boundary-control="transform"
+                            >
+
+                                <span class="movement-arrows split-arrows">
+                                    ↑ ↓
+                                </span>
+
+                                <strong>
+                                    Slide sideways
+                                </strong>
+
+                                <small>
+                                    Experiment C
+                                </small>
+
+                            </button>
+
+                        </div>
+
+                        <div class="selected-experiment">
+
+                            <span>
+                                Selected movement
+                            </span>
+
+                            <strong id="selectedMovementName">
+                                None selected
+                            </strong>
+
+                        </div>
+
+                        <button
+                            class="primary-action full-width"
+                            id="runBoundarySimulationButton"
+                            type="button"
+                            disabled
+                        >
+                            Run plate simulation
+                        </button>
+
+                        <div
+                            class="task-feedback"
+                            id="boundaryFeedback"
+                            aria-live="polite"
+                        >
+                            Select a movement to activate the laboratory.
+                        </div>
+
+                    </aside>
+
+                    <!-- ANIMATED SIMULATOR -->
+
+                    <div class="boundary-simulator-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <span>
+                                    Live geological model
+                                </span>
+
+                                <h3 id="simulationHeading">
+                                    Boundary awaiting input
+                                </h3>
+
+                            </div>
+
+                            <div class="simulation-status">
+
+                                <span
+                                    class="simulation-status-light"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <strong id="simulationStatusText">
+                                    Standby
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="boundary-simulator"
+                            id="boundarySimulator"
+                            data-simulation=""
+                        >
+
+                            <div
+                                class="simulator-grid"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="simulator-pressure-glow"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div class="simulation-plate-zone">
+
+                                <img
+                                    class="simulation-plate plate-left"
+                                    id="simulationPlateLeft"
+                                    src="../images/world-in-motion-assets/plate-oceanic.png"
+                                    alt=""
+                                    draggable="false"
+                                >
+
+                                <img
+                                    class="simulation-plate plate-right"
+                                    id="simulationPlateRight"
+                                    src="../images/world-in-motion-assets/plate-continental.png"
+                                    alt=""
+                                    draggable="false"
+                                >
+
+                                <div
+                                    class="boundary-energy-line"
+                                    aria-hidden="true"
+                                ></div>
+
+                                <div
+                                    class="boundary-earthquake-pulses"
+                                    aria-hidden="true"
+                                >
+
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+
+                                </div>
+
+                            </div>
+
+                            <div
+                                class="simulation-placeholder"
+                                id="simulationPlaceholder"
+                            >
+
+                                <span aria-hidden="true">
+                                    ◉
+                                </span>
+
+                                <strong>
+                                    Geological model offline
+                                </strong>
+
+                                <p>
+                                    Choose a plate movement and run the
+                                    simulation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="boundary-result-display hidden"
+                            id="boundaryResultDisplay"
+                        >
+
+                            <img
+                                id="boundaryResultImage"
+                                src=""
+                                alt=""
+                                draggable="false"
+                            >
+
+                            <div>
+
+                                <span>
+                                    Simulation result
+                                </span>
+
+                                <h3 id="boundaryResultTitle">
+                                    Result
+                                </h3>
+
+                                <p id="boundaryResultExplanation">
+                                    Complete an experiment to reveal
+                                    its result.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BOUNDARY ANALYSIS -->
+
+                <div class="boundary-analysis-section">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <span>
+                                Geological analysis
+                            </span>
+
+                            <h3>
+                                Match each boundary
+                            </h3>
+
+                        </div>
+
+                        <p>
+                            Dropdown answers are shuffled when the page
+                            loads.
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="boundary-analysis-grid"
+                        id="boundaryAnalysisGrid"
+                    >
+
+                        <!-- CONVERGENT ANALYSIS -->
+
+                        <article
+                            class="boundary-analysis-card locked"
+                            data-boundary-analysis="convergent"
+                        >
+
+                            <div class="analysis-image">
+
+                                <img
+                                    src="../images/world-in-motion-assets/boundary-result-convergent.png"
+                                    alt="Oceanic crust descending beneath continental crust"
+                                    draggable="false"
+                                >
+
+                                <span>
+                                    Experiment
+                                </span>
+
+                            </div>
+
+                            <div class="analysis-content">
+
+                                <h3>
+                                    Identify this boundary
+                                </h3>
+
+                                <label>
+                                    Boundary type
+
+                                    <select
+                                        data-boundary-answer="convergent"
+                                        data-answer-type="name"
+                                        disabled
+                                    >
+
+                                        <option value="">
+                                            Choose a boundary
+                                        </option>
+
+                                        <option value="transform">
+                                            Transform
+                                        </option>
+
+                                        <option value="convergent">
+                                            Convergent
+                                        </option>
+
+                                        <option value="divergent">
+                                            Divergent
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                                <label>
+                                    Most likely result
+
+                                    <select
+                                        data-boundary-answer="convergent"
+                                        data-answer-type="result"
+                                        disabled
+                                    >
+
+                                        <option value="">
+                                            Choose a result
+                                        </option>
+
+                                        <option value="new-crust">
+                                            New crust and a mid-ocean ridge
+                                        </option>
+
+                                        <option value="trench-volcano">
+                                            A trench, earthquakes and volcanoes
+                                        </option>
+
+                                        <option value="fault-earthquake">
+                                            A fault and shallow earthquakes
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                            </div>
+
+                        </article>
+
+                        <!-- DIVERGENT ANALYSIS -->
+
+                        <article
+                            class="boundary-analysis-card locked"
+                            data-boundary-analysis="divergent"
+                        >
+
+                            <div class="analysis-image">
+
+                                <img
+                                    src="../images/world-in-motion-assets/boundary-result-divergent.png"
+                                    alt="Two oceanic plates separating as magma rises between them"
+                                    draggable="false"
+                                >
+
+                                <span>
+                                    Experiment
+                                </span>
+
+                            </div>
+
+                            <div class="analysis-content">
+
+                                <h3>
+                                    Identify this boundary
+                                </h3>
+
+                                <label>
+                                    Boundary type
+
+                                    <select
+                                        data-boundary-answer="divergent"
+                                        data-answer-type="name"
+                                        disabled
+                                    >
+
+                                        <option value="">
+                                            Choose a boundary
+                                        </option>
+
+                                        <option value="convergent">
+                                            Convergent
+                                        </option>
+
+                                        <option value="divergent">
+                                            Divergent
+                                        </option>
+
+                                        <option value="transform">
+                                            Transform
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                                <label>
+                                    Most likely result
+
+                                    <select
+                                        data-boundary-answer="divergent"
+                                        data-answer-type="result"
+                                        disabled
+                                    >
+
+                                        <option value="">
+                                            Choose a result
+                                        </option>
+
+                                        <option value="fault-earthquake">
+                                            A fault and shallow earthquakes
+                                        </option>
+
+                                        <option value="trench-volcano">
+                                            A trench, earthquakes and volcanoes
+                                        </option>
+
+                                        <option value="new-crust">
+                                            New crust and a mid-ocean ridge
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                            </div>
+
+                        </article>
+
+                        <!-- TRANSFORM ANALYSIS -->
+
+                        <article
+                            class="boundary-analysis-card locked"
+                            data-boundary-analysis="transform"
+                        >
+
+                            <div class="analysis-image">
+
+                                <img
+                                    src="../images/world-in-motion-assets/boundary-result-transform.png"
+                                    alt="Two crustal blocks offset sideways along a fault"
+                                    draggable="false"
+                                >
+
+                                <span>
+                                    Experiment
+                                </span>
+
+                            </div>
+
+                            <div class="analysis-content">
+
+                                <h3>
+                                    Identify this boundary
+                                </h3>
+
+                                <label>
+                                    Boundary type
+
+                                    <select
+                                        data-boundary-answer="transform"
+                                        data-answer-type="name"
+                                        disabled
+                                    >
+
+                                        <option value="">
+                                            Choose a boundary
+                                        </option>
+
+                                        <option value="divergent">
+                                            Divergent
+                                        </option>
+
+                                        <option value="transform">
+                                            Transform
+                                        </option>
+
+                                        <option value="convergent">
+                                            Convergent
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                                <label>
+                                    Most likely result
+
+                                    <select
+                                        data-boundary-answer="transform"
+                                        data-answer-type="result"
+                                        disabled
+                                    >
+
+                                        <option value="">
+                                            Choose a result
+                                        </option>
+
+                                        <option value="trench-volcano">
+                                            A trench, earthquakes and volcanoes
+                                        </option>
+
+                                        <option value="fault-earthquake">
+                                            A fault and shallow earthquakes
+                                        </option>
+
+                                        <option value="new-crust">
+                                            New crust and a mid-ocean ridge
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <button
+                        class="primary-action centred-action"
+                        id="checkBoundaryAnswersButton"
+                        type="button"
+                        disabled
+                    >
+                        Check boundary analysis
+                    </button>
+
+                    <div
+                        class="task-feedback centred-feedback"
+                        id="boundaryAnswerFeedback"
+                        aria-live="polite"
+                    >
+                        Complete all three experiments before checking
+                        your analysis.
+                    </div>
+
+                </div>
+
+                <div class="stage-completion-panel">
+
+                    <div>
+
+                        <span>
+                            Stage 02 clearance
+                        </span>
+
+                        <strong>
+                            Complete every simulation and correctly
+                            identify all three boundaries.
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="primary-action"
+                        id="completeBoundaryStageButton"
+                        type="button"
+                        disabled
+                    >
+                        Open Evidence Board
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             STAGE 03: SEISMIC EVIDENCE BOARD
+             ================================================== -->
+
+        <section
+            class="quest-section stage-section evidence-section locked-section"
+            id="evidence-board"
+            data-stage="evidence-board"
+        >
+
+            <div class="content-width">
+
+                <div class="stage-heading">
+
+                    <div class="stage-identifier">
+
+                        <span>
+                            Stage
+                        </span>
+
+                        <strong>
+                            03
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            Seismic evidence board
+                        </p>
+
+                        <h2>
+                            Investigate the warning signs
+                        </h2>
+
+                        <p>
+                            Examine field observations from across
+                            Te Motu Ahi. Decide what each piece of
+                            evidence suggests before adding it to your
+                            geological case file.
+                        </p>
+
+                    </div>
+
+                    <div class="stage-status">
+
+                        <span>
+                            Evidence collected
+                        </span>
+
+                        <strong id="evidenceProgressCount">
+                            0 / 5
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="task-instruction-panel danger-instruction">
+
+                    <span aria-hidden="true">
+                        !
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Do not guess from one clue
+                        </strong>
+
+                        <p>
+                            Geological hazards are connected. Compare
+                            several observations before selecting your
+                            final hazard assessment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="evidence-investigation-layout">
+
+                    <!-- EVIDENCE IMAGE GRID -->
+
+                    <div class="evidence-board-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <span>
+                                    Incoming field reports
+                                </span>
+
+                                <h3>
+                                    Select evidence to investigate
+                                </h3>
+
+                            </div>
+
+                            <div class="scanner-status">
+
+                                <span
+                                    aria-hidden="true"
+                                ></span>
+
+                                Live reports
+
+                            </div>
+
+                                                    </div>
+
+                        <div
+                            class="evidence-card-grid"
+                            id="evidenceCardGrid"
+                        >
+
+                            <!-- SEISMOGRAPH EVIDENCE -->
+
+                            <button
+                                class="evidence-card"
+                                type="button"
+                                data-evidence="seismograph"
+                            >
+
+                                <span class="evidence-code">
+                                    Report 01
+                                </span>
+
+                                <div class="evidence-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/evidence-seismograph.png"
+                                        alt="A geological monitor displaying a strong earthquake waveform"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <div class="evidence-card-label">
+
+                                    <span>
+                                        Seismic station
+                                    </span>
+
+                                    <strong>
+                                        Ground movement
+                                    </strong>
+
+                                </div>
+
+                                <span class="evidence-status">
+                                    Investigate
+                                </span>
+
+                            </button>
+
+                            <!-- CRACKED ROAD EVIDENCE -->
+
+                            <button
+                                class="evidence-card"
+                                type="button"
+                                data-evidence="cracked-road"
+                            >
+
+                                <span class="evidence-code">
+                                    Report 02
+                                </span>
+
+                                <div class="evidence-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/evidence-cracked-road.png"
+                                        alt="A road displaced sideways by a fresh fault rupture"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <div class="evidence-card-label">
+
+                                    <span>
+                                        Central highway
+                                    </span>
+
+                                    <strong>
+                                        Surface damage
+                                    </strong>
+
+                                </div>
+
+                                <span class="evidence-status">
+                                    Investigate
+                                </span>
+
+                            </button>
+
+                            <!-- VOLCANIC GAS EVIDENCE -->
+
+                            <button
+                                class="evidence-card"
+                                type="button"
+                                data-evidence="volcanic-gas"
+                            >
+
+                                <span class="evidence-code">
+                                    Report 03
+                                </span>
+
+                                <div class="evidence-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/evidence-volcanic-gas.png"
+                                        alt="A monitoring device recording gas escaping from a restless volcano"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <div class="evidence-card-label">
+
+                                    <span>
+                                        Summit station
+                                    </span>
+
+                                    <strong>
+                                        Volcanic gas
+                                    </strong>
+
+                                </div>
+
+                                <span class="evidence-status">
+                                    Investigate
+                                </span>
+
+                            </button>
+
+                            <!-- RETREATING SEA EVIDENCE -->
+
+                            <button
+                                class="evidence-card"
+                                type="button"
+                                data-evidence="retreating-sea"
+                            >
+
+                                <span class="evidence-code">
+                                    Report 04
+                                </span>
+
+                                <div class="evidence-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/evidence-retreating-sea.png"
+                                        alt="A harbour where the sea has suddenly withdrawn and exposed the seabed"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <div class="evidence-card-label">
+
+                                    <span>
+                                        Coastal harbour
+                                    </span>
+
+                                    <strong>
+                                        Sea withdrawal
+                                    </strong>
+
+                                </div>
+
+                                <span class="evidence-status">
+                                    Investigate
+                                </span>
+
+                            </button>
+
+                            <!-- PLATE MAP EVIDENCE -->
+
+                            <button
+                                class="evidence-card"
+                                type="button"
+                                data-evidence="plate-map"
+                            >
+
+                                <span class="evidence-code">
+                                    Report 05
+                                </span>
+
+                                <div class="evidence-image-shell">
+
+                                    <img
+                                        src="../images/world-in-motion-assets/evidence-plate-map.png"
+                                        alt="A geological survey map showing the island beside a subduction boundary"
+                                        draggable="false"
+                                    >
+
+                                </div>
+
+                                <div class="evidence-card-label">
+
+                                    <span>
+                                        Regional survey
+                                    </span>
+
+                                    <strong>
+                                        Plate map
+                                    </strong>
+
+                                </div>
+
+                                <span class="evidence-status">
+                                    Investigate
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ACTIVE EVIDENCE ANALYSIS -->
+
+                    <aside
+                        class="evidence-analysis-panel"
+                        id="evidenceAnalysisPanel"
+                    >
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <span>
+                                    Evidence terminal
+                                </span>
+
+                                <h3>
+                                    Field report analysis
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <!-- EMPTY TERMINAL -->
+
+                        <div
+                            class="evidence-empty-state"
+                            id="evidenceEmptyState"
+                        >
+
+                            <span aria-hidden="true">
+                                ◈
+                            </span>
+
+                            <strong>
+                                No report selected
+                            </strong>
+
+                            <p>
+                                Select an evidence image to open its
+                                observation report.
+                            </p>
+
+                        </div>
+
+                        <!-- ACTIVE REPORT -->
+
+                        <div
+                            class="active-evidence hidden"
+                            id="activeEvidence"
+                        >
+
+                            <div class="active-evidence-image">
+
+                                <img
+                                    id="activeEvidenceImage"
+                                    src=""
+                                    alt=""
+                                    draggable="false"
+                                >
+
+                            </div>
+
+                            <div class="active-evidence-heading">
+
+                                <span id="activeEvidenceLocation">
+                                    Field location
+                                </span>
+
+                                <h3 id="activeEvidenceTitle">
+                                    Evidence title
+                                </h3>
+
+                            </div>
+
+                            <div class="observation-report">
+
+                                <span>
+                                    Recorded observation
+                                </span>
+
+                                <p id="activeEvidenceObservation">
+                                    Select a report to view its recorded
+                                    observation.
+                                </p>
+
+                            </div>
+
+                            <fieldset class="evidence-question">
+
+                                <legend>
+                                    What does this evidence suggest?
+                                </legend>
+
+                                <div
+                                    class="evidence-option-list"
+                                    id="evidenceQuestionOptions"
+                                ></div>
+
+                            </fieldset>
+
+                            <div
+                                class="task-feedback"
+                                id="evidenceFeedback"
+                                aria-live="polite"
+                            >
+                                Select the strongest interpretation.
+                            </div>
+
+                            <button
+                                class="primary-action full-width"
+                                id="collectEvidenceButton"
+                                type="button"
+                                disabled
+                            >
+                                Add evidence to case file
+                            </button>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+                <!-- EVIDENCE CASE FILE -->
+
+                <div class="case-file-panel">
+
+                    <div class="case-file-heading">
+
+                        <div>
+
+                            <span>
+                                Expedition case file
+                            </span>
+
+                            <h3>
+                                Evidence collected
+                            </h3>
+
+                        </div>
+
+                        <strong id="evidenceProgressCount">
+                            0 / 5
+                        </strong>
+
+                    </div>
+
+                    <div
+                        class="evidence-progress-track"
+                        aria-hidden="true"
+                    >
+
+                        <i id="evidenceProgressFill"></i>
+
+                    </div>
+
+                    <div
+                        class="collected-evidence-list"
+                        id="collectedEvidenceList"
+                    >
+
+                        <article
+                            class="collected-evidence-slot empty"
+                            data-evidence-slot="seismograph"
+                        >
+
+                            <span>
+                                01
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Seismic report
+                                </strong>
+
+                                <small>
+                                    Not collected
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                        <article
+                            class="collected-evidence-slot empty"
+                            data-evidence-slot="cracked-road"
+                        >
+
+                            <span>
+                                02
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Road report
+                                </strong>
+
+                                <small>
+                                    Not collected
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                        <article
+                            class="collected-evidence-slot empty"
+                            data-evidence-slot="volcanic-gas"
+                        >
+
+                            <span>
+                                03
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Gas report
+                                </strong>
+
+                                <small>
+                                    Not collected
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                        <article
+                            class="collected-evidence-slot empty"
+                            data-evidence-slot="retreating-sea"
+                        >
+
+                            <span>
+                                04
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Coastal report
+                                </strong>
+
+                                <small>
+                                    Not collected
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                        <article
+                            class="collected-evidence-slot empty"
+                            data-evidence-slot="plate-map"
+                        >
+
+                            <span>
+                                05
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Plate survey
+                                </strong>
+
+                                <small>
+                                    Not collected
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+                <!-- HAZARD ASSESSMENT -->
+
+                <div class="hazard-assessment-panel">
+
+                    <div class="assessment-heading">
+
+                        <div>
+
+                            <span>
+                                Preliminary assessment
+                            </span>
+
+                            <h3>
+                                What is threatening Te Motu Ahi?
+                            </h3>
+
+                        </div>
+
+                        <div class="assessment-warning">
+
+                            <span
+                                class="status-light"
+                                aria-hidden="true"
+                            ></span>
+
+                            Evidence required
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Use the collected reports together. Select the
+                        assessment that best explains the connected
+                        dangers facing the island.
+                    </p>
+
+                    <label for="hazardAssessment">
+                        Primary hazard assessment
+                    </label>
+
+                    <select
+                        id="hazardAssessment"
+                        disabled
+                    >
+
+                        <option value="">
+                            Collect the required evidence first
+                        </option>
+
+                        <option value="earthquake-only">
+                            Only an inland earthquake is occurring
+                        </option>
+
+                        <option value="volcano-only">
+                            Only a volcanic eruption is possible
+                        </option>
+
+                        <option value="storm">
+                            A severe ocean storm is causing the changes
+                        </option>
+
+                        <option value="connected-hazards">
+                            Plate movement is creating connected
+                            earthquake, volcanic and tsunami hazards
+                        </option>
+
+                    </select>
+
+                    <div
+                        class="expert-assessment hidden"
+                        id="expertAssessment"
+                    >
+
+                        <label for="expertEvidenceJustification">
+                            Explain how two pieces of evidence support
+                            your assessment
+                        </label>
+
+                        <textarea
+                            id="expertEvidenceJustification"
+                            rows="5"
+                            maxlength="500"
+                            placeholder="Use evidence from the reports and explain what it suggests..."
+                        ></textarea>
+
+                        <div class="character-counter">
+
+                            <span id="expertJustificationCount">
+                                0
+                            </span>
+
+                            / 500
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="task-feedback"
+                        id="assessmentFeedback"
+                        aria-live="polite"
+                    >
+                        Complete the required investigations before
+                        submitting an assessment.
+                    </div>
+
+                    <button
+                        class="primary-action"
+                        id="submitAssessmentButton"
+                        type="button"
+                        disabled
+                    >
+                        Submit hazard assessment
+                    </button>
+
+                </div>
+
+                <div class="stage-completion-panel">
+
+                    <div>
+
+                        <span>
+                            Stage 03 clearance
+                        </span>
+
+                        <strong>
+                            Collect evidence and submit the correct
+                            connected-hazard assessment.
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="primary-action"
+                        id="completeEvidenceStageButton"
+                        type="button"
+                        disabled
+                    >
+                        Protect the Island
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+     STAGE 04: PROTECT THE ISLAND
+     ================================================== -->
+
+<section
+    class="quest-section stage-section protection-section locked-section"
+    id="protect-island"
+    data-stage="protect-island"
+>
+    <div class="content-width">
+
+        <div class="stage-heading">
+
+            <div class="stage-identifier">
+                <span>Stage</span>
+                <strong>04</strong>
+            </div>
+
+            <div>
+                <p class="section-eyebrow">
+                    Emergency response
+                </p>
+
+                <h2>
+                    Protect Te Motu Ahi
+                </h2>
+
+                <p>
+                    Geological activity is increasing across the
+                    island. Move each emergency action to the location
+                    where it will protect the most people.
+                </p>
+            </div>
+
+            <div class="stage-status">
+                <span>Actions deployed</span>
+
+                <strong id="protectionProgressCount">
+                    0 / 4
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="task-instruction-panel">
+
+            <span aria-hidden="true">
+                04
+            </span>
+
+            <div>
+                <strong>
+                    Deploy the emergency actions
+                </strong>
+
+                <p>
+                    Drag each action image onto the correct location
+                    on the island. You can also select an action and
+                    then select a location.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="island-protection-layout">
+
+            <!-- EMERGENCY ACTION BANK -->
+
+            <div class="action-bank-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span>Emergency operations</span>
+
+                        <h3>
+                            Available actions
+                        </h3>
+                    </div>
+
+                    <div class="randomised-notice">
+                        <span aria-hidden="true">↻</span>
+                        Actions randomised
+                    </div>
+
+                </div>
+
+                <div
+                    class="emergency-action-bank"
+                    id="emergencyActionBank"
+                    aria-label="Emergency actions"
+                >
+
+                    <button
+                        class="emergency-action-card"
+                        type="button"
+                        draggable="true"
+                        data-emergency-action="high-ground"
+                        aria-pressed="false"
+                    >
+                        <span class="action-image-frame">
+
+                            <img
+                                src="../images/world-in-motion-assets/action-high-ground.png"
+                                alt="People moving towards a marked high-ground evacuation point"
+                                draggable="false"
+                            >
+
+                        </span>
+
+                        <span class="action-card-content">
+
+                            <strong>
+                                Move residents to high ground
+                            </strong>
+
+                            <small>
+                                Protect people from water moving
+                                rapidly towards the coast.
+                            </small>
+
+                        </span>
+                    </button>
+
+                    <button
+                        class="emergency-action-card"
+                        type="button"
+                        draggable="true"
+                        data-emergency-action="road-closure"
+                        aria-pressed="false"
+                    >
+                        <span class="action-image-frame">
+
+                            <img
+                                src="../images/world-in-motion-assets/action-road-closure.png"
+                                alt="Emergency barriers closing a damaged road"
+                                draggable="false"
+                            >
+
+                        </span>
+
+                        <span class="action-card-content">
+
+                            <strong>
+                                Close the damaged road
+                            </strong>
+
+                            <small>
+                                Stop vehicles entering an area where
+                                the ground has moved.
+                            </small>
+
+                        </span>
+                    </button>
+
+                    <button
+                        class="emergency-action-card"
+                        type="button"
+                        draggable="true"
+                        data-emergency-action="volcano-evacuation"
+                        aria-pressed="false"
+                    >
+                        <span class="action-image-frame">
+
+                            <img
+                                src="../images/world-in-motion-assets/action-volcano-evacuation.png"
+                                alt="Residents evacuating away from an active volcano"
+                                draggable="false"
+                            >
+
+                        </span>
+
+                        <span class="action-card-content">
+
+                            <strong>
+                                Evacuate the volcano zone
+                            </strong>
+
+                            <small>
+                                Move residents away from gas, ash
+                                and possible volcanic activity.
+                            </small>
+
+                        </span>
+                    </button>
+
+                    <button
+                        class="emergency-action-card"
+                        type="button"
+                        draggable="true"
+                        data-emergency-action="emergency-supplies"
+                        aria-pressed="false"
+                    >
+                        <span class="action-image-frame">
+
+                            <img
+                                src="../images/world-in-motion-assets/action-emergency-supplies.png"
+                                alt="Emergency food, water and medical supplies at a safe field"
+                                draggable="false"
+                            >
+
+                        </span>
+
+                        <span class="action-card-content">
+
+                            <strong>
+                                Establish an emergency supply point
+                            </strong>
+
+                            <small>
+                                Place food, water and medical supplies
+                                somewhere safe and accessible.
+                            </small>
+
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- INTERACTIVE ISLAND MAP -->
+
+            <div class="island-control-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span>Island control map</span>
+
+                        <h3>
+                            Select a response location
+                        </h3>
+                    </div>
+
+                    <div class="map-alert-status">
+                        <span aria-hidden="true"></span>
+                        Hazard warning
+                    </div>
+
+                </div>
+
+                <div
+                    class="island-map"
+                    id="islandControlMap"
+                >
+
+                    <img
+                        class="island-map-image"
+                        src="../images/world-in-motion-assets/island-control-map.png"
+                        alt="Emergency control map of Te Motu Ahi showing settlements, roads, high ground and a volcano"
+                        draggable="false"
+                    >
+
+                    <button
+                        class="island-dropzone high-ground-zone"
+                        type="button"
+                        data-action-dropzone="high-ground"
+                        aria-label="Deploy an action at the northern high ground"
+                    >
+                        <span class="dropzone-number">
+                            01
+                        </span>
+
+                        <span class="dropzone-label">
+                            Northern high ground
+                        </span>
+
+                        <span
+                            class="deployed-action-image"
+                            aria-hidden="true"
+                        ></span>
+                    </button>
+
+                    <button
+                        class="island-dropzone road-zone"
+                        type="button"
+                        data-action-dropzone="road-closure"
+                        aria-label="Deploy an action at the damaged central road"
+                    >
+                        <span class="dropzone-number">
+                            02
+                        </span>
+
+                        <span class="dropzone-label">
+                            Fault road
+                        </span>
+
+                        <span
+                            class="deployed-action-image"
+                            aria-hidden="true"
+                        ></span>
+                    </button>
+
+                    <button
+                        class="island-dropzone volcano-zone"
+                        type="button"
+                        data-action-dropzone="volcano-evacuation"
+                        aria-label="Deploy an action near the eastern volcano settlement"
+                    >
+                        <span class="dropzone-number">
+                            03
+                        </span>
+
+                        <span class="dropzone-label">
+                            Volcano settlement
+                        </span>
+
+                        <span
+                            class="deployed-action-image"
+                            aria-hidden="true"
+                        ></span>
+                    </button>
+
+                    <button
+                        class="island-dropzone supply-zone"
+                        type="button"
+                        data-action-dropzone="emergency-supplies"
+                        aria-label="Deploy an action at the southern emergency field"
+                    >
+                        <span class="dropzone-number">
+                            04
+                        </span>
+
+                        <span class="dropzone-label">
+                            Emergency field
+                        </span>
+
+                        <span
+                            class="deployed-action-image"
+                            aria-hidden="true"
+                        ></span>
+                    </button>
+
+                </div>
+
+                <div
+                    class="task-feedback info-feedback"
+                    id="protectionFeedback"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Select an emergency action and match it to the
+                    correct location on the island.
+                </div>
+
+                <div class="stage-button-row">
+
+                    <button
+                        class="secondary-action-button"
+                        id="resetProtectionButton"
+                        type="button"
+                    >
+                        Reset actions
+                    </button>
+
+                    <button
+                        class="primary-action-button"
+                        id="completeProtectionButton"
+                        type="button"
+                        disabled
+                    >
+                        Confirm protection plan
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EXPLORER AND EXPERT EXTENSION -->
+
+        <div
+            class="extension-challenge level-extension"
+            data-minimum-level="explorer"
+        >
+
+            <div>
+                <span class="extension-label">
+                    Investigator extension
+                </span>
+
+                <h3>
+                    A second earthquake has damaged communications
+                </h3>
+
+                <p>
+                    Choose the most important extra response while
+                    emergency teams restore the island network.
+                </p>
+            </div>
+
+            <div
+                class="extension-choice-grid"
+                id="secondaryResponseChoices"
+            >
+
+                <button
+                    type="button"
+                    data-secondary-response="radio"
+                >
+                    Use portable emergency radios
+                </button>
+
+                <button
+                    type="button"
+                    data-secondary-response="tourism"
+                >
+                    Protect the visitor centre first
+                </button>
+
+                <button
+                    type="button"
+                    data-secondary-response="reopen"
+                >
+                    Reopen every road immediately
+                </button>
+
+            </div>
+
+            <div
+                class="task-feedback"
+                id="secondaryResponseFeedback"
+                role="status"
+                aria-live="polite"
+            >
+                Select the response that keeps emergency teams
+                connected without increasing the danger.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ==================================================
+     STAGE 05: FINAL DECISION
+     ================================================== -->
+
+<section
+    class="quest-section stage-section final-decision-section locked-section"
+    id="final-decision"
+    data-stage="final-decision"
+>
+    <div class="content-width">
+
+        <div class="stage-heading">
+
+            <div class="stage-identifier">
+                <span>Stage</span>
+                <strong>05</strong>
+            </div>
+
+            <div>
+                <p class="section-eyebrow">
+                    Expedition control
+                </p>
+
+                <h2>
+                    Issue the final island warning
+                </h2>
+
+                <p>
+                    Use the plate-boundary experiment, seismic
+                    evidence and emergency plan to make your final
+                    geological decision.
+                </p>
+            </div>
+
+            <div class="stage-status">
+                <span>Mission status</span>
+
+                <strong id="finalMissionStatus">
+                    Awaiting decision
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="final-decision-grid">
+
+            <!-- WARNING LEVEL -->
+
+            <div class="final-control-panel warning-control-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span>Island warning system</span>
+
+                        <h3>
+                            Select a warning level
+                        </h3>
+                    </div>
+
+                </div>
+
+                <p>
+                    Which warning level best matches the evidence
+                    collected during the mission?
+                </p>
+
+                <div
+                    class="warning-level-grid"
+                    id="warningLevelGrid"
+                >
+
+                    <button
+                        class="warning-level-card warning-monitor"
+                        type="button"
+                        data-warning-level="monitor"
+                        aria-pressed="false"
+                    >
+                        <span class="warning-number">1</span>
+
+                        <strong>Monitor</strong>
+
+                        <small>
+                            No immediate action. Continue collecting
+                            information.
+                        </small>
+                    </button>
+
+                    <button
+                        class="warning-level-card warning-prepare"
+                        type="button"
+                        data-warning-level="prepare"
+                        aria-pressed="false"
+                    >
+                        <span class="warning-number">2</span>
+
+                        <strong>Prepare</strong>
+
+                        <small>
+                            Prepare emergency services, but do not
+                            move residents.
+                        </small>
+                    </button>
+
+                    <button
+                        class="warning-level-card warning-evacuate"
+                        type="button"
+                        data-warning-level="evacuate"
+                        aria-pressed="false"
+                    >
+                        <span class="warning-number">3</span>
+
+                        <strong>Evacuate</strong>
+
+                        <small>
+                            Move people away from the most dangerous
+                            locations immediately.
+                        </small>
+                    </button>
+
+                </div>
+
+                <div
+                    class="task-feedback info-feedback"
+                    id="warningLevelFeedback"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Compare all the evidence before issuing a warning.
+                </div>
+
+            </div>
+
+            <!-- FINAL CHECK -->
+
+            <div class="final-control-panel geological-check-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span>Geological clearance</span>
+
+                        <h3>
+                            Complete the final analysis
+                        </h3>
+                    </div>
+
+                    <span class="randomised-notice">
+                        <span aria-hidden="true">↻</span>
+                        Answers randomised
+                    </span>
+
+                </div>
+
+                <div
+                    class="final-question-list"
+                    id="finalQuestionList"
+                >
+
+                    <div
+                        class="final-question"
+                        data-final-question="boundary"
+                    >
+                        <label for="finalBoundaryAnswer">
+                            Which type of plate interaction best
+                            explains the strongest evidence?
+                        </label>
+
+                        <select id="finalBoundaryAnswer">
+                            <option value="">
+                                Choose an answer
+                            </option>
+
+                            <option value="transform">
+                                Plates sliding past one another
+                            </option>
+
+                            <option value="convergent">
+                                Plates moving towards one another
+                            </option>
+
+                            <option value="divergent">
+                                Plates moving away from one another
+                            </option>
+                        </select>
+                    </div>
+
+                    <div
+                        class="final-question"
+                        data-final-question="hazard"
+                    >
+                        <label for="finalHazardAnswer">
+                            Which combination of hazards presents the
+                            greatest danger to Te Motu Ahi?
+                        </label>
+
+                        <select id="finalHazardAnswer">
+                            <option value="">
+                                Choose an answer
+                            </option>
+
+                            <option value="combined">
+                                Earthquake, volcanic and coastal hazards
+                            </option>
+
+                            <option value="weather">
+                                Heavy rain and ordinary ocean waves
+                            </option>
+
+                            <option value="temperature">
+                                Hot weather and dry soil
+                            </option>
+                        </select>
+                    </div>
+
+                    <div
+                        class="final-question"
+                        data-final-question="safety"
+                    >
+                        <label for="finalSafetyAnswer">
+                            Why must emergency teams use several
+                            pieces of evidence?
+                        </label>
+
+                        <select id="finalSafetyAnswer">
+                            <option value="">
+                                Choose an answer
+                            </option>
+
+                            <option value="reliable">
+                                Several connected clues make the
+                                decision more reliable
+                            </option>
+
+                            <option value="speed">
+                                It makes every geological event happen
+                                more quickly
+                            </option>
+
+                            <option value="appearance">
+                                It makes the control board look more
+                                complete
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div
+                    class="expert-justification level-extension"
+                    data-minimum-level="expert"
+                >
+                    <label for="expertFinalJustification">
+                        Tectonic Expert justification
+                    </label>
+
+                    <p>
+                        Explain how two pieces of evidence support
+                        your warning decision.
+                    </p>
+
+                    <textarea
+                        id="expertFinalJustification"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="One piece of evidence is... This suggests... A second piece of evidence is..."
+                    ></textarea>
+
+                    <span class="character-counter">
+                        <strong id="expertCharacterCount">0</strong>
+                        / 500
+                    </span>
+                </div>
+
+                <button
+                    class="primary-action-button full-width-button"
+                    id="checkFinalDecisionButton"
+                    type="button"
+                >
+                    Check final decision
+                </button>
+
+                <div
+                    class="task-feedback info-feedback"
+                    id="finalDecisionFeedback"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Complete every section before submitting the
+                    island warning.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOOKWORK MISSION -->
+
+        <div
+            class="bookwork-mission"
+            id="bookworkMission"
+        >
+
+            <div class="bookwork-heading">
+
+                <div>
+                    <p class="section-eyebrow">
+                        Field journal mission
+                    </p>
+
+                    <h2>
+                        Complete your geological report
+                    </h2>
+
+                    <p>
+                        Use your own book or digital workbook. Your
+                        report should communicate the danger clearly
+                        to someone who has not completed the quest.
+                    </p>
+                </div>
+
+                <button
+                    class="example-button"
+                    id="openBookworkExampleButton"
+                    type="button"
+                >
+                    <span aria-hidden="true">◎</span>
+                    View an unrelated example
+                </button>
+
+            </div>
+
+            <div class="bookwork-requirement-grid">
+
+                <article class="bookwork-requirement">
+
+                    <span class="requirement-number">
+                        01
+                    </span>
+
+                    <div>
+                        <h3>
+                            Draw the plate boundary
+                        </h3>
+
+                        <p>
+                            Draw and label the two plates. Add arrows
+                            showing the direction in which they are
+                            moving.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="bookwork-requirement">
+
+                    <span class="requirement-number">
+                        02
+                    </span>
+
+                    <div>
+                        <h3>
+                            Identify the likely event
+                        </h3>
+
+                        <p>
+                            State the geological event most likely to
+                            affect Te Motu Ahi and explain why.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="bookwork-requirement">
+
+                    <span class="requirement-number">
+                        03
+                    </span>
+
+                    <div>
+                        <h3>
+                            Record two pieces of evidence
+                        </h3>
+
+                        <p>
+                            Describe two clues from the evidence board
+                            and explain what each clue suggests.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="bookwork-requirement">
+
+                    <span class="requirement-number">
+                        04
+                    </span>
+
+                    <div>
+                        <h3>
+                            Mark the places at risk
+                        </h3>
+
+                        <p>
+                            Identify the parts of the island most at
+                            risk and describe the hazard affecting
+                            each location.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="bookwork-requirement">
+
+                    <span class="requirement-number">
+                        05
+                    </span>
+
+                    <div>
+                        <h3>
+                            Recommend three safety actions
+                        </h3>
+
+                        <p>
+                            Write three actions emergency teams should
+                            take to protect residents.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <label class="bookwork-confirmation">
+
+                <input
+                    id="bookworkCompleteCheckbox"
+                    type="checkbox"
+                >
+
+                <span class="custom-checkbox" aria-hidden="true"></span>
+
+                <span>
+                    I have completed all five parts of the geological
+                    report in my book or digital workbook.
+                </span>
+
+            </label>
+
+            <button
+                class="mission-complete-button"
+                id="completeQuestButton"
+                type="button"
+                disabled
+            >
+                <span>Complete World in Motion</span>
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <div
+                class="task-feedback info-feedback"
+                id="questCompletionFeedback"
+                role="status"
+                aria-live="polite"
+            >
+                Complete the final decision and confirm your bookwork
+                to finish the quest.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- ==================================================
+     UNRELATED BOOKWORK EXAMPLE
+     ================================================== -->
+
+<dialog
+    class="quest-dialog bookwork-example-dialog"
+    id="bookworkExampleDialog"
+>
+    <div class="dialog-topbar">
+
+        <div>
+            <span>Field journal support</span>
+
+            <strong>
+                Unrelated example
+            </strong>
+        </div>
+
+        <button
+            class="dialog-close-button"
+            id="closeBookworkExampleButton"
+            type="button"
+            aria-label="Close the bookwork example"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div class="example-warning">
+
+        <span aria-hidden="true">!</span>
+
+        <div>
+            <strong>
+                Example only: not connected to this mission
+            </strong>
+
+            <p>
+                This example uses a fictional dry inland valley. It
+                does not show Te Motu Ahi and does not provide the
+                answers to your quest.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="bookwork-example-layout">
+
+        <div class="example-image-panel">
+
+            <img
+                src="../images/world-in-motion-assets/bookwork-example-map.png"
+                alt="Example diagram of two crust blocks sliding past each other in a fictional dry inland valley"
+            >
+
+        </div>
+
+        <div class="example-report-panel">
+
+            <p class="section-eyebrow">
+                Example structure
+            </p>
+
+            <h2>
+                Dry Valley Fault Report
+            </h2>
+
+            <div class="example-report-step">
+
+                <span>01</span>
+
+                <div>
+                    <strong>Labelled diagram</strong>
+
+                    <p>
+                        The diagram labels Block X, Block Y and the
+                        fault. Arrows show the blocks moving in
+                        opposite directions.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="example-report-step">
+
+                <span>02</span>
+
+                <div>
+                    <strong>Possible event</strong>
+
+                    <p>
+                        Sudden movement along the fault could cause
+                        ground shaking in the valley.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="example-report-step">
+
+                <span>03</span>
+
+                <div>
+                    <strong>Evidence sentence</strong>
+
+                    <p>
+                        Cracks crossing an inland track may suggest
+                        that the ground has moved.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="example-report-step">
+
+                <span>04</span>
+
+                <div>
+                    <strong>Safety recommendation</strong>
+
+                    <p>
+                        Close the damaged track and inspect nearby
+                        buildings before allowing people to return.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="example-reminder">
+                Copy the structure, not the information. Your own
+                report must use evidence from Te Motu Ahi.
+            </div>
+
+        </div>
+
+    </div>
+
+    <button
+        class="primary-action-button"
+        id="exampleUnderstoodButton"
+        type="button"
+    >
+        I understand
+    </button>
+</dialog>
+
+<!-- ==================================================
+     QUEST COMPLETION DIALOG
+     ================================================== -->
+
+<dialog
+    class="quest-dialog completion-dialog"
+    id="questCompletionDialog"
+>
+    <div class="completion-celebration">
+
+        <span class="completion-code">
+            WM03
+        </span>
+
+        <p class="section-eyebrow">
+            Expedition successful
+        </p>
+
+        <h2>
+            Te Motu Ahi is protected
+        </h2>
+
+        <p>
+            You investigated Earth’s structure, tested plate
+            boundaries, analysed seismic evidence and created an
+            emergency protection plan.
+        </p>
+
+        <div class="completion-stat-grid">
+
+            <div>
+                <span>Mission</span>
+                <strong>Complete</strong>
+            </div>
+
+            <div>
+                <span>Stages</span>
+                <strong>5 / 5</strong>
+            </div>
+
+            <div>
+                <span>Reward</span>
+                <strong>Detected</strong>
+            </div>
+
+        </div>
+
+        <button
+            class="mission-complete-button"
+            id="continueToRewardButton"
+            type="button"
+        >
+            <span>Recover expedition reward</span>
+            <span aria-hidden="true">→</span>
+        </button>
+
+    </div>
+</dialog>
+
+<!-- ==================================================
+     REWARD CHEST DIALOG
+     ================================================== -->
+
+<dialog
+    class="quest-dialog reward-dialog"
+    id="rewardDialog"
+>
+    <div
+        class="reward-chest-screen"
+        id="rewardChestScreen"
+    >
+
+        <p class="section-eyebrow">
+            Expedition reward detected
+        </p>
+
+        <h2>
+            One GeoGogo recovered
+        </h2>
+
+        <button
+            class="reward-chest-button"
+            id="openRewardChestButton"
+            type="button"
+            aria-label="Open the expedition reward chest"
+        >
+            <span class="chest-glow" aria-hidden="true"></span>
+
+            <img
+                src="../images/rewards/reward-expedition-chest.png"
+                alt="A blue and orange expedition reward chest"
+            >
+
+            <span class="open-chest-label">
+                Click to open
+            </span>
+        </button>
+
+    </div>
+
+    <div
+        class="reward-reveal-screen hidden"
+        id="rewardRevealScreen"
+    >
+
+        <div class="reward-character-stage">
+
+            <div
+                class="reward-burst"
+                aria-hidden="true"
+            ></div>
+
+            <img
+                src="../images/rewards/reward-tectonic-titan.png"
+                alt="Tectonic Titan GeoGogo, a powerful animated Earth explorer"
+            >
+
+        </div>
+
+        <div class="reward-information">
+
+            <p class="section-eyebrow">
+                GeoGogo unlocked
+            </p>
+
+            <h2>
+                Tectonic Titan
+            </h2>
+
+            <p>
+                This powerful underground explorer can read the
+                movement of Earth’s plates and detect danger before
+                the ground begins to shake.
+            </p>
+
+            <div class="reward-tag-list">
+                <span>Plates</span>
+                <span>Evidence</span>
+                <span>Protection</span>
+            </div>
+
+            <div class="reward-identity">
+                <span>Collection code</span>
+                <strong>TT03</strong>
+            </div>
+
+        </div>
+
+        <button
+            class="mission-complete-button"
+            id="claimRewardButton"
+            type="button"
+        >
+            <span>Add to my collection</span>
+            <span aria-hidden="true">+</span>
+        </button>
+
+        <div
+            class="reward-collected-message hidden"
+            id="rewardCollectedMessage"
+            role="status"
+            aria-live="polite"
+        >
+            <span aria-hidden="true">✓</span>
+
+            <div>
+                <strong>
+                    Tectonic Titan collected
+                </strong>
+
+                <p>
+                    Your GeoGogo has been added to the collection
+                    cabinet on the GeoQuest homepage.
+                </p>
+            </div>
+        </div>
+
+        <div class="reward-navigation">
+
+            <button
+                class="secondary-action-button"
+                id="reviewQuestButton"
+                type="button"
+            >
+                Review mission
+            </button>
+
+            <a
+                class="primary-action-link"
+                href="../index.html#geogogo-collection"
+            >
+                View my collection
+            </a>
+
+        </div>
+
+    </div>
+</dialog>
+
+<!-- ==================================================
+     SITE FOOTER
+     ================================================== -->
+
+<footer class="quest-footer">
+
+    <div class="content-width quest-footer-inner">
+
+        <div>
+            <strong>GeoQuest</strong>
+
+            <span>
+                Quest 03 · World in Motion
+            </span>
+        </div>
+
+        <a href="../index.html#quests">
+            Return to all quests
+        </a>
+
+    </div>
+
+</footer>
+
+<script src="world-in-motion.js"></script>
+</body>
+</html>

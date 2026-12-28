@@ -1,0 +1,1877 @@
+/* =========================================================
+   GEOQUEST 07 — CITY BUILDERS
+   COMPLETE STYLESHEET
+   ========================================================= */
+
+/* BASE */
+
+:root {
+    color-scheme: dark;
+    --ink: #080e14;
+    --panel: #111c26;
+    --line: #34424c;
+    --gold: #e7b568;
+    --muted: #adbbc4;
+    --green: #a7d9a9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: #f4f2e9;
+    background:
+        radial-gradient(ellipse at 50% 0, #17242e, transparent 65%),
+        var(--ink);
+    font: 16px/1.4 system-ui, sans-serif;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #192731;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #263945;
+    border-color: #889a9f;
+}
+
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #151b1d;
+    font-weight: 750;
+}
+
+.gold:hover {
+    background: #f6ca88;
+}
+
+.quiet {
+    background: transparent;
+}
+
+.selected {
+    border-color: var(--gold) !important;
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+a,
+summary {
+    color: var(--gold);
+}
+
+summary {
+    cursor: pointer;
+}
+
+kbd {
+    padding: 0 4px;
+    border: 1px solid #607781;
+    border-radius: 3px;
+}
+
+/* HEADER AND MENU */
+
+body > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #ffffff14;
+}
+
+.brand {
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    font: 700 1.4rem Georgia, serif;
+    margin: 2px 0 0;
+}
+
+.questSubtitle,
+.missionRail {
+    display: none;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.headerActions > button {
+    font-size: 0.9rem;
+    padding: 7px 13px;
+}
+
+.consoleMenu {
+    position: relative;
+}
+
+.consoleMenu summary {
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 13px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.consoleMenu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menuItems {
+    position: absolute;
+    right: 0;
+    top: 42px;
+    display: grid;
+    gap: 5px;
+    min-width: 190px;
+    padding: 8px;
+    border: 1px solid #52646f;
+    border-radius: 10px;
+    background: #14212c;
+    box-shadow: 0 15px 40px #0009;
+    z-index: 150;
+}
+
+.menuItems button {
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+/* GAME LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) 220px;
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    margin: auto;
+    padding: 12px;
+}
+
+.layout > section:not(.peoplePanel) {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.layout > .peoplePanel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.layout > aside {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 0;
+    height: var(--map-height, 600px);
+}
+
+.panel {
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.sideTabs,
+.bottom {
+    display: none;
+}
+
+/* VILLAGERS */
+
+.peoplePanel {
+    border: 0;
+    background: none;
+    padding: 5px 0;
+}
+
+.peoplePanel > small {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.peoplePanel > p {
+    display: none;
+}
+
+#workers {
+    display: grid;
+    gap: 10px;
+}
+
+#workers button,
+#workers button.placed {
+    width: 100% !important;
+    min-height: 112px !important;
+    padding: 8px 3px !important;
+    background: linear-gradient(145deg, #21303a, #111c26);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    text-align: center !important;
+    white-space: normal;
+}
+
+#workers button img {
+    display: block !important;
+    float: none !important;
+    width: 50px !important;
+    height: 67px !important;
+    object-fit: contain;
+    margin: 0 auto 6px !important;
+}
+
+#workers button strong {
+    font-weight: 650;
+}
+
+#workers button br {
+    display: none;
+}
+
+#workers button.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px #dca74322;
+}
+
+/* MAP */
+
+.mapframe {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #607370;
+    border-radius: 12px;
+    background: #14251e;
+    box-shadow: 0 16px 40px #0005;
+}
+
+.maphead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 8px 10px;
+    background: #101b24;
+}
+
+.maphead > strong {
+    display: none;
+}
+
+.maphead > button {
+    padding: 5px 8px;
+    font-size: 0.85rem;
+}
+
+.maphead > span {
+    margin-left: auto;
+    color: #bdc9cc;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    outline: 0;
+    touch-action: none;
+}
+
+canvas:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: -3px;
+}
+
+/* RESOURCES */
+
+.stats {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 18px;
+    min-width: 0;
+}
+
+.stats > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.stats strong {
+    color: #fff;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats .right,
+.resourceName {
+    display: none;
+}
+
+.stats svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #d5b477;
+    stroke-width: 1.7;
+}
+
+.resourceLabel {
+    color: #afbdc4;
+    font-size: 0.85rem;
+}
+
+/* NEXT STEP */
+
+.layout > aside > .status {
+    padding: 3px 0;
+    margin: 0 !important;
+    border: 0;
+    background: none;
+}
+
+.status > strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+}
+
+.status p {
+    margin: 0;
+    color: #e5eaf0;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+#guideActions {
+    display: none;
+}
+
+#cancelPlacement {
+    margin-top: 8px;
+    padding: 6px 9px;
+    font-size: 0.85rem;
+}
+
+/* CHECKLIST */
+
+.layout > aside > .briefPanel {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border: 0;
+    border-top: 1px solid #ffffff19;
+    border-radius: 0;
+    padding: 15px 0 0;
+    background: none;
+}
+
+.briefPanel > small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+}
+
+.briefPanel h2 {
+    font: 650 1.05rem system-ui, sans-serif;
+    margin: 6px 0 12px;
+}
+
+.briefPanel > p {
+    display: none;
+}
+
+.checks {
+    display: grid;
+    gap: 2px;
+    font-size: 0.9rem;
+}
+
+.checks > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #ffffff0a;
+}
+
+.checks .yes {
+    color: #a6ddb1;
+}
+
+.checks .no {
+    color: #b7c2c9;
+}
+
+.checks .checkMark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    border: 1px solid #465761;
+    border-radius: 5px;
+    font-size: 0.75rem;
+}
+
+.checks .yes .checkMark {
+    color: #071b13;
+    background: #a6ddb1;
+    border-color: #a6ddb1;
+}
+
+.progress {
+    height: 4px;
+    overflow: hidden;
+    margin: 15px 0;
+    border-radius: 5px;
+    background: #283741;
+}
+
+.progress i {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+.briefPanel > button {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+#storm {
+    display: none;
+}
+
+#review {
+    margin-top: 10px;
+}
+
+/* BUILD DOCK */
+
+.catalog {
+    position: sticky;
+    bottom: 0;
+    padding: 8px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #0b141df5;
+    backdrop-filter: blur(10px);
+    z-index: 20;
+}
+
+.catalog > small {
+    display: block;
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+}
+
+.catalog > p,
+#tool {
+    display: none;
+}
+
+.tray {
+    display: flex;
+    gap: 7px;
+    overflow: auto;
+    padding: 0 0 7px;
+    scrollbar-width: thin;
+    scrollbar-color: #52606a transparent;
+}
+
+.tile {
+    flex: 1 0 100px;
+    min-height: 96px;
+    padding: 6px;
+    background: #14212a;
+    font-size: 0.85rem;
+    text-align: center;
+    touch-action: none;
+}
+
+.tile img {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-bottom: 4px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.tile small {
+    display: block;
+    margin-top: 3px;
+    color: #a7b5bd;
+    font-size: 0.8rem;
+}
+
+/* SELECTION MENUS */
+
+.selectionPanel {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    width: min(390px, calc(100% - 24px));
+    padding: 12px;
+    background: #0d1c27f2;
+    box-shadow: 0 8px 24px #0006;
+    z-index: 35;
+}
+
+.selectionPanel > small {
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.selectionPanel h2 {
+    margin: 0 20px 4px 0;
+    font-size: 1rem;
+}
+
+.selectionPanel p {
+    margin: 5px 0 10px;
+    color: #c4d0d6;
+    font-size: 0.9rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selectionPanel .actions {
+    gap: 5px;
+}
+
+.selectionPanel .actions button {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+}
+
+.selectionPanel:not(.workerMenu) {
+    max-height: 45%;
+    overflow: auto;
+}
+
+.workerMenu {
+    width: 200px;
+    bottom: auto;
+    padding: 8px 10px;
+}
+
+.workerMenu > small,
+.workerMenu #detail {
+    display: none;
+}
+
+.workerMenu::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    border: 7px solid transparent;
+    border-bottom: 0;
+    border-top-color: #0d1c27;
+}
+
+.selectionClose {
+    position: absolute;
+    right: 5px;
+    top: 3px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font-size: 20px;
+}
+
+#status {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #101e29ed;
+    color: #e2e9ec;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 8;
+}
+
+#status[data-idle] {
+    display: none;
+}
+
+/* DIALOGS */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: auto;
+    padding: 20px;
+    background: #040a10bd;
+    backdrop-filter: blur(4px);
+    z-index: 100;
+}
+
+.dialog {
+    width: min(700px, 100%);
+    max-height: 90dvh;
+    overflow: auto;
+    padding: 25px;
+    border: 1px solid #8f805f;
+    border-top: 3px solid var(--gold);
+    border-radius: 14px;
+    background: linear-gradient(140deg, #182a37, #0d1822);
+    box-shadow: 0 25px 70px #0008;
+}
+
+.dialog > small {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.dialog h2 {
+    font: 700 1.8rem Georgia, serif;
+    margin: 8px 0 15px;
+}
+
+.dialog p {
+    color: #c8d4da;
+}
+
+.dialog .actions {
+    margin-top: 18px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.onboardSteps {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.onboardSteps p {
+    margin: 0;
+}
+
+.onboardSteps strong {
+    color: #f5d495;
+}
+
+/* QUIZ */
+
+.reviewOptions {
+    display: grid;
+    gap: 9px;
+}
+
+.reviewOptions button {
+    min-height: 65px;
+    padding: 14px;
+    border-color: #607781;
+    background: #1d303e;
+    text-align: left;
+    line-height: 1.4;
+}
+
+.reviewOptions button.correct,
+.match button.matched {
+    background: #174d36 !important;
+    color: #edfff4 !important;
+    border-color: #86dea8 !important;
+    opacity: 1;
+}
+
+.reviewOptions button.incorrect,
+.match button.incorrect {
+    background: #51252c !important;
+    border-color: #e08c95 !important;
+    color: #fff0f3 !important;
+}
+
+.feedback {
+    padding: 10px 12px;
+    margin-top: 12px;
+    border-left: 3px solid var(--gold);
+    background: #1b2f3e;
+    font-size: 0.95rem;
+}
+
+.feedback-correct {
+    background: #174d36;
+    border-color: #86dea8;
+}
+
+.feedback-wrong {
+    background: #51252c;
+    border-color: #e08c95;
+}
+
+.quizSteps {
+    display: flex;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.quizSteps span {
+    flex: 1;
+    height: 4px;
+    border-radius: 5px;
+    background: #3e5260;
+}
+
+.quizSteps .current {
+    background: var(--gold);
+}
+
+.quizSteps .done {
+    background: #86dea8;
+}
+
+.overlay.quizDock {
+    inset: 100px 18px 18px auto;
+    display: block;
+    width: 300px;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid #ac8a55;
+    border-radius: 13px;
+    background: #0c1720;
+    backdrop-filter: none;
+}
+
+.quizDock .dialog {
+    width: 100%;
+    max-height: none;
+    padding: 20px;
+    border: 0;
+    box-shadow: none;
+}
+
+.quizDock .dialog h2 {
+    font-size: 1.5rem;
+}
+
+.quizDock .actions {
+    display: grid;
+}
+
+.match {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.match > div {
+    display: grid;
+    gap: 7px;
+}
+
+.match button {
+    min-height: 55px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.quizDock .match {
+    grid-template-columns: 1fr;
+}
+
+.matchPrompt {
+    padding: 16px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    background: #243a3e;
+    color: #ffe1aa;
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.matchCount {
+    margin: 8px 0;
+    color: var(--gold) !important;
+    font-size: 0.85rem;
+}
+
+.quizDock #rightMatches button {
+    min-height: 48px;
+    padding: 10px;
+    font-size: 0.95rem;
+}
+
+/* FLOOD WARNING AND ACHIEVEMENTS */
+
+.goalToast {
+    position: absolute;
+    top: calc(50% + var(--map-head-half, 24px));
+    left: 50%;
+    max-width: calc(100% - 30px);
+    transform: translate(-50%, -50%);
+    padding: 18px 24px;
+    border: 1px solid #a1d7aa;
+    border-radius: 10px;
+    background: #163c2ef2;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 10px 40px #0007;
+    z-index: 40;
+}
+
+.goalToast strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #c1f0b9;
+}
+
+.floodWarning {
+    position: absolute;
+    inset: var(--map-head-height, 47px) 0 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #0b131bbd;
+    z-index: 40;
+}
+
+.floodWarning > div {
+    max-width: 480px;
+    padding: 25px;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    background: #211e1bf5;
+    text-align: center;
+    animation: warningGlow 1.8s ease-in-out 2;
+}
+
+.floodWarning h2 {
+    font: 700 2.2rem Georgia, serif;
+    margin: 10px 0;
+}
+
+.floodWarning .hazard {
+    color: var(--gold);
+    font-size: 36px;
+}
+
+.floodWarning strong {
+    color: var(--gold);
+}
+
+@keyframes warningGlow {
+    50% {
+        box-shadow: 0 0 35px #efb44b55;
+    }
+}
+
+/* SUPPORTING CONTENT */
+
+.comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.comparison figure {
+    margin: 0;
+}
+
+.comparison figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.book {
+    padding: 14px;
+    border-left: 3px solid var(--gold);
+    background: #1c313b;
+}
+
+.book li {
+    margin: 8px 0;
+}
+
+.log {
+    max-height: 100px;
+    overflow: auto;
+}
+
+.badge {
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: #243d34;
+}
+
+.fieldSteps {
+    font-size: 0.9rem;
+}
+
+.missionStamp {
+    padding: 10px 12px;
+    border: 1px solid #6d997e;
+    border-radius: 7px;
+    color: #b9e5c4;
+    font-size: 0.9rem;
+}
+
+.floodEvidence {
+    margin-top: 18px;
+}
+
+.floodEvidence summary {
+    padding: 8px 0;
+}
+
+/* FIXED DESKTOP GAME SCREEN */
+
+@media (min-width: 761px) {
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body > header {
+        display: none;
+    }
+
+    .layout {
+        height: 100dvh;
+        grid-template-columns: 88px minmax(0, 1fr) 230px;
+        gap: 10px;
+        padding: 6px;
+    }
+
+    .layout > section:not(.peoplePanel) {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .mapframe {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        border-radius: 8px;
+    }
+
+    .maphead {
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        gap: 7px;
+        min-height: 37px;
+        padding: 5px 8px;
+    }
+
+    .maphead .headerActions {
+        margin-left: auto;
+        gap: 5px;
+    }
+
+    .maphead .headerActions > button {
+        padding: 4px 8px;
+        font-size: 0.85rem;
+    }
+
+    .maphead .consoleMenu summary {
+        padding: 4px 8px;
+    }
+
+    .maphead .menuItems {
+        top: 37px;
+    }
+
+    .maphead .stats {
+        flex: 1;
+        gap: 12px;
+    }
+
+    .maphead > button {
+        padding: 4px 7px;
+    }
+
+    canvas#map {
+        flex: 1;
+        width: 100%;
+        height: 0;
+        min-height: 0;
+        aspect-ratio: auto;
+        object-fit: contain;
+        object-position: center top;
+        background: #14251e;
+    }
+
+    .layout > .peoplePanel {
+        position: static;
+        max-height: 100%;
+        overflow: auto;
+        padding-top: 15px;
+    }
+
+    .layout > aside {
+        position: static;
+        height: 100%;
+        max-height: 100%;
+        overflow: hidden;
+        padding: 15px 5px 5px;
+    }
+
+    .catalog {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 5px 7px;
+        border: 1px solid #3a4c57;
+        border-radius: 9px;
+        background: #0d1b25f5;
+    }
+
+    .catalog > small {
+        display: none;
+    }
+
+    .catalog .tray {
+        flex: 1;
+        min-width: 0;
+        order: 0;
+        gap: 5px;
+        padding: 0;
+    }
+
+    .catalog #dockToggle {
+        order: 1;
+        flex-shrink: 0;
+        padding: 5px 7px;
+        font-size: 0.8rem;
+    }
+
+    .catalog .tile {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-content: center;
+        column-gap: 5px;
+        flex: 1 0 110px;
+        min-height: 51px;
+        padding: 4px;
+        font-size: 0.8rem;
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    .catalog .tile img {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: center;
+        width: 38px;
+        height: 36px;
+        margin: 0;
+    }
+
+    .catalog .tile strong {
+        align-self: end;
+    }
+
+    .catalog .tile small {
+        margin-top: 2px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .catalog.dockClosed .tray {
+        display: none;
+    }
+
+    .catalog.dockClosed {
+        justify-content: flex-end;
+        min-height: 33px;
+    }
+}
+
+/* BOOK ACTIVITY WINDOW */
+
+.overlay.bookWorkspace {
+    padding: 12px;
+    background: #030c17ed;
+}
+
+.overlay.bookWorkspace .dialog {
+    width: min(1540px, 100%);
+    max-height: 97dvh;
+    padding: 24px;
+    border-color: #b78c40;
+    background: radial-gradient(
+        ellipse at top,
+        #193547,
+        #081522 65%
+    );
+}
+
+.bookWorkspace #modalTitle {
+    font-family: Arial, sans-serif;
+    font-size: 1.4rem;
+}
+
+.adTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #526571;
+}
+
+.bookWorkspace .adTabs {
+    position: sticky;
+    top: -24px;
+    padding: 10px 0;
+    background: #0b1c2d;
+    z-index: 5;
+}
+
+.adTabs button {
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.bookWorkspace .adTabs button.selected {
+    background: #ffbd42;
+    color: #071423;
+}
+
+.adContent {
+    font-size: 1rem;
+}
+
+/* CHOOSE A SETTLEMENT */
+
+.bookWorkspace .expeditionTitle {
+    display: block;
+    position: static;
+    margin: 12px 0 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+}
+
+.expeditionTitle small,
+.pitchSide > small,
+.planHero small {
+    color: #efbe67;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+}
+
+.bookWorkspace .expeditionTitle h3 {
+    font: 900 clamp(2.4rem, 4vw, 4rem)/0.95 Georgia, serif;
+    margin: 12px 0;
+    color: #fff4d3;
+    text-transform: uppercase;
+}
+
+.expeditionTitle h3 em {
+    color: #ffc65b;
+    font-style: normal;
+}
+
+.expeditionTitle p {
+    font-size: 1.15rem !important;
+}
+
+.epicLocations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.epicCard {
+    position: relative;
+    min-height: 510px;
+    overflow: hidden;
+    border: 1px solid #bfa05d;
+    border-radius: 15px;
+    background: #102333;
+    box-shadow: 0 20px 35px #0005;
+    transition: transform 0.2s;
+}
+
+.epicCard:hover {
+    transform: translateY(-4px);
+    border-color: #ffe0a0;
+}
+
+.epicCard.selected {
+    outline: 3px solid #f7bd53;
+}
+
+.epicLandscape {
+    min-height: 220px;
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: 0 50%;
+}
+
+.epicLandscape.volcano {
+    background-position: 50% 50%;
+}
+
+.epicLandscape.coast {
+    background-position: 100% 50%;
+}
+
+.epicCard > .epicLandscape {
+    position: absolute;
+    inset: 0;
+}
+
+.epicCardCopy {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 100px 22px 23px;
+    background: linear-gradient(transparent, #061522 40%);
+}
+
+.epicCard h4 {
+    font: 900 clamp(1.4rem, 2.3vw, 2.1rem) Georgia, serif;
+    margin: 0 0 17px;
+    color: #fff5dc;
+    text-transform: uppercase;
+}
+
+.bookWorkspace .epicCard p {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.opportunity {
+    background: #1b492adf;
+    color: #cdefb2 !important;
+}
+
+.hazard {
+    background: #6c351fe8;
+    color: #ffe0ad !important;
+}
+
+.epicCard button {
+    width: 100%;
+    margin-top: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.expeditionFoot {
+    margin-top: 25px !important;
+    color: #f3cb82 !important;
+    text-align: center;
+}
+
+.expeditionFoot small {
+    color: #acbcc9;
+    font-size: 0.85rem;
+}
+
+/* EXPLORE AREA DETAILS */
+
+.areaExplore {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 30px;
+}
+
+.areaExplore > .epicLandscape {
+    min-height: 580px;
+    border-radius: 12px;
+}
+
+.areaExplore > div:last-child {
+    padding: 30px 0;
+}
+
+.areaExplore h3 {
+    font: 900 3rem Georgia, serif;
+    color: #ffcf70;
+}
+
+.areaExplore li {
+    margin: 18px 0;
+    color: #d8e6e9;
+    font-size: 1.1rem;
+}
+
+.areaExplore button {
+    margin: 15px 10px 0 0;
+}
+
+/* ADVERTISEMENT LAYOUT */
+
+.pitchLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: start;
+    gap: 25px;
+}
+
+.pitchSide {
+    position: sticky;
+    top: 58px;
+    padding: 23px;
+    border: 1px solid #456071;
+    border-radius: 14px;
+    background: #0a1c2f;
+}
+
+.pitchSide h3 {
+    font: 900 2.5rem Arial, sans-serif;
+    margin: 15px 0 5px;
+    color: #fff4d9;
+    text-transform: uppercase;
+}
+
+.pitchSide > button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.pitchSide ol {
+    padding: 0;
+    list-style-position: inside;
+}
+
+.pitchSide ol li {
+    margin: 12px 0;
+    padding: 14px 10px;
+    border: 1px solid #456071;
+    border-radius: 8px;
+    background: #132d43;
+    color: #fff;
+    font-weight: 700;
+}
+
+.pitchSide h4 {
+    margin: 23px 0 12px;
+    color: #ffca66;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.pitchChecklist {
+    padding: 0;
+    list-style: none;
+}
+
+.pitchChecklist li {
+    margin: 11px 0;
+    color: #d7e1e8;
+}
+
+.pitchChecklist li::before {
+    content: "□";
+    margin-right: 10px;
+    color: #ffc75b;
+}
+
+.originalNotice {
+    margin: 20px 0;
+    padding: 14px;
+    border-left: 3px solid #e8b14f;
+    background: #182d3d;
+    color: #d1dee6;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* SUNSPRING EXAMPLE ADVERTISEMENT */
+
+.oasisPoster {
+    overflow: hidden;
+    border: 1px solid #f4bf62;
+    border-radius: 10px;
+    background: #09273a;
+    box-shadow: 0 18px 40px #0008;
+}
+
+.oasisHero {
+    position: relative;
+    min-height: 510px;
+    padding: 30px;
+    background-color: #16506c;
+    background-size: cover;
+    background-position: center;
+}
+
+.oasisHero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #06192bc9,
+        transparent 65%
+    );
+}
+
+.oasisHero > * {
+    position: relative;
+}
+
+.posterEyebrow {
+    color: #ffe2a2;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+}
+
+.oasisHero h3 {
+    font: 900 clamp(2.3rem, 5.7vw, 6rem)/1 Arial, sans-serif;
+    margin: 22px 0 10px;
+    color: #ffca59;
+    letter-spacing: -0.05em;
+    text-shadow: 0 4px 20px #081b2c;
+    overflow-wrap: anywhere;
+}
+
+.oasisHero h3 span {
+    display: block;
+    color: #fff7de;
+    font-size: 0.65em;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.bookWorkspace .oasisHero p {
+    font: bold italic clamp(1.3rem, 2vw, 2rem)/1.3 Georgia, serif;
+    color: #fff8df;
+    text-shadow: 0 2px 8px #000;
+}
+
+.posterBenefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 24px;
+    background: #0c3342;
+}
+
+.posterBenefits b {
+    color: #ffcf78;
+    font-size: 1rem;
+}
+
+.bookWorkspace .posterBenefits p {
+    margin: 8px 0 0;
+    color: #e0ece7;
+    font-size: 1rem;
+}
+
+.posterRisk {
+    padding: 20px 26px;
+    background: #f8bd4c;
+    color: #152335;
+}
+
+.posterRisk > b {
+    font: 900 1.5rem Arial, sans-serif;
+}
+
+.bookWorkspace .posterRisk p {
+    margin: 8px 0 0;
+    color: #152335;
+    font-size: 1rem;
+}
+
+.bookWorkspace .posterInvite {
+    font: bold italic 1.5rem Georgia, serif;
+    padding: 8px 25px;
+    color: #fff0c9;
+    text-align: center;
+}
+
+.oasisPoster footer {
+    padding: 0 24px 18px;
+    color: #b3c7cb;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.exampleNotes {
+    max-width: 760px;
+    margin: 18px auto;
+}
+
+.exampleNotes summary {
+    padding: 8px 0;
+}
+
+.exampleNotes li {
+    margin: 8px 0;
+    color: #c5d4db;
+}
+
+/* STUDENT BOOK TASK */
+
+.planningCanvas {
+    overflow: hidden;
+    border: 1px solid #557080;
+    border-radius: 12px;
+    background: #10293b;
+}
+
+.planHero {
+    position: relative;
+    height: 280px;
+}
+
+.planHero > .epicLandscape {
+    position: absolute;
+    inset: 0;
+}
+
+.planHero > div:last-child {
+    position: absolute;
+    inset: 0;
+    padding: 30px;
+    background: linear-gradient(0deg, #081a2dec, transparent);
+}
+
+.planHero h3 {
+    font: 900 3rem Georgia, serif;
+    margin: 80px 0 0;
+    color: #ffe4a0;
+}
+
+.planHero p {
+    color: #fff !important;
+}
+
+.planBody {
+    padding: 26px;
+}
+
+.planBody h4 {
+    margin: 10px 0;
+    color: #ffe0a4;
+    font-size: 1.4rem;
+}
+
+.planBody details {
+    padding: 14px 0;
+    border-bottom: 1px solid #436071;
+}
+
+.planBody summary {
+    color: #ffcf75;
+    font-weight: 700;
+}
+
+.planBody li {
+    margin: 10px 0;
+    color: #d5e3e9;
+}
+
+.bookPlan > section {
+    margin: 25px 0;
+    padding-top: 20px;
+    border-top: 1px solid #526477;
+}
+
+.bookPlan small {
+    color: #f7c25e;
+}
+
+.adSortTable {
+    width: 100%;
+    margin: 15px 0;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.adSortTable th,
+.adSortTable td {
+    padding: 9px 6px;
+    border: 1px solid #657c85;
+    text-align: left;
+    vertical-align: top;
+}
+
+.adSortTable th {
+    background: #263e48;
+    color: #f5d99b;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (min-width: 1600px) {
+    .layout {
+        grid-template-columns: 94px minmax(0, 1fr) 245px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .resourceLabel {
+        display: none;
+    }
+}
+
+@media (max-width: 1000px) {
+    .stats > span {
+        gap: 4px;
+    }
+
+    .stats strong {
+        font-size: 1rem;
+    }
+
+    .stats svg {
+        width: 16px;
+    }
+
+    .maphead > span {
+        font-size: 0.8rem;
+    }
+
+    .checks {
+        font-size: 0.85rem;
+    }
+
+    .checks > div {
+        padding: 6px 0;
+    }
+
+    .layout > aside {
+        font-size: 0.9rem;
+    }
+
+    .pitchLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .pitchSide {
+        position: static;
+    }
+
+    .epicCard {
+        min-height: 450px;
+    }
+
+    .epicCardCopy {
+        padding: 90px 14px 16px;
+    }
+
+    .epicCard h4 {
+        font-size: 1.4rem;
+    }
+
+    .areaExplore {
+        grid-template-columns: 1fr;
+    }
+
+    .areaExplore > .epicLandscape {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 760px) {
+    body > header {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 1.1rem;
+    }
+
+    .brand {
+        font-size: 0.65rem;
+    }
+
+    .headerActions > button {
+        padding: 7px 9px;
+    }
+
+    .layout {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .layout > aside {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        height: auto;
+    }
+
+    .layout > aside > .briefPanel {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .catalog {
+        position: static;
+        margin-top: 8px;
+    }
+
+    .peoplePanel > small {
+        font-size: 0.75rem;
+    }
+
+    #workers button,
+    #workers button.placed {
+        min-height: 90px !important;
+        font-size: 0.8rem;
+    }
+
+    #workers button img {
+        width: 40px !important;
+        height: 48px !important;
+    }
+
+    .maphead {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .maphead > .stats {
+        flex-basis: 100%;
+        justify-content: space-around;
+    }
+
+    .stats > span {
+        font-size: 0.8rem;
+    }
+
+    #dockToggle {
+        display: none;
+    }
+
+    .overlay.quizDock {
+        inset: 10px;
+        width: auto;
+    }
+
+    .quizDock .match {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .epicLocations,
+    .posterBenefits {
+        grid-template-columns: 1fr;
+    }
+
+    .epicCard {
+        min-height: 440px;
+    }
+
+    .oasisHero {
+        min-height: 380px;
+    }
+
+    .bookWorkspace .dialog {
+        padding: 16px !important;
+    }
+
+    .planHero h3 {
+        font-size: 2.3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Hide the unused Path option */
+#tray [data-type="path"] {
+    display: none;
+}
